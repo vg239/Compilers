@@ -1,0 +1,128 @@
+Single Line Comment Removed at line 1
+Line 2: Token '#include' identified as KEYWORD
+Line 2: Token '<' identified as OPERATOR
+Line 2: Token 'stdio' identified as IDENTIFIER
+Line 2: Token 'h' identified as IDENTIFIER
+Line 2: Token '>' identified as OPERATOR
+Line 3: Token '#include' identified as KEYWORD
+Line 3: Token '<' identified as OPERATOR
+Line 3: Token 'stdlib' identified as IDENTIFIER
+Line 3: Token 'h' identified as IDENTIFIER
+Line 3: Token '>' identified as OPERATOR
+Multiline Comment Starts at line 5
+Multiline Comment Ends at line 7
+Line 9: Token '#define' identified as KEYWORD
+Line 9: Token 'MAX_SIZE' identified as IDENTIFIER
+Line 9: Token '100' identified as INTEGER_CONSTANT
+Line 10: Token '#define' identified as KEYWORD
+Line 10: Token 'PI' identified as IDENTIFIER
+Line 10: Token '3.14159' identified as FLOAT_CONSTANT
+Line 12: Token 'int' identified as KEYWORD
+Line 12: Token 'main()' identified as IDENTIFIER
+Line 13: Token '{' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 14
+Line 15: Token 'int' identified as KEYWORD
+Line 15: Token 'numbers' identified as IDENTIFIER
+Line 15: Token '[' identified as SPECIAL_SYMBOL
+Line 15: Token 'MAX_SIZE' identified as IDENTIFIER
+Line 15: Token ']' identified as SPECIAL_SYMBOL
+Line 15: Token ';' identified as SPECIAL_SYMBOL
+Line 16: Token 'float' identified as KEYWORD
+Line 16: Token 'radius' identified as IDENTIFIER
+Line 16: Token '=' identified as OPERATOR
+Line 16: Token '5.0' identified as FLOAT_CONSTANT
+Line 16: Token ';' identified as SPECIAL_SYMBOL
+Line 17: Token 'char' identified as KEYWORD
+Line 17: Token 'grade' identified as IDENTIFIER
+Line 17: Token '=' identified as OPERATOR
+Line 17: Token ''A'' identified as CHARACTER_CONSTANT
+Line 17: Token ';' identified as SPECIAL_SYMBOL
+Line 18: Token 'double' identified as KEYWORD
+Line 18: Token 'area' identified as IDENTIFIER
+Line 18: Token ';' identified as SPECIAL_SYMBOL
+Multiline Comment Starts at line 20
+Multiline Comment Ends at line 21
+Line 22: Token 'area' identified as IDENTIFIER
+Line 22: Token '=' identified as OPERATOR
+Line 22: Token 'PI' identified as IDENTIFIER
+Line 22: Token '*' identified as OPERATOR
+Line 22: Token 'radius' identified as IDENTIFIER
+Line 22: Token '*' identified as OPERATOR
+Line 22: Token 'radius' identified as IDENTIFIER
+Line 22: Token ';' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 24
+Line 25: Token 'printf' identified as IDENTIFIER
+Line 25: Token '(' identified as SPECIAL_SYMBOL
+Line 25: Token '"Radius: %f\n"' identified as STRING_CONSTANT
+Line 25: Token ',' identified as SPECIAL_SYMBOL
+Line 25: Token 'radius' identified as IDENTIFIER
+Line 25: Token ')' identified as SPECIAL_SYMBOL
+Line 25: Token ';' identified as SPECIAL_SYMBOL
+Line 26: Token 'printf' identified as IDENTIFIER
+Line 26: Token '(' identified as SPECIAL_SYMBOL
+Line 26: Token '"Area: %f\n"' identified as STRING_CONSTANT
+Line 26: Token ',' identified as SPECIAL_SYMBOL
+Line 26: Token 'area' identified as IDENTIFIER
+Line 26: Token ')' identified as SPECIAL_SYMBOL
+Line 26: Token ';' identified as SPECIAL_SYMBOL
+Line 27: Token 'printf' identified as IDENTIFIER
+Line 27: Token '(' identified as SPECIAL_SYMBOL
+Line 27: Token '"Grade: %c\n"' identified as STRING_CONSTANT
+Line 27: Token ',' identified as SPECIAL_SYMBOL
+Line 27: Token 'grade' identified as IDENTIFIER
+Line 27: Token ')' identified as SPECIAL_SYMBOL
+Line 27: Token ';' identified as SPECIAL_SYMBOL
+Multiline Comment Starts at line 29
+Multiline Comment Ends at line 30
+Line 31: Token 'return' identified as KEYWORD
+Line 31: Token '0' identified as INTEGER_CONSTANT
+Line 31: Token ';' identified as SPECIAL_SYMBOL
+Line 32: Token '}' identified as SPECIAL_SYMBOL
+
+	******** SYMBOL TABLE ********
+
+SNo   | Name                 | Type            | Dimensions | Frequency    | Return Type  | Parameters Lists         
+------|----------------------|-----------------|------------|--------------|--------------|---------------------------
+1     | h                    | IDENTIFIER      | -          | 2            | -            | -                        
+2     | PI                   | DEFINED IDENTIFIER | -          | 2            | -            | -                        
+3     | int                  | KEYWORD         | -          | 2            | -            | -                        
+4     | area                 | IDENTIFIER      | -          | 3            | -            | -                        
+5     | char                 | KEYWORD         | -          | 1            | -            | -                        
+6     | main()               | IDENTIFIER      | -          | 1            | -            | -                        
+7     | grade                | IDENTIFIER      | -          | 2            | -            | -                        
+8     | float                | KEYWORD         | -          | 1            | -            | -                        
+9     | stdio                | IDENTIFIER      | -          | 1            | -            | -                        
+10    | double               | KEYWORD         | -          | 1            | -            | -                        
+11    | MAX_SIZE             | DEFINED IDENTIFIER | -          | 2            | -            | -                        
+12    | stdlib               | IDENTIFIER      | -          | 1            | -            | -                        
+13    | radius               | IDENTIFIER      | -          | 4            | -            | -                        
+14    | #define              | KEYWORD         | -          | 2            | -            | -                        
+15    | printf               | IDENTIFIER      | -          | 3            | -            | -                        
+16    | return               | KEYWORD         | -          | 1            | -            | -                        
+17    | numbers              | IDENTIFIER      | -          | 1            | -            | -                        
+18    | #include             | KEYWORD         | -          | 2            | -            | -                        
+
+	******** CONSTANT TABLE ********
+
+SNo   | Variable Name        | Line Number  | Value                | Type           
+------|----------------------|--------------|----------------------|------------------
+1     | (                    | 25           | (                    | SPECIAL SYMBOL 
+2     | )                    | 25           | )                    | SPECIAL SYMBOL 
+3     | *                    | 22           | *                    | OPERATOR       
+4     | ,                    | 25           | ,                    | SPECIAL SYMBOL 
+5     | 0                    | 31           | 0                    | INTEGER CONSTANT
+6     | ;                    | 15           | ;                    | SPECIAL SYMBOL 
+7     | <                    | 2            | <                    | OPERATOR       
+8     | =                    | 16           | =                    | OPERATOR       
+9     | >                    | 2            | >                    | OPERATOR       
+10    | [                    | 15           | [                    | SPECIAL SYMBOL 
+11    | ]                    | 15           | ]                    | SPECIAL SYMBOL 
+12    | "Radius: %f\n"       | 25           | "Radius: %f\n"       | STRING CONSTANT
+13    | {                    | 13           | {                    | SPECIAL SYMBOL 
+14    | }                    | 32           | }                    | SPECIAL SYMBOL 
+15    | 'A'                  | 17           | 'A'                  | CHARACTER CONSTANT
+16    | 100                  | 9            | 100                  | INTEGER CONSTANT
+17    | 5.0                  | 16           | 5.0                  | FLOATING POINT CONSTANT
+18    | 3.14159              | 10           | 3.14159              | FLOATING POINT CONSTANT
+19    | "Area: %f\n"         | 26           | "Area: %f\n"         | STRING CONSTANT
+20    | "Grade: %c\n"        | 27           | "Grade: %c\n"        | STRING CONSTANT

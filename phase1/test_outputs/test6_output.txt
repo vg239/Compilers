@@ -1,0 +1,371 @@
+Single Line Comment Removed at line 1
+Line 2: Token '#include' identified as KEYWORD
+Line 2: Token '<' identified as OPERATOR
+Line 2: Token 'stdio' identified as IDENTIFIER
+Line 2: Token 'h' identified as IDENTIFIER
+Line 2: Token '>' identified as OPERATOR
+Multiline Comment Starts at line 4
+Multiline Comment Ends at line 5
+Single Line Comment Removed at line 7
+Line 8: Token 'extern' identified as KEYWORD
+Line 8: Token 'int' identified as KEYWORD
+Line 8: Token 'external_func' identified as IDENTIFIER
+Line 8: Token '(' identified as SPECIAL_SYMBOL
+Line 8: Token 'void' identified as KEYWORD
+Line 8: Token ')' identified as SPECIAL_SYMBOL
+Line 8: Token ';' identified as SPECIAL_SYMBOL
+Line 9: Token 'static' identified as KEYWORD
+Line 9: Token 'void' identified as KEYWORD
+Line 9: Token 'internal_func' identified as IDENTIFIER
+Line 9: Token '(' identified as SPECIAL_SYMBOL
+Line 9: Token 'void' identified as KEYWORD
+Line 9: Token ')' identified as SPECIAL_SYMBOL
+Line 9: Token ';' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 11
+Line 12: Token 'struct' identified as KEYWORD
+Line 12: Token 'student' identified as IDENTIFIER
+Line 12: Token '{' identified as SPECIAL_SYMBOL
+Line 13: Token 'char' identified as KEYWORD
+Line 13: Token 'name' identified as IDENTIFIER
+Line 13: Token '[' identified as SPECIAL_SYMBOL
+Line 13: Token '50' identified as INTEGER_CONSTANT
+Line 13: Token ']' identified as SPECIAL_SYMBOL
+Line 13: Token ';' identified as SPECIAL_SYMBOL
+Line 14: Token 'int' identified as KEYWORD
+Line 14: Token 'age' identified as IDENTIFIER
+Line 14: Token ';' identified as SPECIAL_SYMBOL
+Line 15: Token 'float' identified as KEYWORD
+Line 15: Token 'gpa' identified as IDENTIFIER
+Line 15: Token ';' identified as SPECIAL_SYMBOL
+Line 16: Token '}' identified as SPECIAL_SYMBOL
+Line 16: Token ';' identified as SPECIAL_SYMBOL
+Line 18: Token 'union' identified as KEYWORD
+Line 18: Token 'data' identified as IDENTIFIER
+Line 18: Token '{' identified as SPECIAL_SYMBOL
+Line 19: Token 'int' identified as KEYWORD
+Line 19: Token 'integer' identified as IDENTIFIER
+Line 19: Token ';' identified as SPECIAL_SYMBOL
+Line 20: Token 'float' identified as KEYWORD
+Line 20: Token 'floating' identified as IDENTIFIER
+Line 20: Token ';' identified as SPECIAL_SYMBOL
+Line 21: Token 'char' identified as KEYWORD
+Line 21: Token 'character' identified as IDENTIFIER
+Line 21: Token ';' identified as SPECIAL_SYMBOL
+Line 22: Token '}' identified as SPECIAL_SYMBOL
+Line 22: Token ';' identified as SPECIAL_SYMBOL
+Line 24: Token 'enum' identified as KEYWORD
+Line 24: Token 'colors' identified as IDENTIFIER
+Line 24: Token '{' identified as SPECIAL_SYMBOL
+Line 25: Token 'RED' identified as IDENTIFIER
+Line 25: Token ',' identified as SPECIAL_SYMBOL
+Line 26: Token 'GREEN' identified as IDENTIFIER
+Line 26: Token ',' identified as SPECIAL_SYMBOL
+Line 27: Token 'BLUE' identified as IDENTIFIER
+Line 28: Token '}' identified as SPECIAL_SYMBOL
+Line 28: Token ';' identified as SPECIAL_SYMBOL
+Line 30: Token 'typedef' identified as KEYWORD
+Line 30: Token 'struct' identified as KEYWORD
+Line 30: Token 'student' identified as IDENTIFIER
+Line 30: Token 'Student' identified as IDENTIFIER
+Line 30: Token ';' identified as SPECIAL_SYMBOL
+Line 32: Token 'int' identified as KEYWORD
+Line 32: Token 'main()' identified as IDENTIFIER
+Line 33: Token '{' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 34
+Line 35: Token 'auto' identified as KEYWORD
+Line 35: Token 'int' identified as KEYWORD
+Line 35: Token 'local_var' identified as IDENTIFIER
+Line 35: Token '=' identified as OPERATOR
+Line 35: Token '5' identified as INTEGER_CONSTANT
+Line 35: Token ';' identified as SPECIAL_SYMBOL
+Line 36: Token 'register' identified as KEYWORD
+Line 36: Token 'int' identified as KEYWORD
+Line 36: Token 'fast_var' identified as IDENTIFIER
+Line 36: Token '=' identified as OPERATOR
+Line 36: Token '10' identified as INTEGER_CONSTANT
+Line 36: Token ';' identified as SPECIAL_SYMBOL
+Line 37: Token 'const' identified as KEYWORD
+Line 37: Token 'int' identified as KEYWORD
+Line 37: Token 'constant_val' identified as IDENTIFIER
+Line 37: Token '=' identified as OPERATOR
+Line 37: Token '100' identified as INTEGER_CONSTANT
+Line 37: Token ';' identified as SPECIAL_SYMBOL
+Line 38: Token 'volatile' identified as KEYWORD
+Line 38: Token 'int' identified as KEYWORD
+Line 38: Token 'changing_val' identified as IDENTIFIER
+Line 38: Token '=' identified as OPERATOR
+Line 38: Token '0' identified as INTEGER_CONSTANT
+Line 38: Token ';' identified as SPECIAL_SYMBOL
+Line 39: Token 'static' identified as KEYWORD
+Line 39: Token 'int' identified as KEYWORD
+Line 39: Token 'persistent_var' identified as IDENTIFIER
+Line 39: Token '=' identified as OPERATOR
+Line 39: Token '0' identified as INTEGER_CONSTANT
+Line 39: Token ';' identified as SPECIAL_SYMBOL
+Line 41: Token 'unsigned' identified as KEYWORD
+Line 41: Token 'int' identified as KEYWORD
+Line 41: Token 'positive_only' identified as IDENTIFIER
+Line 41: Token '=' identified as OPERATOR
+Line 41: Token '255' identified as INTEGER_CONSTANT
+Line 41: Token ';' identified as SPECIAL_SYMBOL
+Line 42: Token 'signed' identified as KEYWORD
+Line 42: Token 'int' identified as KEYWORD
+Line 42: Token 'can_be_negative' identified as IDENTIFIER
+Line 42: Token '=' identified as OPERATOR
+Line 42: Token '-50' identified as SIGNED_CONSTANT
+Line 42: Token ';' identified as SPECIAL_SYMBOL
+Line 43: Token 'short' identified as KEYWORD
+Line 43: Token 'int' identified as KEYWORD
+Line 43: Token 'small_num' identified as IDENTIFIER
+Line 43: Token '=' identified as OPERATOR
+Line 43: Token '32767' identified as INTEGER_CONSTANT
+Line 43: Token ';' identified as SPECIAL_SYMBOL
+Line 44: Token 'long' identified as KEYWORD
+Line 44: Token 'int' identified as KEYWORD
+Line 44: Token 'big_num' identified as IDENTIFIER
+Line 44: Token '=' identified as OPERATOR
+Line 44: Token '1000000' identified as INTEGER_CONSTANT
+Line 44: Token ';' identified as SPECIAL_SYMBOL
+Line 45: Token 'double' identified as KEYWORD
+Line 45: Token 'precision' identified as IDENTIFIER
+Line 45: Token '=' identified as OPERATOR
+Line 45: Token '3.141592653589793' identified as FLOAT_CONSTANT
+Line 45: Token ';' identified as SPECIAL_SYMBOL
+Line 47: Token 'Student' identified as IDENTIFIER
+Line 47: Token 'student1' identified as IDENTIFIER
+Line 47: Token ';' identified as SPECIAL_SYMBOL
+Line 48: Token 'enum' identified as KEYWORD
+Line 48: Token 'colors' identified as IDENTIFIER
+Line 48: Token 'favorite' identified as IDENTIFIER
+Line 48: Token '=' identified as OPERATOR
+Line 48: Token 'RED' identified as IDENTIFIER
+Line 48: Token ';' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 50
+Line 51: Token 'for' identified as KEYWORD
+Line 51: Token '(' identified as SPECIAL_SYMBOL
+Line 51: Token 'int' identified as KEYWORD
+Line 51: Token 'i' identified as IDENTIFIER
+Line 51: Token '=' identified as OPERATOR
+Line 51: Token '0' identified as INTEGER_CONSTANT
+Line 51: Token ';' identified as SPECIAL_SYMBOL
+Line 51: Token 'i' identified as IDENTIFIER
+Line 51: Token '<' identified as OPERATOR
+Line 51: Token '10' identified as INTEGER_CONSTANT
+Line 51: Token ';' identified as SPECIAL_SYMBOL
+Line 51: Token 'i' identified as IDENTIFIER
+Line 51: Token '++' identified as OPERATOR
+Line 51: Token ')' identified as SPECIAL_SYMBOL
+Line 51: Token '{' identified as SPECIAL_SYMBOL
+Line 52: Token 'if' identified as KEYWORD
+Line 52: Token '(' identified as SPECIAL_SYMBOL
+Line 52: Token 'i' identified as IDENTIFIER
+Line 52: Token '%' identified as OPERATOR
+Line 52: Token '2' identified as INTEGER_CONSTANT
+Line 52: Token '==' identified as OPERATOR
+Line 52: Token '0' identified as INTEGER_CONSTANT
+Line 52: Token ')' identified as SPECIAL_SYMBOL
+Line 52: Token '{' identified as SPECIAL_SYMBOL
+Line 53: Token 'continue' identified as KEYWORD
+Line 53: Token ';' identified as SPECIAL_SYMBOL
+Line 54: Token '}' identified as SPECIAL_SYMBOL
+Line 56: Token 'switch' identified as KEYWORD
+Line 56: Token '(' identified as SPECIAL_SYMBOL
+Line 56: Token 'i' identified as IDENTIFIER
+Line 56: Token ')' identified as SPECIAL_SYMBOL
+Line 56: Token '{' identified as SPECIAL_SYMBOL
+Line 57: Token 'case' identified as KEYWORD
+Line 57: Token '1' identified as INTEGER_CONSTANT
+Line 58: Token 'printf' identified as IDENTIFIER
+Line 58: Token '(' identified as SPECIAL_SYMBOL
+Line 58: Token '"One\n"' identified as STRING_CONSTANT
+Line 58: Token ')' identified as SPECIAL_SYMBOL
+Line 58: Token ';' identified as SPECIAL_SYMBOL
+Line 59: Token 'break' identified as KEYWORD
+Line 59: Token ';' identified as SPECIAL_SYMBOL
+Line 60: Token 'case' identified as KEYWORD
+Line 60: Token '3' identified as INTEGER_CONSTANT
+Line 61: Token 'printf' identified as IDENTIFIER
+Line 61: Token '(' identified as SPECIAL_SYMBOL
+Line 61: Token '"Three\n"' identified as STRING_CONSTANT
+Line 61: Token ')' identified as SPECIAL_SYMBOL
+Line 61: Token ';' identified as SPECIAL_SYMBOL
+Line 62: Token 'break' identified as KEYWORD
+Line 62: Token ';' identified as SPECIAL_SYMBOL
+Line 63: Token 'default' identified as KEYWORD
+Line 64: Token 'printf' identified as IDENTIFIER
+Line 64: Token '(' identified as SPECIAL_SYMBOL
+Line 64: Token '"Other: %d\n"' identified as STRING_CONSTANT
+Line 64: Token ',' identified as SPECIAL_SYMBOL
+Line 64: Token 'i' identified as IDENTIFIER
+Line 64: Token ')' identified as SPECIAL_SYMBOL
+Line 64: Token ';' identified as SPECIAL_SYMBOL
+Line 65: Token 'break' identified as KEYWORD
+Line 65: Token ';' identified as SPECIAL_SYMBOL
+Line 66: Token '}' identified as SPECIAL_SYMBOL
+Line 67: Token '}' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 69
+Line 70: Token 'int' identified as KEYWORD
+Line 70: Token 'counter' identified as IDENTIFIER
+Line 70: Token '=' identified as OPERATOR
+Line 70: Token '0' identified as INTEGER_CONSTANT
+Line 70: Token ';' identified as SPECIAL_SYMBOL
+Line 71: Token 'while' identified as KEYWORD
+Line 71: Token '(' identified as SPECIAL_SYMBOL
+Line 71: Token 'counter' identified as IDENTIFIER
+Line 71: Token '<' identified as OPERATOR
+Line 71: Token '5' identified as INTEGER_CONSTANT
+Line 71: Token ')' identified as SPECIAL_SYMBOL
+Line 71: Token '{' identified as SPECIAL_SYMBOL
+Line 72: Token 'counter' identified as IDENTIFIER
+Line 72: Token '++' identified as OPERATOR
+Line 72: Token ';' identified as SPECIAL_SYMBOL
+Line 73: Token '}' identified as SPECIAL_SYMBOL
+Line 75: Token 'do' identified as KEYWORD
+Line 75: Token '{' identified as SPECIAL_SYMBOL
+Line 76: Token 'counter' identified as IDENTIFIER
+Line 76: Token '--' identified as OPERATOR
+Line 76: Token ';' identified as SPECIAL_SYMBOL
+Line 77: Token '}' identified as SPECIAL_SYMBOL
+Line 77: Token 'while' identified as KEYWORD
+Line 77: Token '(' identified as SPECIAL_SYMBOL
+Line 77: Token 'counter' identified as IDENTIFIER
+Line 77: Token '>' identified as OPERATOR
+Line 77: Token '0' identified as INTEGER_CONSTANT
+Line 77: Token ')' identified as SPECIAL_SYMBOL
+Line 77: Token ';' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 79
+Line 80: Token 'if' identified as KEYWORD
+Line 80: Token '(' identified as SPECIAL_SYMBOL
+Line 80: Token 'favorite' identified as IDENTIFIER
+Line 80: Token '==' identified as OPERATOR
+Line 80: Token 'RED' identified as IDENTIFIER
+Line 80: Token ')' identified as SPECIAL_SYMBOL
+Line 80: Token '{' identified as SPECIAL_SYMBOL
+Line 81: Token 'goto' identified as KEYWORD
+Line 81: Token 'end_program' identified as IDENTIFIER
+Line 81: Token ';' identified as SPECIAL_SYMBOL
+Line 82: Token '}' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 84
+Line 85: Token 'printf' identified as IDENTIFIER
+Line 85: Token '(' identified as SPECIAL_SYMBOL
+Line 85: Token '"Size of int: %u\n"' identified as STRING_CONSTANT
+Line 85: Token ',' identified as SPECIAL_SYMBOL
+Line 85: Token 'sizeof' identified as KEYWORD
+Line 85: Token '(' identified as SPECIAL_SYMBOL
+Line 85: Token 'int' identified as KEYWORD
+Line 85: Token ')' identified as SPECIAL_SYMBOL
+Line 85: Token ')' identified as SPECIAL_SYMBOL
+Line 85: Token ';' identified as SPECIAL_SYMBOL
+Line 87: Token 'end_program' identified as IDENTIFIER
+Line 88: Token 'return' identified as KEYWORD
+Line 88: Token '0' identified as INTEGER_CONSTANT
+Line 88: Token ';' identified as SPECIAL_SYMBOL
+Line 89: Token '}' identified as SPECIAL_SYMBOL
+
+	******** SYMBOL TABLE ********
+
+SNo   | Name                 | Type            | Dimensions | Frequency    | Return Type  | Parameters Lists         
+------|----------------------|-----------------|------------|--------------|--------------|---------------------------
+1     | h                    | IDENTIFIER      | -          | 1            | -            | -                        
+2     | i                    | IDENTIFIER      | -          | 6            | -            | -                        
+3     | end_program          | IDENTIFIER      | -          | 2            | -            | -                        
+4     | if                   | KEYWORD         | -          | 2            | -            | -                        
+5     | do                   | KEYWORD         | -          | 1            | -            | -                        
+6     | RED                  | IDENTIFIER      | -          | 3            | -            | -                        
+7     | changing_val         | IDENTIFIER      | -          | 1            | -            | -                        
+8     | constant_val         | IDENTIFIER      | -          | 1            | -            | -                        
+9     | BLUE                 | IDENTIFIER      | -          | 1            | -            | -                        
+10    | age                  | IDENTIFIER      | -          | 1            | -            | -                        
+11    | gpa                  | IDENTIFIER      | -          | 1            | -            | -                        
+12    | for                  | KEYWORD         | -          | 1            | -            | -                        
+13    | int                  | KEYWORD         | -          | 16           | -            | -                        
+14    | GREEN                | IDENTIFIER      | -          | 1            | -            | -                        
+15    | internal_func        | IDENTIFIER      | -          | 1            | -            | -                        
+16    | external_func        | IDENTIFIER      | -          | 1            | -            | -                        
+17    | data                 | IDENTIFIER      | -          | 1            | -            | -                        
+18    | case                 | KEYWORD         | -          | 2            | -            | -                        
+19    | char                 | KEYWORD         | -          | 2            | -            | -                        
+20    | name                 | IDENTIFIER      | -          | 1            | -            | -                        
+21    | positive_only        | IDENTIFIER      | -          | 1            | -            | -                        
+22    | long                 | KEYWORD         | -          | 1            | -            | -                        
+23    | void                 | KEYWORD         | -          | 3            | -            | -                        
+24    | enum                 | KEYWORD         | -          | 2            | -            | -                        
+25    | goto                 | KEYWORD         | -          | 1            | -            | -                        
+26    | auto                 | KEYWORD         | -          | 1            | -            | -                        
+27    | main()               | IDENTIFIER      | -          | 1            | -            | -                        
+28    | break                | KEYWORD         | -          | 3            | -            | -                        
+29    | persistent_var       | IDENTIFIER      | -          | 1            | -            | -                        
+30    | float                | KEYWORD         | -          | 2            | -            | -                        
+31    | while                | KEYWORD         | -          | 2            | -            | -                        
+32    | can_be_negative      | IDENTIFIER      | -          | 1            | -            | -                        
+33    | stdio                | IDENTIFIER      | -          | 1            | -            | -                        
+34    | const                | KEYWORD         | -          | 1            | -            | -                        
+35    | union                | KEYWORD         | -          | 1            | -            | -                        
+36    | short                | KEYWORD         | -          | 1            | -            | -                        
+37    | signed               | KEYWORD         | -          | 1            | -            | -                        
+38    | double               | KEYWORD         | -          | 1            | -            | -                        
+39    | static               | KEYWORD         | -          | 2            | -            | -                        
+40    | sizeof               | KEYWORD         | -          | 1            | -            | -                        
+41    | switch               | KEYWORD         | -          | 1            | -            | -                        
+42    | colors               | IDENTIFIER      | -          | 2            | -            | -                        
+43    | printf               | IDENTIFIER      | -          | 4            | -            | -                        
+44    | extern               | KEYWORD         | -          | 1            | -            | -                        
+45    | return               | KEYWORD         | -          | 1            | -            | -                        
+46    | struct               | KEYWORD         | -          | 2            | -            | -                        
+47    | big_num              | IDENTIFIER      | -          | 1            | -            | -                        
+48    | default              | KEYWORD         | -          | 1            | -            | -                        
+49    | Student              | IDENTIFIER      | -          | 2            | -            | -                        
+50    | integer              | IDENTIFIER      | -          | 1            | -            | -                        
+51    | typedef              | KEYWORD         | -          | 1            | -            | -                        
+52    | counter              | IDENTIFIER      | -          | 5            | -            | -                        
+53    | student              | IDENTIFIER      | -          | 2            | -            | -                        
+54    | #include             | KEYWORD         | -          | 1            | -            | -                        
+55    | student1             | IDENTIFIER      | -          | 1            | -            | -                        
+56    | floating             | IDENTIFIER      | -          | 1            | -            | -                        
+57    | fast_var             | IDENTIFIER      | -          | 1            | -            | -                        
+58    | unsigned             | KEYWORD         | -          | 1            | -            | -                        
+59    | favorite             | IDENTIFIER      | -          | 2            | -            | -                        
+60    | volatile             | KEYWORD         | -          | 1            | -            | -                        
+61    | continue             | KEYWORD         | -          | 1            | -            | -                        
+62    | register             | KEYWORD         | -          | 1            | -            | -                        
+63    | character            | IDENTIFIER      | -          | 1            | -            | -                        
+64    | local_var            | IDENTIFIER      | -          | 1            | -            | -                        
+65    | small_num            | IDENTIFIER      | -          | 1            | -            | -                        
+66    | precision            | IDENTIFIER      | -          | 1            | -            | -                        
+
+	******** CONSTANT TABLE ********
+
+SNo   | Variable Name        | Line Number  | Value                | Type           
+------|----------------------|--------------|----------------------|------------------
+1     | "Other: %d\n"        | 64           | "Other: %d\n"        | STRING CONSTANT
+2     | %                    | 52           | %                    | OPERATOR       
+3     | (                    | 8            | (                    | SPECIAL SYMBOL 
+4     | )                    | 8            | )                    | SPECIAL SYMBOL 
+5     | ,                    | 25           | ,                    | SPECIAL SYMBOL 
+6     | 0                    | 38           | 0                    | INTEGER CONSTANT
+7     | 1                    | 57           | 1                    | INTEGER CONSTANT
+8     | 2                    | 52           | 2                    | INTEGER CONSTANT
+9     | 3                    | 60           | 3                    | INTEGER CONSTANT
+10    | 5                    | 35           | 5                    | INTEGER CONSTANT
+11    | ;                    | 8            | ;                    | SPECIAL SYMBOL 
+12    | <                    | 2            | <                    | OPERATOR       
+13    | =                    | 35           | =                    | OPERATOR       
+14    | >                    | 2            | >                    | OPERATOR       
+15    | ++                   | 51           | ++                   | OPERATOR       
+16    | --                   | 76           | --                   | OPERATOR       
+17    | [                    | 13           | [                    | SPECIAL SYMBOL 
+18    | ]                    | 13           | ]                    | SPECIAL SYMBOL 
+19    | 10                   | 36           | 10                   | INTEGER CONSTANT
+20    | 50                   | 13           | 50                   | INTEGER CONSTANT
+21    | ==                   | 52           | ==                   | OPERATOR       
+22    | {                    | 12           | {                    | SPECIAL SYMBOL 
+23    | }                    | 16           | }                    | SPECIAL SYMBOL 
+24    | 100                  | 37           | 100                  | INTEGER CONSTANT
+25    | -50                  | 42           | -50                  | SIGNED CONSTANT
+26    | 255                  | 41           | 255                  | INTEGER CONSTANT
+27    | 32767                | 43           | 32767                | INTEGER CONSTANT
+28    | 1000000              | 44           | 1000000              | INTEGER CONSTANT
+29    | "Size of int: %u\n"  | 85           | "Size of int: %u\n"  | STRING CONSTANT
+30    | "One\n"              | 58           | "One\n"              | STRING CONSTANT
+31    | "Three\n"            | 61           | "Three\n"            | STRING CONSTANT
+32    | 3.141592653589793    | 45           | 3.141592653589793    | FLOATING POINT CONSTANT

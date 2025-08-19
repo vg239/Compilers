@@ -1,0 +1,334 @@
+Single Line Comment Removed at line 1
+Line 2: Token '#include' identified as KEYWORD
+Line 2: Token '<' identified as OPERATOR
+Line 2: Token 'stdio' identified as IDENTIFIER
+Line 2: Token 'h' identified as IDENTIFIER
+Line 2: Token '>' identified as OPERATOR
+Line 3: Token '#include' identified as KEYWORD
+Line 3: Token '<' identified as OPERATOR
+Line 3: Token 'stdlib' identified as IDENTIFIER
+Line 3: Token 'h' identified as IDENTIFIER
+Line 3: Token '>' identified as OPERATOR
+Line 4: Token '#include' identified as KEYWORD
+Line 4: Token '<' identified as OPERATOR
+Line 4: Token 'string' identified as IDENTIFIER
+Line 4: Token 'h' identified as IDENTIFIER
+Line 4: Token '>' identified as OPERATOR
+Line 6: Token '#define' identified as KEYWORD
+Line 6: Token 'MAX_STUDENTS' identified as IDENTIFIER
+Line 6: Token '50' identified as INTEGER_CONSTANT
+Line 7: Token '#define' identified as KEYWORD
+Line 7: Token 'PASS_GRADE' identified as IDENTIFIER
+Line 7: Token '60.0' identified as FLOAT_CONSTANT
+Multiline Comment Starts at line 9
+Multiline Comment Ends at line 13
+Single Line Comment Removed at line 15
+Line 16: Token 'int' identified as KEYWORD
+Line 16: Token 'calculate_average' identified as IDENTIFIER
+Line 16: Token '(' identified as SPECIAL_SYMBOL
+Line 16: Token 'int' identified as KEYWORD
+Line 16: Token 'scores' identified as IDENTIFIER
+Line 16: Token '[' identified as SPECIAL_SYMBOL
+Line 16: Token ']' identified as SPECIAL_SYMBOL
+Line 16: Token ',' identified as SPECIAL_SYMBOL
+Line 16: Token 'int' identified as KEYWORD
+Line 16: Token 'count' identified as IDENTIFIER
+Line 16: Token ')' identified as SPECIAL_SYMBOL
+Line 16: Token ';' identified as SPECIAL_SYMBOL
+Line 18: Token 'int' identified as KEYWORD
+Line 18: Token 'main()' identified as IDENTIFIER
+Line 19: Token '{' identified as SPECIAL_SYMBOL
+Multiline Comment Starts at line 20
+Multiline Comment Ends at line 20
+Line 21: Token 'int' identified as KEYWORD
+Line 21: Token 'student_count' identified as IDENTIFIER
+Line 21: Token '=' identified as OPERATOR
+Line 21: Token '0' identified as INTEGER_CONSTANT
+Line 21: Token ';' identified as SPECIAL_SYMBOL
+Line 22: Token 'float' identified as KEYWORD
+Line 22: Token 'grades' identified as IDENTIFIER
+Line 22: Token '[' identified as SPECIAL_SYMBOL
+Line 22: Token 'MAX_STUDENTS' identified as IDENTIFIER
+Line 22: Token ']' identified as SPECIAL_SYMBOL
+Line 22: Token ';' identified as SPECIAL_SYMBOL
+Line 23: Token 'char' identified as KEYWORD
+Line 23: Token 'student_names' identified as IDENTIFIER
+Line 23: Token '[' identified as SPECIAL_SYMBOL
+Line 23: Token 'MAX_STUDENTS' identified as IDENTIFIER
+Line 23: Token ']' identified as SPECIAL_SYMBOL
+Line 23: Token '[' identified as SPECIAL_SYMBOL
+Line 23: Token '50' identified as INTEGER_CONSTANT
+Line 23: Token ']' identified as SPECIAL_SYMBOL
+Line 23: Token ';' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 25
+Line 26: Token 'printf' identified as IDENTIFIER
+Line 26: Token '(' identified as SPECIAL_SYMBOL
+Line 26: Token '"Enter number of students: "' identified as STRING_CONSTANT
+Line 26: Token ')' identified as SPECIAL_SYMBOL
+Line 26: Token ';' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 27
+Multiline Comment Starts at line 29
+Single Line Comment Removed at line 30
+Multiline Comment Ends at line 31
+Line 32: Token 'for' identified as KEYWORD
+Line 32: Token '(' identified as SPECIAL_SYMBOL
+Line 32: Token 'int' identified as KEYWORD
+Line 32: Token 'i' identified as IDENTIFIER
+Line 32: Token '=' identified as OPERATOR
+Line 32: Token '0' identified as INTEGER_CONSTANT
+Line 32: Token ';' identified as SPECIAL_SYMBOL
+Line 32: Token 'i' identified as IDENTIFIER
+Line 32: Token '<' identified as OPERATOR
+Line 32: Token 'student_count' identified as IDENTIFIER
+Line 32: Token ';' identified as SPECIAL_SYMBOL
+Line 32: Token 'i' identified as IDENTIFIER
+Line 32: Token '++' identified as OPERATOR
+Line 32: Token ')' identified as SPECIAL_SYMBOL
+Line 32: Token '{' identified as SPECIAL_SYMBOL
+Line 33: Token 'printf' identified as IDENTIFIER
+Line 33: Token '(' identified as SPECIAL_SYMBOL
+Line 33: Token '"Enter grade for student %d: "' identified as STRING_CONSTANT
+Line 33: Token ',' identified as SPECIAL_SYMBOL
+Line 33: Token 'i' identified as IDENTIFIER
+Line 33: Token '+' identified as OPERATOR
+Line 33: Token '1' identified as INTEGER_CONSTANT
+Line 33: Token ')' identified as SPECIAL_SYMBOL
+Line 33: Token ';' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 34
+Multiline Comment Starts at line 36
+Multiline Comment Ends at line 37
+Line 38: Token 'if' identified as KEYWORD
+Line 38: Token '(' identified as SPECIAL_SYMBOL
+Line 38: Token 'grades' identified as IDENTIFIER
+Line 38: Token '[' identified as SPECIAL_SYMBOL
+Line 38: Token 'i' identified as IDENTIFIER
+Line 38: Token ']' identified as SPECIAL_SYMBOL
+Line 38: Token '>=' identified as OPERATOR
+Line 38: Token '0.0' identified as FLOAT_CONSTANT
+Line 38: Token '&&' identified as OPERATOR
+Line 38: Token 'grades' identified as IDENTIFIER
+Line 38: Token '[' identified as SPECIAL_SYMBOL
+Line 38: Token 'i' identified as IDENTIFIER
+Line 38: Token ']' identified as SPECIAL_SYMBOL
+Line 38: Token '<=' identified as OPERATOR
+Line 38: Token '100.0' identified as FLOAT_CONSTANT
+Line 38: Token ')' identified as SPECIAL_SYMBOL
+Line 38: Token '{' identified as SPECIAL_SYMBOL
+Line 39: Token 'if' identified as KEYWORD
+Line 39: Token '(' identified as SPECIAL_SYMBOL
+Line 39: Token 'grades' identified as IDENTIFIER
+Line 39: Token '[' identified as SPECIAL_SYMBOL
+Line 39: Token 'i' identified as IDENTIFIER
+Line 39: Token ']' identified as SPECIAL_SYMBOL
+Line 39: Token '>=' identified as OPERATOR
+Line 39: Token 'PASS_GRADE' identified as IDENTIFIER
+Line 39: Token ')' identified as SPECIAL_SYMBOL
+Line 39: Token '{' identified as SPECIAL_SYMBOL
+Line 40: Token 'printf' identified as IDENTIFIER
+Line 40: Token '(' identified as SPECIAL_SYMBOL
+Line 40: Token '"Student %d: PASS\n"' identified as STRING_CONSTANT
+Line 40: Token ',' identified as SPECIAL_SYMBOL
+Line 40: Token 'i' identified as IDENTIFIER
+Line 40: Token '+' identified as OPERATOR
+Line 40: Token '1' identified as INTEGER_CONSTANT
+Line 40: Token ')' identified as SPECIAL_SYMBOL
+Line 40: Token ';' identified as SPECIAL_SYMBOL
+Line 41: Token '}' identified as SPECIAL_SYMBOL
+Line 41: Token 'else' identified as KEYWORD
+Line 41: Token '{' identified as SPECIAL_SYMBOL
+Line 42: Token 'printf' identified as IDENTIFIER
+Line 42: Token '(' identified as SPECIAL_SYMBOL
+Line 42: Token '"Student %d: FAIL\n"' identified as STRING_CONSTANT
+Line 42: Token ',' identified as SPECIAL_SYMBOL
+Line 42: Token 'i' identified as IDENTIFIER
+Line 42: Token '+' identified as OPERATOR
+Line 42: Token '1' identified as INTEGER_CONSTANT
+Line 42: Token ')' identified as SPECIAL_SYMBOL
+Line 42: Token ';' identified as SPECIAL_SYMBOL
+Line 43: Token '}' identified as SPECIAL_SYMBOL
+Line 44: Token '}' identified as SPECIAL_SYMBOL
+Line 45: Token '}' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 47
+Line 48: Token 'float' identified as KEYWORD
+Line 48: Token 'total' identified as IDENTIFIER
+Line 48: Token '=' identified as OPERATOR
+Line 48: Token '0.0' identified as FLOAT_CONSTANT
+Line 48: Token ';' identified as SPECIAL_SYMBOL
+Line 49: Token 'for' identified as KEYWORD
+Line 49: Token '(' identified as SPECIAL_SYMBOL
+Line 49: Token 'int' identified as KEYWORD
+Line 49: Token 'j' identified as IDENTIFIER
+Line 49: Token '=' identified as OPERATOR
+Line 49: Token '0' identified as INTEGER_CONSTANT
+Line 49: Token ';' identified as SPECIAL_SYMBOL
+Line 49: Token 'j' identified as IDENTIFIER
+Line 49: Token '<' identified as OPERATOR
+Line 49: Token 'student_count' identified as IDENTIFIER
+Line 49: Token ';' identified as SPECIAL_SYMBOL
+Line 49: Token 'j' identified as IDENTIFIER
+Line 49: Token '++' identified as OPERATOR
+Line 49: Token ')' identified as SPECIAL_SYMBOL
+Line 49: Token '{' identified as SPECIAL_SYMBOL
+Line 50: Token 'total' identified as IDENTIFIER
+Line 50: Token '+' identified as OPERATOR
+Line 50: Token '=' identified as OPERATOR
+Line 50: Token 'grades' identified as IDENTIFIER
+Line 50: Token '[' identified as SPECIAL_SYMBOL
+Line 50: Token 'j' identified as IDENTIFIER
+Line 50: Token ']' identified as SPECIAL_SYMBOL
+Line 50: Token ';' identified as SPECIAL_SYMBOL
+Line 51: Token '}' identified as SPECIAL_SYMBOL
+Line 53: Token 'float' identified as KEYWORD
+Line 53: Token 'average' identified as IDENTIFIER
+Line 53: Token '=' identified as OPERATOR
+Line 53: Token 'total' identified as IDENTIFIER
+Line 53: Token '/' identified as OPERATOR
+Line 53: Token 'student_count' identified as IDENTIFIER
+Line 53: Token ';' identified as SPECIAL_SYMBOL
+Multiline Comment Starts at line 55
+Multiline Comment Ends at line 55
+Line 56: Token 'printf' identified as IDENTIFIER
+Line 56: Token '(' identified as SPECIAL_SYMBOL
+Line 56: Token '"Class Average: %f\n"' identified as STRING_CONSTANT
+Line 56: Token ',' identified as SPECIAL_SYMBOL
+Line 56: Token 'average' identified as IDENTIFIER
+Line 56: Token ')' identified as SPECIAL_SYMBOL
+Line 56: Token ';' identified as SPECIAL_SYMBOL
+Line 57: Token 'printf' identified as IDENTIFIER
+Line 57: Token '(' identified as SPECIAL_SYMBOL
+Line 57: Token '"Total Students: %d\n"' identified as STRING_CONSTANT
+Line 57: Token ',' identified as SPECIAL_SYMBOL
+Line 57: Token 'student_count' identified as IDENTIFIER
+Line 57: Token ')' identified as SPECIAL_SYMBOL
+Line 57: Token ';' identified as SPECIAL_SYMBOL
+Line 58: Token 'printf' identified as IDENTIFIER
+Line 58: Token '(' identified as SPECIAL_SYMBOL
+Line 58: Token '"Pass Grade Threshold: %f\n"' identified as STRING_CONSTANT
+Line 58: Token ',' identified as SPECIAL_SYMBOL
+Line 58: Token 'PASS_GRADE' identified as IDENTIFIER
+Line 58: Token ')' identified as SPECIAL_SYMBOL
+Line 58: Token ';' identified as SPECIAL_SYMBOL
+Multiline Comment Starts at line 60
+Multiline Comment Ends at line 62
+Line 63: Token 'return' identified as KEYWORD
+Line 63: Token '0' identified as INTEGER_CONSTANT
+Line 63: Token ';' identified as SPECIAL_SYMBOL
+Line 64: Token '}' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 66
+Line 67: Token 'int' identified as KEYWORD
+Line 67: Token 'calculate_average' identified as IDENTIFIER
+Line 67: Token '(' identified as SPECIAL_SYMBOL
+Line 67: Token 'int' identified as KEYWORD
+Line 67: Token 'scores' identified as IDENTIFIER
+Line 67: Token '[' identified as SPECIAL_SYMBOL
+Line 67: Token ']' identified as SPECIAL_SYMBOL
+Line 67: Token ',' identified as SPECIAL_SYMBOL
+Line 67: Token 'int' identified as KEYWORD
+Line 67: Token 'count' identified as IDENTIFIER
+Line 67: Token ')' identified as SPECIAL_SYMBOL
+Line 67: Token '{' identified as SPECIAL_SYMBOL
+Multiline Comment Starts at line 68
+Multiline Comment Ends at line 68
+Line 69: Token 'int' identified as KEYWORD
+Line 69: Token 'sum' identified as IDENTIFIER
+Line 69: Token '=' identified as OPERATOR
+Line 69: Token '0' identified as INTEGER_CONSTANT
+Line 69: Token ';' identified as SPECIAL_SYMBOL
+Line 70: Token 'for' identified as KEYWORD
+Line 70: Token '(' identified as SPECIAL_SYMBOL
+Line 70: Token 'int' identified as KEYWORD
+Line 70: Token 'i' identified as IDENTIFIER
+Line 70: Token '=' identified as OPERATOR
+Line 70: Token '0' identified as INTEGER_CONSTANT
+Line 70: Token ';' identified as SPECIAL_SYMBOL
+Line 70: Token 'i' identified as IDENTIFIER
+Line 70: Token '<' identified as OPERATOR
+Line 70: Token 'count' identified as IDENTIFIER
+Line 70: Token ';' identified as SPECIAL_SYMBOL
+Line 70: Token 'i' identified as IDENTIFIER
+Line 70: Token '++' identified as OPERATOR
+Line 70: Token ')' identified as SPECIAL_SYMBOL
+Line 70: Token '{' identified as SPECIAL_SYMBOL
+Line 71: Token 'sum' identified as IDENTIFIER
+Line 71: Token '+' identified as OPERATOR
+Line 71: Token '=' identified as OPERATOR
+Line 71: Token 'scores' identified as IDENTIFIER
+Line 71: Token '[' identified as SPECIAL_SYMBOL
+Line 71: Token 'i' identified as IDENTIFIER
+Line 71: Token ']' identified as SPECIAL_SYMBOL
+Line 71: Token ';' identified as SPECIAL_SYMBOL
+Line 72: Token '}' identified as SPECIAL_SYMBOL
+Line 73: Token 'return' identified as KEYWORD
+Line 73: Token 'sum' identified as IDENTIFIER
+Line 73: Token '/' identified as OPERATOR
+Line 73: Token 'count' identified as IDENTIFIER
+Line 73: Token ';' identified as SPECIAL_SYMBOL
+Line 74: Token '}' identified as SPECIAL_SYMBOL
+
+	******** SYMBOL TABLE ********
+
+SNo   | Name                 | Type            | Dimensions | Frequency    | Return Type  | Parameters Lists         
+------|----------------------|-----------------|------------|--------------|--------------|---------------------------
+1     | h                    | IDENTIFIER      | -          | 3            | -            | -                        
+2     | i                    | IDENTIFIER      | -          | 13           | -            | -                        
+3     | j                    | IDENTIFIER      | -          | 4            | -            | -                        
+4     | if                   | KEYWORD         | -          | 2            | -            | -                        
+5     | for                  | KEYWORD         | -          | 3            | -            | -                        
+6     | int                  | KEYWORD         | -          | 12           | -            | -                        
+7     | sum                  | IDENTIFIER      | -          | 3            | -            | -                        
+8     | student_names        | IDENTIFIER      | -          | 1            | -            | -                        
+9     | char                 | KEYWORD         | -          | 1            | -            | -                        
+10    | student_count        | IDENTIFIER      | -          | 5            | -            | -                        
+11    | else                 | KEYWORD         | -          | 1            | -            | -                        
+12    | main()               | IDENTIFIER      | -          | 1            | -            | -                        
+13    | float                | KEYWORD         | -          | 3            | -            | -                        
+14    | stdio                | IDENTIFIER      | -          | 1            | -            | -                        
+15    | total                | IDENTIFIER      | -          | 3            | -            | -                        
+16    | count                | IDENTIFIER      | -          | 4            | -            | -                        
+17    | grades               | IDENTIFIER      | -          | 5            | -            | -                        
+18    | stdlib               | IDENTIFIER      | -          | 1            | -            | -                        
+19    | #define              | KEYWORD         | -          | 2            | -            | -                        
+20    | scores               | IDENTIFIER      | -          | 3            | -            | -                        
+21    | printf               | IDENTIFIER      | -          | 7            | -            | -                        
+22    | string               | IDENTIFIER      | -          | 1            | -            | -                        
+23    | return               | KEYWORD         | -          | 2            | -            | -                        
+24    | average              | IDENTIFIER      | -          | 2            | -            | -                        
+25    | PASS_GRADE           | DEFINED IDENTIFIER | -          | 3            | -            | -                        
+26    | calculate_average    | IDENTIFIER      | -          | 2            | -            | -                        
+27    | #include             | KEYWORD         | -          | 3            | -            | -                        
+28    | MAX_STUDENTS         | DEFINED IDENTIFIER | -          | 3            | -            | -                        
+
+	******** CONSTANT TABLE ********
+
+SNo   | Variable Name        | Line Number  | Value                | Type           
+------|----------------------|--------------|----------------------|------------------
+1     | (                    | 16           | (                    | SPECIAL SYMBOL 
+2     | )                    | 16           | )                    | SPECIAL SYMBOL 
+3     | +                    | 33           | +                    | OPERATOR       
+4     | ,                    | 16           | ,                    | SPECIAL SYMBOL 
+5     | /                    | 53           | /                    | OPERATOR       
+6     | 0                    | 21           | 0                    | INTEGER CONSTANT
+7     | 1                    | 33           | 1                    | INTEGER CONSTANT
+8     | ;                    | 16           | ;                    | SPECIAL SYMBOL 
+9     | <                    | 2            | <                    | OPERATOR       
+10    | =                    | 21           | =                    | OPERATOR       
+11    | >                    | 2            | >                    | OPERATOR       
+12    | &&                   | 38           | &&                   | OPERATOR       
+13    | ++                   | 32           | ++                   | OPERATOR       
+14    | [                    | 16           | [                    | SPECIAL SYMBOL 
+15    | ]                    | 16           | ]                    | SPECIAL SYMBOL 
+16    | 50                   | 6            | 50                   | INTEGER CONSTANT
+17    | <=                   | 38           | <=                   | OPERATOR       
+18    | >=                   | 38           | >=                   | OPERATOR       
+19    | {                    | 19           | {                    | SPECIAL SYMBOL 
+20    | }                    | 41           | }                    | SPECIAL SYMBOL 
+21    | 0.0                  | 38           | 0.0                  | FLOATING POINT CONSTANT
+22    | 60.0                 | 7            | 60.0                 | FLOATING POINT CONSTANT
+23    | 100.0                | 38           | 100.0                | FLOATING POINT CONSTANT
+24    | "Pass Grade Threshold: %f\n" | 58           | "Pass Grade Threshold: %f\n" | STRING CONSTANT
+25    | "Enter number of students: " | 26           | "Enter number of students: " | STRING CONSTANT
+26    | "Enter grade for student %d: " | 33           | "Enter grade for student %d: " | STRING CONSTANT
+27    | "Student %d: FAIL\n" | 42           | "Student %d: FAIL\n" | STRING CONSTANT
+28    | "Student %d: PASS\n" | 40           | "Student %d: PASS\n" | STRING CONSTANT
+29    | "Class Average: %f\n" | 56           | "Class Average: %f\n" | STRING CONSTANT
+30    | "Total Students: %d\n" | 57           | "Total Students: %d\n" | STRING CONSTANT

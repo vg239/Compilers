@@ -351,8 +351,8 @@ static void yynoreturn yy_fatal_error ( const char* msg  );
 	(yy_hold_char) = *yy_cp; \
 	*yy_cp = '\0'; \
 	(yy_c_buf_p) = yy_cp;
-#define YY_NUM_RULES 75
-#define YY_END_OF_BUFFER 76
+#define YY_NUM_RULES 77
+#define YY_END_OF_BUFFER 78
 /* This struct is not used in this scanner,
    but its presence is necessary. */
 struct yy_trans_info
@@ -360,33 +360,33 @@ struct yy_trans_info
 	flex_int32_t yy_verify;
 	flex_int32_t yy_nxt;
 	};
-static const flex_int16_t yy_accept[225] =
+static const flex_int16_t yy_accept[224] =
     {   0,
-        1,    1,   76,   74,    2,    5,    1,   74,   67,   74,
-       54,   74,   74,   68,   69,   52,   50,   59,   51,   53,
-       64,   60,   55,   49,   56,   73,   38,   38,   38,   38,
+        1,    1,   78,   76,    2,    5,    1,   76,   67,   76,
+       54,   76,   76,   68,   69,   52,   50,   59,   51,   53,
+       64,   60,   55,   49,   56,   75,   38,   72,   73,   38,
        38,   38,   38,   38,   38,   38,   38,   38,   38,   38,
-       38,   38,   38,   70,   74,   71,    2,    1,   46,    0,
-        0,    0,   66,   48,    0,   42,   57,   39,   58,   41,
-       40,    0,   64,   73,   73,   43,   45,   44,   38,   38,
-       38,   38,   38,   38,   38,   13,   38,   38,   38,   38,
-       38,   38,   21,   38,   38,   38,   38,   38,   38,   38,
-       38,   38,   38,   38,   38,   47,    0,    0,    0,    4,
+       38,   38,   38,   38,   38,   70,   76,   71,    2,    1,
+       46,    0,    3,    0,    0,   66,   48,    0,    4,   42,
+       57,   39,   58,   41,   40,    0,   64,   75,   75,   43,
+       45,   44,   38,   38,   38,   38,   38,   38,   38,   13,
+       38,   38,   38,   38,   38,   38,   21,   38,   38,   38,
+       38,   38,   38,   38,   38,   38,   38,   38,   38,   47,
 
-        0,   39,   65,   38,   38,   38,   38,   38,   38,   38,
-       38,   38,   38,   38,   19,   38,   22,   38,   38,   38,
+        0,    0,    0,   39,   65,   38,   38,   38,   38,   38,
+       38,   38,   38,   38,   38,   38,   19,   38,   22,   38,
        38,   38,   38,   38,   38,   38,   38,   38,   38,   38,
-       38,   38,   38,    0,    0,    0,    0,   39,   72,    6,
+       38,   38,   38,   38,   38,    0,    0,   39,   74,    6,
        38,    8,    9,   38,   38,   38,   38,   15,   16,   38,
        38,   20,   23,   38,   38,   38,   38,   38,   38,   38,
-       38,   38,   38,   38,   38,   35,   38,   38,    3,    0,
-        0,   72,    7,   10,   38,   38,   38,   38,   18,    0,
-       38,   38,   26,   38,   38,   38,   38,   38,   38,   33,
-       38,   38,   37,    0,    0,   38,   38,   14,   17,   63,
+       38,   38,   38,   38,   38,   35,   38,   38,    0,    0,
+       74,    7,   10,   38,   38,   38,   38,   18,    0,   38,
+       38,   26,   38,   38,   38,   38,   38,   38,   33,   38,
+       38,   37,    0,    0,   38,   38,   14,   17,   63,   38,
 
-       38,   25,   27,   28,   29,   30,   31,   38,   38,   38,
-       62,    0,   38,   12,   38,   32,   38,   38,   61,   11,
-       24,   34,   36,    0
+       25,   27,   28,   29,   30,   31,   38,   38,   38,   62,
+        0,   38,   12,   38,   32,   38,   38,   61,   11,   24,
+       34,   36,    0
     } ;
 
 static const YY_CHAR yy_ec[256] =
@@ -400,11 +400,11 @@ static const YY_CHAR yy_ec[256] =
        22,   23,    1,   24,   25,   25,   25,   25,   25,   25,
        25,   25,   25,   25,   25,   25,   25,   25,   25,   25,
        25,   25,   25,   25,   25,   25,   25,   25,   25,   25,
-        1,    1,    1,   26,   27,    1,   28,   29,   30,   31,
+       26,    1,   27,    1,   28,    1,   29,   30,   31,   32,
 
-       32,   33,   34,   35,   36,   25,   37,   38,   39,   40,
-       41,   42,   25,   43,   44,   45,   46,   47,   48,   49,
-       50,   51,   52,   53,   54,    1,    1,    1,    1,    1,
+       33,   34,   35,   36,   37,   25,   38,   39,   40,   41,
+       42,   43,   25,   44,   45,   46,   47,   48,   49,   50,
+       51,   52,   53,   54,   55,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
@@ -421,150 +421,150 @@ static const YY_CHAR yy_ec[256] =
         1,    1,    1,    1,    1
     } ;
 
-static const YY_CHAR yy_meta[55] =
+static const YY_CHAR yy_meta[56] =
     {   0,
-        1,    1,    2,    1,    1,    1,    1,    1,    1,    1,
-        1,    1,    1,    1,    1,    1,    3,    1,    4,    1,
-        1,    1,    1,    3,    4,    1,    4,    4,    4,    4,
-        4,    4,    4,    4,    4,    4,    4,    4,    4,    4,
-        4,    4,    4,    4,    4,    4,    4,    4,    4,    4,
-        4,    1,    1,    1
+        1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
+        1,    1,    1,    1,    1,    1,    2,    1,    3,    1,
+        1,    1,    1,    2,    3,    1,    1,    3,    3,    3,
+        3,    3,    3,    3,    3,    3,    3,    3,    3,    3,
+        3,    3,    3,    3,    3,    3,    3,    3,    3,    3,
+        3,    3,    1,    1,    1
     } ;
 
-static const flex_int16_t yy_base[229] =
+static const flex_int16_t yy_base[228] =
     {   0,
-        0,    0,  264,  265,  261,  265,  258,  239,    0,   24,
-       25,  251,    0,  265,  265,  241,   43,  265,   45,   50,
-       48,  265,  236,  235,  234,   56,    0,  209,  211,   42,
-       44,   41,   46,  212,   26,  211,  223,  218,   53,  199,
-      208,  206,  211,  265,  192,  265,  242,  239,  265,  216,
-      209,  200,  265,  265,  229,  265,  265,   74,  265,  265,
-      265,  219,   75,   78,  220,  265,  265,  265,    0,  191,
-      203,  190,  205,  192,  198,  184,  185,  182,  182,  185,
-      182,  179,    0,  178,  182,  185,   62,  179,   52,   72,
-      183,  176,   38,   68,  181,  265,   97,  183,  185,  265,
+        0,    0,  260,  261,  257,  261,  254,  235,  250,   24,
+       25,  246,  244,  261,  261,  235,   44,  261,   46,   51,
+       49,  261,  230,  229,  228,   57,    0,  261,  261,  202,
+      204,   42,   44,   41,   46,  205,   26,  204,  216,  211,
+       53,  192,  201,  199,  204,  261,  185,  261,  236,  233,
+      261,  230,  261,  202,  193,  261,  261,  223,  261,  261,
+      261,   75,  261,  261,  261,  213,   76,   79,  214,  261,
+      261,  261,    0,  184,  196,  183,  198,  185,  191,  177,
+      178,  175,  175,  178,  175,  172,    0,  171,  175,  178,
+       62,  172,   52,   72,  176,  169,   38,   68,  174,  261,
 
-      195,   91,   92,  172,  184,  179,  167,   68,  181,  179,
-      175,  167,  173,  176,    0,  162,    0,  168,  161,  164,
-      153,  155,  157,  164,  150,  148,  148,  160,  150,  154,
-      158,  160,  149,  180,  179,  148,  145,  163,   97,    0,
-      144,    0,    0,  135,  143,  132,  139,    0,    0,  133,
-      130,    0,    0,  163,  129,  129,  126,  138,  128,  132,
-      137,  136,  134,  124,  129,    0,  117,  129,  265,  120,
-      113,  100,    0,    0,  118,  119,  124,  115,    0,  142,
-      108,  112,    0,  116,  110,  110,   94,  103,  105,    0,
-       96,   99,    0,  102,  102,   86,   86,    0,    0,  265,
+      176,  178,  189,   92,   93,  165,  177,  172,  160,   68,
+      174,  172,  168,  160,  166,  169,    0,  155,    0,  161,
+      154,  157,  146,  148,  150,  157,  143,  141,  141,  153,
+      143,  147,  151,  153,  142,  143,  140,  159,   98,    0,
+      139,    0,    0,  130,  138,  127,  134,    0,    0,  128,
+      125,    0,    0,  159,  124,  124,  121,  133,  123,  127,
+      132,  131,  129,  119,  124,    0,  112,  124,  115,  108,
+      101,    0,    0,  113,  114,  119,  110,    0,  138,  103,
+      107,    0,  115,  112,  114,   98,  107,  109,    0,  100,
+      103,    0,  106,  106,   90,   90,    0,    0,  261,  102,
 
-       97,    0,    0,    0,    0,    0,    0,   93,   93,   86,
-      265,   91,   90,    0,   78,    0,   89,   86,  265,    0,
-        0,    0,    0,  265,  141,  145,  147,   74
+        0,    0,    0,    0,    0,    0,  100,  100,   93,  261,
+       98,   97,    0,   85,    0,   87,   73,  261,    0,    0,
+        0,    0,  261,  120,  123,  125,   76
     } ;
 
-static const flex_int16_t yy_def[229] =
+static const flex_int16_t yy_def[228] =
     {   0,
-      224,    1,  224,  224,  224,  224,  224,  224,  225,  224,
-      224,  224,  226,  224,  224,  224,  224,  224,  224,  224,
-      227,  224,  224,  224,  224,  227,  228,  228,  228,  228,
-      228,  228,  228,  228,  228,  228,  228,  228,  228,  228,
-      228,  228,  228,  224,  224,  224,  224,  224,  224,  224,
-      224,  224,  224,  224,  224,  224,  224,  224,  224,  224,
-      224,  224,  227,  227,  227,  224,  224,  224,  228,  228,
-      228,  228,  228,  228,  228,  228,  228,  228,  228,  228,
-      228,  228,  228,  228,  228,  228,  228,  228,  228,  228,
-      228,  228,  228,  228,  228,  224,  224,  224,  224,  224,
+      223,    1,  223,  223,  223,  223,  223,  223,  224,  223,
+      223,  223,  225,  223,  223,  223,  223,  223,  223,  223,
+      226,  223,  223,  223,  223,  226,  227,  223,  223,  227,
+      227,  227,  227,  227,  227,  227,  227,  227,  227,  227,
+      227,  227,  227,  227,  227,  223,  223,  223,  223,  223,
+      223,  224,  223,  223,  223,  223,  223,  225,  223,  223,
+      223,  223,  223,  223,  223,  223,  226,  226,  226,  223,
+      223,  223,  227,  227,  227,  227,  227,  227,  227,  227,
+      227,  227,  227,  227,  227,  227,  227,  227,  227,  227,
+      227,  227,  227,  227,  227,  227,  227,  227,  227,  223,
 
-      224,  224,  224,  228,  228,  228,  228,  228,  228,  228,
-      228,  228,  228,  228,  228,  228,  228,  228,  228,  228,
-      228,  228,  228,  228,  228,  228,  228,  228,  228,  228,
-      228,  228,  228,  224,  224,  224,  224,  224,  224,  228,
-      228,  228,  228,  228,  228,  228,  228,  228,  228,  228,
-      228,  228,  228,  228,  228,  228,  228,  228,  228,  228,
-      228,  228,  228,  228,  228,  228,  228,  228,  224,  224,
-      224,  224,  228,  228,  228,  228,  228,  228,  228,  224,
-      228,  228,  228,  228,  228,  228,  228,  228,  228,  228,
-      228,  228,  228,  224,  224,  228,  228,  228,  228,  224,
+      223,  223,  223,  223,  223,  227,  227,  227,  227,  227,
+      227,  227,  227,  227,  227,  227,  227,  227,  227,  227,
+      227,  227,  227,  227,  227,  227,  227,  227,  227,  227,
+      227,  227,  227,  227,  227,  223,  223,  223,  223,  227,
+      227,  227,  227,  227,  227,  227,  227,  227,  227,  227,
+      227,  227,  227,  227,  227,  227,  227,  227,  227,  227,
+      227,  227,  227,  227,  227,  227,  227,  227,  223,  223,
+      223,  227,  227,  227,  227,  227,  227,  227,  223,  227,
+      227,  227,  227,  227,  227,  227,  227,  227,  227,  227,
+      227,  227,  223,  223,  227,  227,  227,  227,  223,  227,
 
-      228,  228,  228,  228,  228,  228,  228,  228,  228,  228,
-      224,  224,  228,  228,  228,  228,  228,  228,  224,  228,
-      228,  228,  228,    0,  224,  224,  224,  224
+      227,  227,  227,  227,  227,  227,  227,  227,  227,  223,
+      223,  227,  227,  227,  227,  227,  227,  223,  227,  227,
+      227,  227,    0,  223,  223,  223,  223
     } ;
 
-static const flex_int16_t yy_nxt[320] =
+static const flex_int16_t yy_nxt[317] =
     {   0,
         4,    5,    6,    7,    8,    9,   10,   11,   12,   13,
        14,   15,   16,   17,   18,   19,    4,   20,   21,   22,
-       23,   24,   25,   26,   27,    4,    4,   28,   29,   30,
-       31,   32,   33,   34,   27,   35,   27,   36,   37,   27,
-       27,   27,   38,   39,   40,   41,   42,   43,   27,   27,
-       27,   44,   45,   46,   51,   53,   57,   53,   83,   52,
-       59,   58,   60,   58,   62,   84,   63,   61,   53,   72,
-       53,   64,  224,  129,   64,   75,   73,   69,   77,   64,
-       78,  130,   74,   80,   76,  123,   81,   88,   89,   79,
-      101,   62,  102,   63,  224,  120,   64,   90,   64,  125,
+       23,   24,   25,   26,   27,   28,   29,    4,   30,   31,
+       32,   33,   34,   35,   36,   27,   37,   27,   38,   39,
+       27,   27,   27,   40,   41,   42,   43,   44,   45,   27,
+       27,   27,   46,   47,   48,   54,   56,   61,   56,   87,
+       55,   63,   62,   64,   62,   66,   88,   67,   65,   56,
+       76,   56,   68,  223,  131,   68,   79,   77,   73,   81,
+       68,   82,  132,   78,   84,   80,  125,   85,   92,   93,
+       83,  103,   66,  104,   67,  223,  122,   68,   94,   68,
 
-       91,   64,  124,  131,  134,  132,  121,  101,  139,  102,
-      103,  144,  145,  172,  126,  172,  172,  223,  172,  222,
-      221,  220,  219,  218,  217,  216,  135,  135,  215,  135,
-      214,  213,  212,  211,  210,  209,  208,  207,  206,  205,
-      135,   50,  204,   50,   50,   55,  203,   55,   55,   65,
-       65,  202,  201,  200,  199,  198,  197,  196,  195,  194,
-      193,  192,  191,  190,  189,  188,  187,  186,  185,  184,
-      183,  182,  181,  180,  179,  178,  177,  176,  175,  174,
-      173,  138,  171,  170,  169,  169,  168,  167,  166,  165,
-      164,  163,  162,  161,  160,  159,  158,  157,  156,  155,
+      127,   95,   68,  126,  133,  222,  134,  123,  103,  139,
+      104,  105,  144,  145,  171,  128,  171,  171,  221,  171,
+       52,   52,   52,   58,   58,   58,   69,   69,  220,  219,
+      218,  217,  216,  215,  214,  213,  212,  211,  210,  209,
+      208,  207,  206,  205,  204,  203,  202,  201,  200,  199,
+      198,  197,  196,  195,  194,  193,  192,  191,  190,  189,
+      188,  187,  186,  185,  184,  183,  182,  181,  180,  179,
+      178,  177,  176,  175,  174,  173,  172,  138,  170,  169,
+      168,  167,  166,  165,  164,  163,  162,  161,  160,  159,
+      158,  157,  156,  155,  154,  153,  152,  151,  150,  149,
 
-      154,  153,  152,  151,  150,  149,  148,  147,  146,  143,
-      142,  141,  140,  138,  137,  136,  133,  128,  127,  122,
-      119,  118,  117,  116,  115,  114,  113,  112,  111,  110,
-      109,  108,  107,  106,  105,  104,  224,  103,  100,   99,
-       98,   97,   48,   47,   96,   95,   94,   93,   92,   87,
-       86,   85,   82,   71,   70,   68,   67,   66,   56,   54,
-       49,   48,   47,  224,    3,  224,  224,  224,  224,  224,
-      224,  224,  224,  224,  224,  224,  224,  224,  224,  224,
-      224,  224,  224,  224,  224,  224,  224,  224,  224,  224,
-      224,  224,  224,  224,  224,  224,  224,  224,  224,  224,
+      148,  147,  146,  143,  142,  141,  140,  138,  137,  136,
+      135,  130,  129,  124,  121,  120,  119,  118,  117,  116,
+      115,  114,  113,  112,  111,  110,  109,  108,  107,  106,
+      223,  105,   59,  102,  101,   53,   50,   49,  100,   99,
+       98,   97,   96,   91,   90,   89,   86,   75,   74,   72,
+       71,   70,   60,   59,   57,   53,   51,   50,   49,  223,
+        3,  223,  223,  223,  223,  223,  223,  223,  223,  223,
+      223,  223,  223,  223,  223,  223,  223,  223,  223,  223,
+      223,  223,  223,  223,  223,  223,  223,  223,  223,  223,
+      223,  223,  223,  223,  223,  223,  223,  223,  223,  223,
 
-      224,  224,  224,  224,  224,  224,  224,  224,  224,  224,
-      224,  224,  224,  224,  224,  224,  224,  224,  224
+      223,  223,  223,  223,  223,  223,  223,  223,  223,  223,
+      223,  223,  223,  223,  223,  223
     } ;
 
-static const flex_int16_t yy_chk[320] =
+static const flex_int16_t yy_chk[317] =
     {   0,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
-        1,    1,    1,    1,   10,   11,   17,   11,   35,   10,
-       19,   17,   20,   19,   21,   35,   21,   20,   11,   30,
-       11,   21,   26,   93,   26,   31,   30,  228,   32,   26,
-       32,   93,   30,   33,   31,   89,   33,   39,   39,   32,
-       58,   63,   58,   63,   64,   87,   64,   39,   63,   90,
+        1,    1,    1,    1,    1,   10,   11,   17,   11,   37,
+       10,   19,   17,   20,   19,   21,   37,   21,   20,   11,
+       32,   11,   21,   26,   97,   26,   33,   32,  227,   34,
+       26,   34,   97,   32,   35,   33,   93,   35,   41,   41,
+       34,   62,   67,   62,   67,   68,   91,   68,   41,   67,
 
-       39,   64,   89,   94,   97,   94,   87,  102,  103,  102,
-      103,  108,  108,  139,   90,  139,  172,  218,  172,  217,
-      215,  213,  212,  210,  209,  208,   97,   97,  201,   97,
-      197,  196,  195,  194,  192,  191,  189,  188,  187,  186,
-       97,  225,  185,  225,  225,  226,  184,  226,  226,  227,
-      227,  182,  181,  180,  178,  177,  176,  175,  171,  170,
-      168,  167,  165,  164,  163,  162,  161,  160,  159,  158,
-      157,  156,  155,  154,  151,  150,  147,  146,  145,  144,
-      141,  138,  137,  136,  135,  134,  133,  132,  131,  130,
-      129,  128,  127,  126,  125,  124,  123,  122,  121,  120,
+       94,   41,   68,   93,   98,  217,   98,   91,  104,  105,
+      104,  105,  110,  110,  139,   94,  139,  171,  216,  171,
+      224,  224,  224,  225,  225,  225,  226,  226,  214,  212,
+      211,  209,  208,  207,  200,  196,  195,  194,  193,  191,
+      190,  188,  187,  186,  185,  184,  183,  181,  180,  179,
+      177,  176,  175,  174,  170,  169,  168,  167,  165,  164,
+      163,  162,  161,  160,  159,  158,  157,  156,  155,  154,
+      151,  150,  147,  146,  145,  144,  141,  138,  137,  136,
+      135,  134,  133,  132,  131,  130,  129,  128,  127,  126,
+      125,  124,  123,  122,  121,  120,  118,  116,  115,  114,
 
-      119,  118,  116,  114,  113,  112,  111,  110,  109,  107,
-      106,  105,  104,  101,   99,   98,   95,   92,   91,   88,
-       86,   85,   84,   82,   81,   80,   79,   78,   77,   76,
-       75,   74,   73,   72,   71,   70,   65,   62,   55,   52,
-       51,   50,   48,   47,   45,   43,   42,   41,   40,   38,
-       37,   36,   34,   29,   28,   25,   24,   23,   16,   12,
-        8,    7,    5,    3,  224,  224,  224,  224,  224,  224,
-      224,  224,  224,  224,  224,  224,  224,  224,  224,  224,
-      224,  224,  224,  224,  224,  224,  224,  224,  224,  224,
-      224,  224,  224,  224,  224,  224,  224,  224,  224,  224,
+      113,  112,  111,  109,  108,  107,  106,  103,  102,  101,
+       99,   96,   95,   92,   90,   89,   88,   86,   85,   84,
+       83,   82,   81,   80,   79,   78,   77,   76,   75,   74,
+       69,   66,   58,   55,   54,   52,   50,   49,   47,   45,
+       44,   43,   42,   40,   39,   38,   36,   31,   30,   25,
+       24,   23,   16,   13,   12,    9,    8,    7,    5,    3,
+      223,  223,  223,  223,  223,  223,  223,  223,  223,  223,
+      223,  223,  223,  223,  223,  223,  223,  223,  223,  223,
+      223,  223,  223,  223,  223,  223,  223,  223,  223,  223,
+      223,  223,  223,  223,  223,  223,  223,  223,  223,  223,
 
-      224,  224,  224,  224,  224,  224,  224,  224,  224,  224,
-      224,  224,  224,  224,  224,  224,  224,  224,  224
+      223,  223,  223,  223,  223,  223,  223,  223,  223,  223,
+      223,  223,  223,  223,  223,  223
     } ;
 
 static yy_state_type yy_last_accepting_state;
@@ -835,13 +835,13 @@ yy_match:
 			while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 				{
 				yy_current_state = (int) yy_def[yy_current_state];
-				if ( yy_current_state >= 225 )
+				if ( yy_current_state >= 224 )
 					yy_c = yy_meta[yy_c];
 				}
 			yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
 			++yy_cp;
 			}
-		while ( yy_base[yy_current_state] != 265 );
+		while ( yy_base[yy_current_state] != 261 );
 
 yy_find_action:
 		yy_act = yy_accept[yy_current_state];
@@ -876,11 +876,13 @@ YY_RULE_SETUP
 {}
 	YY_BREAK
 case 3:
+/* rule 3 can match eol */
 YY_RULE_SETUP
 #line 24 "init.l"
 return 75;
 	YY_BREAK
 case 4:
+/* rule 4 can match eol */
 YY_RULE_SETUP
 #line 25 "init.l"
 return 73;
@@ -1223,25 +1225,35 @@ return 67;
 	YY_BREAK
 case 72:
 YY_RULE_SETUP
-#line 103 "init.l"
-return 71;
+#line 102 "init.l"
+return 68;
 	YY_BREAK
 case 73:
 YY_RULE_SETUP
-#line 104 "init.l"
-return 72;
+#line 103 "init.l"
+return 69;
 	YY_BREAK
 case 74:
 YY_RULE_SETUP
-#line 106 "init.l"
-{}
+#line 105 "init.l"
+return 71;
 	YY_BREAK
 case 75:
 YY_RULE_SETUP
+#line 106 "init.l"
+return 72;
+	YY_BREAK
+case 76:
+YY_RULE_SETUP
 #line 108 "init.l"
+{}
+	YY_BREAK
+case 77:
+YY_RULE_SETUP
+#line 110 "init.l"
 ECHO;
 	YY_BREAK
-#line 1245 "lex.yy.c"
+#line 1257 "lex.yy.c"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 
@@ -1538,7 +1550,7 @@ static int yy_get_next_buffer (void)
 		while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 			{
 			yy_current_state = (int) yy_def[yy_current_state];
-			if ( yy_current_state >= 225 )
+			if ( yy_current_state >= 224 )
 				yy_c = yy_meta[yy_c];
 			}
 		yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
@@ -1566,11 +1578,11 @@ static int yy_get_next_buffer (void)
 	while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 		{
 		yy_current_state = (int) yy_def[yy_current_state];
-		if ( yy_current_state >= 225 )
+		if ( yy_current_state >= 224 )
 			yy_c = yy_meta[yy_c];
 		}
 	yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
-	yy_is_jam = (yy_current_state == 224);
+	yy_is_jam = (yy_current_state == 223);
 
 		return yy_is_jam ? 0 : yy_current_state;
 }
@@ -2246,13 +2258,18 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 108 "init.l"
+#line 110 "init.l"
 
 
 struct node{
 	char token[100];
     char kind[100];
-    int counter ;
+    int counter;
+    int lineNumber;
+    char value[100];
+    char dimensions[50];
+    char returnType[50];
+    char parameters[200];
 	struct node *next;
 };
 
@@ -2270,6 +2287,11 @@ struct node *newNode(char *token, char *kind){
 	strcpy(newnode->token, token);
 	strcpy(newnode->kind, kind);
     newnode->counter = 1;
+    newnode->lineNumber = lineno;
+    strcpy(newnode->value, token);
+    strcpy(newnode->dimensions, "-");
+    strcpy(newnode->returnType, "-");
+    strcpy(newnode->parameters, "-");
 	newnode->next = NULL;
 	return newnode;
 }
@@ -2285,6 +2307,40 @@ int hashToken(char *token){
 	return num;
 }
 
+void printTokenDetails(int tokenType, char* tokenValue, int lineNum) {
+    char* tokenTypeName;
+    switch(tokenType) {
+        case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10:
+        case 11: case 12: case 13: case 14: case 15: case 16: case 17: case 18: case 19: case 20:
+        case 21: case 22: case 23: case 24: case 25: case 26: case 27: case 28: case 29: case 30:
+        case 31: case 32: case 55: case 56:
+            tokenTypeName = "KEYWORD"; break;
+        case 33: case 57:
+            tokenTypeName = "IDENTIFIER"; break;
+        case 34: case 35: case 36:
+            tokenTypeName = "COMMENT"; break;
+        case 37: case 38: case 39: case 40: case 41: case 42: case 43: case 44: case 45: case 46:
+        case 47: case 48: case 49: case 50: case 51: case 52:
+            tokenTypeName = "OPERATOR"; break;
+        case 53: case 54: case 63: case 64: case 65: case 66: case 67: case 68: case 69:
+            tokenTypeName = "SPECIAL_SYMBOL"; break;
+        case 60:
+            tokenTypeName = "INTEGER_CONSTANT"; break;
+        case 61:
+            tokenTypeName = "FLOAT_CONSTANT"; break;
+        case 62:
+            tokenTypeName = "FORMAT_SPECIFIER"; break;
+        case 73:
+            tokenTypeName = "CHARACTER_CONSTANT"; break;
+        case 74:
+            tokenTypeName = "SIGNED_CONSTANT"; break;
+        case 75:
+            tokenTypeName = "STRING_CONSTANT"; break;
+        default:
+            tokenTypeName = "UNKNOWN"; break;
+    }
+    printf("Line %d: Token '%s' identified as %s\n", lineNum, tokenValue, tokenTypeName);
+}
 void insertToHashTable(char *token, char *kind,struct hash *hashTable){
 	int flag=0;
 	int num;
@@ -2314,48 +2370,53 @@ void insertToHashTable(char *token, char *kind,struct hash *hashTable){
 }
 
 void display(){
-    printf("\n\t******** SYMBOL TABLE ********\t\t\n");
+    printf("\n\t******** SYMBOL TABLE ********\n");
     struct node *myNode;
     int i,j, k=1;
-    printf("\nSNo \t|\tToken \t\t|\tToken Type \t|\t Times Used\t\n");
+    printf("\n%-5s | %-20s | %-15s | %-10s | %-12s | %-12s | %-25s\n", 
+           "SNo", "Name", "Type", "Dimensions", "Frequency", "Return Type", "Parameters Lists");
+    printf("------|----------------------|-----------------|------------|--------------|--------------|---------------------------\n");
+    
     for (i = 0; i < MOD; i++){
         if (symbolTable[i].count == 0){
             continue;
         }
         myNode = symbolTable[i].head;
         while (myNode != NULL){
-            printf("%d\t\t", k);
-            k++;
-            printf("%s\t\t\t", myNode->token);
-            printf("%s\t\t", myNode->kind);
-            printf("%d\t\n", myNode->counter);
+            printf("%-5d | %-20s | %-15s | %-10s | %-12d | %-12s | %-25s\n", 
+                   k++, myNode->token, myNode->kind, myNode->dimensions, 
+                   myNode->counter, myNode->returnType, myNode->parameters);
             myNode = myNode->next;
         }
 	}
 
-    printf("\n\t******** CONSTANT TABLE ********\t\t\n");
-    i=0,j=0, k=1;
-    printf("\nSNo \t|\tToken \t\t|\tToken Type \t|\t Times Used\t\n");
+    printf("\n\t******** CONSTANT TABLE ********\n");
+    k=1;
+    printf("\n%-5s | %-20s | %-12s | %-20s | %-15s\n", 
+           "SNo", "Variable Name", "Line Number", "Value", "Type");
+    printf("------|----------------------|--------------|----------------------|------------------\n");
+    
     for (i = 0; i < MOD; i++){
         if (constTable[i].count == 0){
             continue;
         }
         myNode = constTable[i].head;
         while (myNode != NULL){
-            printf("%d\t\t", k);
-            k++;
-            printf("%s\t\t\t", myNode->token);
-            printf("%s\t\t", myNode->kind);
-            printf("%d\t\n", myNode->counter);
+            printf("%-5d | %-20s | %-12d | %-20s | %-15s\n", 
+                   k++, myNode->token, myNode->lineNumber, myNode->value, myNode->kind);
             myNode = myNode->next;
         }
 	}
    	return;
 }
 
-int main(){
+int main(int argc, char *argv[]){
+    if(argc != 2) {
+        printf("Usage: %s <test_file>\n", argv[0]);
+        return 1;
+    }
     int scan, singleLineCommentLineNo=0, inMultiLineComment=0, multiLineCommentStartLineNo=0, doubleQuote=0, doubleQuoteLineNumber=0, includeLineNo=0, defineLineNo=0;
-	yyin = fopen("test8.c","r");
+	yyin = fopen(argv[1],"r");
 	while(scan = yylex()){
 
 		if(lineno == singleLineCommentLineNo){
@@ -2368,9 +2429,11 @@ int main(){
             doubleQuote=0;
 		}
 		if((scan>=1 && scan<=32) && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
 			insertToHashTable(yytext, "KEYWORD",symbolTable);
 		}
 		if(scan==33 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
             if(lineno == defineLineNo){
                 insertToHashTable(yytext, "DEFINED IDENTIFIER",symbolTable);
             }
@@ -2395,33 +2458,41 @@ int main(){
 			printf("Multiline Comment Ends at line %d\n", lineno);
 		}
 		if((scan>=37 && scan<=52) && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
 			insertToHashTable(yytext, "OPERATOR",constTable);
 		}
-		if((scan==53||scan==54||scan==63||(scan>=64 && scan<=68)) && inMultiLineComment==0){
+		if((scan==53||scan==54||scan==63||(scan>=64 && scan<=69)) && inMultiLineComment==0){
 			if(scan==63){
 				doubleQuote++;
 				doubleQuoteLineNumber = lineno;
 			}
+			printTokenDetails(scan, yytext, lineno);
 			insertToHashTable(yytext, "SPECIAL SYMBOL",constTable);
 		}
 		if(scan==55 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
             insertToHashTable(yytext, "KEYWORD",symbolTable);
             includeLineNo = lineno;
 		}
         if(scan==56 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
             insertToHashTable(yytext, "KEYWORD",symbolTable);
             defineLineNo = lineno;
 		}
 		if(scan==57 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
 			insertToHashTable(yytext, "IDENTIFIER",symbolTable);
 		}
 		if(scan==60 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
 			insertToHashTable(yytext, "INTEGER CONSTANT",constTable);
 		}
 		if(scan==61 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
 			insertToHashTable(yytext, "FLOATING POINT CONSTANT",constTable);
 		}
 		if(scan==62 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
             insertToHashTable(yytext, "FORMAT SPECIFIER",constTable);
 		}
 		if(scan==71 && inMultiLineComment==0){
@@ -2431,12 +2502,15 @@ int main(){
 			printf("ERROR!! UNKNOWN TOKEN WITH \"@\" at Line %d\n",  lineno);
 		}
 		if(scan==73 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
 			insertToHashTable(yytext, "CHARACTER CONSTANT",constTable);
 		}
 		if(scan==74 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
 			insertToHashTable(yytext, "SIGNED CONSTANT",constTable);
 		}
 		if(scan==75 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
             if(lineno == includeLineNo){
                 insertToHashTable(yytext, "HEADER FILE",constTable);
             }

@@ -1,0 +1,78 @@
+Line 1: Token '#include' identified as KEYWORD
+Line 1: Token '<' identified as OPERATOR
+Line 1: Token 'stdio' identified as IDENTIFIER
+Line 1: Token 'h' identified as IDENTIFIER
+Line 1: Token '>' identified as OPERATOR
+Line 2: Token 'int' identified as KEYWORD
+Line 2: Token 'product' identified as IDENTIFIER
+Line 2: Token '(' identified as SPECIAL_SYMBOL
+Line 2: Token 'int' identified as KEYWORD
+Line 2: Token 'a' identified as IDENTIFIER
+Line 2: Token ')' identified as SPECIAL_SYMBOL
+Line 2: Token '{' identified as SPECIAL_SYMBOL
+Line 3: Token 'return' identified as KEYWORD
+Line 3: Token '5' identified as INTEGER_CONSTANT
+Line 3: Token '*' identified as OPERATOR
+Line 3: Token 'a' identified as IDENTIFIER
+Line 3: Token ';' identified as SPECIAL_SYMBOL
+Line 4: Token '}' identified as SPECIAL_SYMBOL
+Line 5: Token 'int' identified as KEYWORD
+Line 5: Token 'main()' identified as IDENTIFIER
+Line 5: Token '{' identified as SPECIAL_SYMBOL
+Line 6: Token 'int' identified as KEYWORD
+Line 6: Token 'a' identified as IDENTIFIER
+Line 6: Token '=' identified as OPERATOR
+Line 6: Token '5' identified as INTEGER_CONSTANT
+Line 6: Token ';' identified as SPECIAL_SYMBOL
+Line 7: Token 'int' identified as KEYWORD
+Line 7: Token 'b' identified as IDENTIFIER
+Line 7: Token '=' identified as OPERATOR
+Line 7: Token 'product' identified as IDENTIFIER
+Line 7: Token '(' identified as SPECIAL_SYMBOL
+Line 7: Token 'a' identified as IDENTIFIER
+Line 7: Token ')' identified as SPECIAL_SYMBOL
+Line 7: Token ';' identified as SPECIAL_SYMBOL
+Line 8: Token 'printf' identified as IDENTIFIER
+Line 8: Token '(' identified as SPECIAL_SYMBOL
+Line 8: Token '"%d "' identified as STRING_CONSTANT
+Line 8: Token ',' identified as SPECIAL_SYMBOL
+Line 8: Token 'b' identified as IDENTIFIER
+Line 8: Token ')' identified as SPECIAL_SYMBOL
+Line 8: Token ';' identified as SPECIAL_SYMBOL
+Line 9: Token 'return' identified as KEYWORD
+Line 9: Token '0' identified as INTEGER_CONSTANT
+Line 9: Token ';' identified as SPECIAL_SYMBOL
+Line 10: Token '}' identified as SPECIAL_SYMBOL
+
+	******** SYMBOL TABLE ********
+
+SNo   | Name                 | Type            | Dimensions | Frequency    | Return Type  | Parameters Lists         
+------|----------------------|-----------------|------------|--------------|--------------|---------------------------
+1     | a                    | IDENTIFIER      | -          | 4            | -            | -                        
+2     | b                    | IDENTIFIER      | -          | 2            | -            | -                        
+3     | h                    | IDENTIFIER      | -          | 1            | -            | -                        
+4     | int                  | KEYWORD         | -          | 5            | -            | -                        
+5     | main()               | IDENTIFIER      | -          | 1            | -            | -                        
+6     | stdio                | IDENTIFIER      | -          | 1            | -            | -                        
+7     | printf               | IDENTIFIER      | -          | 1            | -            | -                        
+8     | return               | KEYWORD         | -          | 2            | -            | -                        
+9     | product              | IDENTIFIER      | -          | 2            | -            | -                        
+10    | #include             | KEYWORD         | -          | 1            | -            | -                        
+
+	******** CONSTANT TABLE ********
+
+SNo   | Variable Name        | Line Number  | Value                | Type           
+------|----------------------|--------------|----------------------|------------------
+1     | (                    | 2            | (                    | SPECIAL SYMBOL 
+2     | )                    | 2            | )                    | SPECIAL SYMBOL 
+3     | *                    | 3            | *                    | OPERATOR       
+4     | ,                    | 8            | ,                    | SPECIAL SYMBOL 
+5     | 0                    | 9            | 0                    | INTEGER CONSTANT
+6     | 5                    | 3            | 5                    | INTEGER CONSTANT
+7     | ;                    | 3            | ;                    | SPECIAL SYMBOL 
+8     | <                    | 1            | <                    | OPERATOR       
+9     | =                    | 6            | =                    | OPERATOR       
+10    | >                    | 1            | >                    | OPERATOR       
+11    | {                    | 2            | {                    | SPECIAL SYMBOL 
+12    | }                    | 4            | }                    | SPECIAL SYMBOL 
+13    | "%d "                | 8            | "%d "                | STRING CONSTANT

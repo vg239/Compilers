@@ -1,0 +1,213 @@
+Single Line Comment Removed at line 1
+Line 2: Token '#include' identified as KEYWORD
+Line 2: Token '<' identified as OPERATOR
+Line 2: Token 'stdio' identified as IDENTIFIER
+Line 2: Token 'h' identified as IDENTIFIER
+Line 2: Token '>' identified as OPERATOR
+Line 4: Token 'int' identified as KEYWORD
+Line 4: Token 'main()' identified as IDENTIFIER
+Line 5: Token '{' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 6
+Line 7: Token 'int' identified as KEYWORD
+Line 7: Token 'positive' identified as IDENTIFIER
+Line 7: Token '=' identified as OPERATOR
+Line 7: Token '+123' identified as SIGNED_CONSTANT
+Line 7: Token ';' identified as SPECIAL_SYMBOL
+Line 8: Token 'int' identified as KEYWORD
+Line 8: Token 'negative' identified as IDENTIFIER
+Line 8: Token '=' identified as OPERATOR
+Line 8: Token '-456' identified as SIGNED_CONSTANT
+Line 8: Token ';' identified as SPECIAL_SYMBOL
+Line 9: Token 'float' identified as KEYWORD
+Line 9: Token 'decimal' identified as IDENTIFIER
+Line 9: Token '=' identified as OPERATOR
+Line 9: Token '3.14' identified as FLOAT_CONSTANT
+Line 9: Token ';' identified as SPECIAL_SYMBOL
+Line 10: Token 'float' identified as KEYWORD
+Line 10: Token 'scientific' identified as IDENTIFIER
+Line 10: Token '=' identified as OPERATOR
+Line 10: Token '-2.5' identified as SIGNED_CONSTANT
+Line 10: Token ';' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 12
+Line 13: Token 'int' identified as KEYWORD
+Line 13: Token 'a' identified as IDENTIFIER
+Line 13: Token '=' identified as OPERATOR
+Line 13: Token '10' identified as INTEGER_CONSTANT
+Line 13: Token ',' identified as SPECIAL_SYMBOL
+Line 13: Token 'b' identified as IDENTIFIER
+Line 13: Token '=' identified as OPERATOR
+Line 13: Token '5' identified as INTEGER_CONSTANT
+Line 13: Token ';' identified as SPECIAL_SYMBOL
+Line 14: Token 'int' identified as KEYWORD
+Line 14: Token 'sum' identified as IDENTIFIER
+Line 14: Token '=' identified as OPERATOR
+Line 14: Token 'a' identified as IDENTIFIER
+Line 14: Token '+' identified as OPERATOR
+Line 14: Token 'b' identified as IDENTIFIER
+Line 14: Token ';' identified as SPECIAL_SYMBOL
+Line 15: Token 'int' identified as KEYWORD
+Line 15: Token 'diff' identified as IDENTIFIER
+Line 15: Token '=' identified as OPERATOR
+Line 15: Token 'a' identified as IDENTIFIER
+Line 15: Token '-' identified as OPERATOR
+Line 15: Token 'b' identified as IDENTIFIER
+Line 15: Token ';' identified as SPECIAL_SYMBOL
+Line 16: Token 'int' identified as KEYWORD
+Line 16: Token 'product' identified as IDENTIFIER
+Line 16: Token '=' identified as OPERATOR
+Line 16: Token 'a' identified as IDENTIFIER
+Line 16: Token '*' identified as OPERATOR
+Line 16: Token 'b' identified as IDENTIFIER
+Line 16: Token ';' identified as SPECIAL_SYMBOL
+Line 17: Token 'int' identified as KEYWORD
+Line 17: Token 'quotient' identified as IDENTIFIER
+Line 17: Token '=' identified as OPERATOR
+Line 17: Token 'a' identified as IDENTIFIER
+Line 17: Token '/' identified as OPERATOR
+Line 17: Token 'b' identified as IDENTIFIER
+Line 17: Token ';' identified as SPECIAL_SYMBOL
+Line 18: Token 'int' identified as KEYWORD
+Line 18: Token 'remainder' identified as IDENTIFIER
+Line 18: Token '=' identified as OPERATOR
+Line 18: Token 'a' identified as IDENTIFIER
+Line 18: Token '%' identified as OPERATOR
+Line 18: Token 'b' identified as IDENTIFIER
+Line 18: Token ';' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 20
+Line 21: Token 'if' identified as KEYWORD
+Line 21: Token '(' identified as SPECIAL_SYMBOL
+Line 21: Token 'a' identified as IDENTIFIER
+Line 21: Token '>=' identified as OPERATOR
+Line 21: Token 'b' identified as IDENTIFIER
+Line 21: Token '&&' identified as OPERATOR
+Line 21: Token 'a' identified as IDENTIFIER
+Line 21: Token '!=' identified as OPERATOR
+Line 21: Token 'b' identified as IDENTIFIER
+Line 21: Token ')' identified as SPECIAL_SYMBOL
+Line 21: Token '{' identified as SPECIAL_SYMBOL
+Line 22: Token 'printf' identified as IDENTIFIER
+Line 22: Token '(' identified as SPECIAL_SYMBOL
+Line 22: Token '"a is greater than b\n"' identified as STRING_CONSTANT
+Line 22: Token ')' identified as SPECIAL_SYMBOL
+Line 22: Token ';' identified as SPECIAL_SYMBOL
+Line 23: Token '}' identified as SPECIAL_SYMBOL
+Line 25: Token 'if' identified as KEYWORD
+Line 25: Token '(' identified as SPECIAL_SYMBOL
+Line 25: Token 'a' identified as IDENTIFIER
+Line 25: Token '<=' identified as OPERATOR
+Line 25: Token '20' identified as INTEGER_CONSTANT
+Line 25: Token '||' identified as OPERATOR
+Line 25: Token 'b' identified as IDENTIFIER
+Line 25: Token '==' identified as OPERATOR
+Line 25: Token '5' identified as INTEGER_CONSTANT
+Line 25: Token ')' identified as SPECIAL_SYMBOL
+Line 25: Token '{' identified as SPECIAL_SYMBOL
+Line 26: Token 'printf' identified as IDENTIFIER
+Line 26: Token '(' identified as SPECIAL_SYMBOL
+Line 26: Token '"Condition satisfied\n"' identified as STRING_CONSTANT
+Line 26: Token ')' identified as SPECIAL_SYMBOL
+Line 26: Token ';' identified as SPECIAL_SYMBOL
+Line 27: Token '}' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 29
+Line 30: Token 'a' identified as IDENTIFIER
+Line 30: Token '++' identified as OPERATOR
+Line 30: Token ';' identified as SPECIAL_SYMBOL
+Line 31: Token '--' identified as OPERATOR
+Line 31: Token 'b' identified as IDENTIFIER
+Line 31: Token ';' identified as SPECIAL_SYMBOL
+Multiline Comment Starts at line 33
+Multiline Comment Ends at line 34
+Line 35: Token 'printf' identified as IDENTIFIER
+Line 35: Token '(' identified as SPECIAL_SYMBOL
+Line 35: Token '"Sum: %d, Difference: %d\n"' identified as STRING_CONSTANT
+Line 35: Token ',' identified as SPECIAL_SYMBOL
+Line 35: Token 'sum' identified as IDENTIFIER
+Line 35: Token ',' identified as SPECIAL_SYMBOL
+Line 35: Token 'diff' identified as IDENTIFIER
+Line 35: Token ')' identified as SPECIAL_SYMBOL
+Line 35: Token ';' identified as SPECIAL_SYMBOL
+Line 36: Token 'printf' identified as IDENTIFIER
+Line 36: Token '(' identified as SPECIAL_SYMBOL
+Line 36: Token '"Product: %d, Quotient: %d\n"' identified as STRING_CONSTANT
+Line 36: Token ',' identified as SPECIAL_SYMBOL
+Line 36: Token 'product' identified as IDENTIFIER
+Line 36: Token ',' identified as SPECIAL_SYMBOL
+Line 36: Token 'quotient' identified as IDENTIFIER
+Line 36: Token ')' identified as SPECIAL_SYMBOL
+Line 36: Token ';' identified as SPECIAL_SYMBOL
+Line 37: Token 'printf' identified as IDENTIFIER
+Line 37: Token '(' identified as SPECIAL_SYMBOL
+Line 37: Token '"Remainder: %d\n"' identified as STRING_CONSTANT
+Line 37: Token ',' identified as SPECIAL_SYMBOL
+Line 37: Token 'remainder' identified as IDENTIFIER
+Line 37: Token ')' identified as SPECIAL_SYMBOL
+Line 37: Token ';' identified as SPECIAL_SYMBOL
+Line 39: Token 'return' identified as KEYWORD
+Line 39: Token '0' identified as INTEGER_CONSTANT
+Line 39: Token ';' identified as SPECIAL_SYMBOL
+Line 40: Token '}' identified as SPECIAL_SYMBOL
+
+	******** SYMBOL TABLE ********
+
+SNo   | Name                 | Type            | Dimensions | Frequency    | Return Type  | Parameters Lists         
+------|----------------------|-----------------|------------|--------------|--------------|---------------------------
+1     | scientific           | IDENTIFIER      | -          | 1            | -            | -                        
+2     | a                    | IDENTIFIER      | -          | 10           | -            | -                        
+3     | b                    | IDENTIFIER      | -          | 10           | -            | -                        
+4     | h                    | IDENTIFIER      | -          | 1            | -            | -                        
+5     | if                   | KEYWORD         | -          | 2            | -            | -                        
+6     | int                  | KEYWORD         | -          | 9            | -            | -                        
+7     | sum                  | IDENTIFIER      | -          | 2            | -            | -                        
+8     | diff                 | IDENTIFIER      | -          | 2            | -            | -                        
+9     | main()               | IDENTIFIER      | -          | 1            | -            | -                        
+10    | float                | KEYWORD         | -          | 2            | -            | -                        
+11    | stdio                | IDENTIFIER      | -          | 1            | -            | -                        
+12    | printf               | IDENTIFIER      | -          | 5            | -            | -                        
+13    | return               | KEYWORD         | -          | 1            | -            | -                        
+14    | decimal              | IDENTIFIER      | -          | 1            | -            | -                        
+15    | product              | IDENTIFIER      | -          | 2            | -            | -                        
+16    | #include             | KEYWORD         | -          | 1            | -            | -                        
+17    | negative             | IDENTIFIER      | -          | 1            | -            | -                        
+18    | positive             | IDENTIFIER      | -          | 1            | -            | -                        
+19    | quotient             | IDENTIFIER      | -          | 2            | -            | -                        
+20    | remainder            | IDENTIFIER      | -          | 2            | -            | -                        
+
+	******** CONSTANT TABLE ********
+
+SNo   | Variable Name        | Line Number  | Value                | Type           
+------|----------------------|--------------|----------------------|------------------
+1     | %                    | 18           | %                    | OPERATOR       
+2     | (                    | 21           | (                    | SPECIAL SYMBOL 
+3     | )                    | 21           | )                    | SPECIAL SYMBOL 
+4     | *                    | 16           | *                    | OPERATOR       
+5     | +                    | 14           | +                    | OPERATOR       
+6     | ,                    | 13           | ,                    | SPECIAL SYMBOL 
+7     | -                    | 15           | -                    | OPERATOR       
+8     | /                    | 17           | /                    | OPERATOR       
+9     | 0                    | 39           | 0                    | INTEGER CONSTANT
+10    | 5                    | 13           | 5                    | INTEGER CONSTANT
+11    | ;                    | 7            | ;                    | SPECIAL SYMBOL 
+12    | <                    | 2            | <                    | OPERATOR       
+13    | =                    | 7            | =                    | OPERATOR       
+14    | >                    | 2            | >                    | OPERATOR       
+15    | &&                   | 21           | &&                   | OPERATOR       
+16    | ++                   | 30           | ++                   | OPERATOR       
+17    | --                   | 31           | --                   | OPERATOR       
+18    | !=                   | 21           | !=                   | OPERATOR       
+19    | 10                   | 13           | 10                   | INTEGER CONSTANT
+20    | 20                   | 25           | 20                   | INTEGER CONSTANT
+21    | "Sum: %d, Difference: %d\n" | 35           | "Sum: %d, Difference: %d\n" | STRING CONSTANT
+22    | <=                   | 25           | <=                   | OPERATOR       
+23    | ==                   | 25           | ==                   | OPERATOR       
+24    | >=                   | 21           | >=                   | OPERATOR       
+25    | {                    | 5            | {                    | SPECIAL SYMBOL 
+26    | }                    | 23           | }                    | SPECIAL SYMBOL 
+27    | "Condition satisfied\n" | 26           | "Condition satisfied\n" | STRING CONSTANT
+28    | +123                 | 7            | +123                 | SIGNED CONSTANT
+29    | -2.5                 | 10           | -2.5                 | SIGNED CONSTANT
+30    | 3.14                 | 9            | 3.14                 | FLOATING POINT CONSTANT
+31    | -456                 | 8            | -456                 | SIGNED CONSTANT
+32    | ||                   | 25           | ||                   | OPERATOR       
+33    | "Product: %d, Quotient: %d\n" | 36           | "Product: %d, Quotient: %d\n" | STRING CONSTANT
+34    | "Remainder: %d\n"    | 37           | "Remainder: %d\n"    | STRING CONSTANT
+35    | "a is greater than b\n" | 22           | "a is greater than b\n" | STRING CONSTANT

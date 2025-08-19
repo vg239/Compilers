@@ -1,0 +1,170 @@
+Single Line Comment Removed at line 1
+Line 2: Token '#include' identified as KEYWORD
+Line 2: Token '<' identified as OPERATOR
+Line 2: Token 'stdio' identified as IDENTIFIER
+Line 2: Token 'h' identified as IDENTIFIER
+Line 2: Token '>' identified as OPERATOR
+Multiline Comment Starts at line 4
+Multiline Comment Ends at line 4
+Single Line Comment Removed at line 5
+Line 7: Token '#define' identified as KEYWORD
+Line 7: Token 'BUFFER_SIZE' identified as IDENTIFIER
+Line 7: Token '256' identified as INTEGER_CONSTANT
+Line 8: Token '#define' identified as KEYWORD
+Line 8: Token 'MESSAGE' identified as IDENTIFIER
+Line 8: Token '"Hello, World!"' identified as STRING_CONSTANT
+Multiline Comment Starts at line 10
+Multiline Comment Ends at line 14
+Line 16: Token 'int' identified as KEYWORD
+Line 16: Token 'main()' identified as IDENTIFIER
+Line 17: Token '{' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 18
+Line 19: Token 'char' identified as KEYWORD
+Line 19: Token 'buffer' identified as IDENTIFIER
+Line 19: Token '[' identified as SPECIAL_SYMBOL
+Line 19: Token 'BUFFER_SIZE' identified as IDENTIFIER
+Line 19: Token ']' identified as SPECIAL_SYMBOL
+Line 19: Token ';' identified as SPECIAL_SYMBOL
+Multiline Comment Starts at line 21
+Multiline Comment Ends at line 21
+Line 21: Token 'int' identified as KEYWORD
+Line 21: Token 'value' identified as IDENTIFIER
+Line 21: Token '=' identified as OPERATOR
+Line 21: Token '42' identified as INTEGER_CONSTANT
+Line 21: Token ';' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 23
+Line 24: Token 'printf' identified as IDENTIFIER
+Line 24: Token '(' identified as SPECIAL_SYMBOL
+Line 24: Token '"Integer: %d\n"' identified as STRING_CONSTANT
+Line 24: Token ',' identified as SPECIAL_SYMBOL
+Line 24: Token 'value' identified as IDENTIFIER
+Line 24: Token ')' identified as SPECIAL_SYMBOL
+Line 24: Token ';' identified as SPECIAL_SYMBOL
+Line 25: Token 'printf' identified as IDENTIFIER
+Line 25: Token '(' identified as SPECIAL_SYMBOL
+Line 25: Token '"String: %s\n"' identified as STRING_CONSTANT
+Line 25: Token ',' identified as SPECIAL_SYMBOL
+Line 25: Token 'MESSAGE' identified as IDENTIFIER
+Line 25: Token ')' identified as SPECIAL_SYMBOL
+Line 25: Token ';' identified as SPECIAL_SYMBOL
+Line 26: Token 'printf' identified as IDENTIFIER
+Line 26: Token '(' identified as SPECIAL_SYMBOL
+Line 26: Token '"Character: %c\n"' identified as STRING_CONSTANT
+Line 26: Token ',' identified as SPECIAL_SYMBOL
+Line 26: Token ''X'' identified as CHARACTER_CONSTANT
+Line 26: Token ')' identified as SPECIAL_SYMBOL
+Line 26: Token ';' identified as SPECIAL_SYMBOL
+Line 27: Token 'printf' identified as IDENTIFIER
+Line 27: Token '(' identified as SPECIAL_SYMBOL
+Line 27: Token '"Float: %f\n"' identified as STRING_CONSTANT
+Line 27: Token ',' identified as SPECIAL_SYMBOL
+Line 27: Token '3.14159' identified as FLOAT_CONSTANT
+Line 27: Token ')' identified as SPECIAL_SYMBOL
+Line 27: Token ';' identified as SPECIAL_SYMBOL
+Line 28: Token 'printf' identified as IDENTIFIER
+Line 28: Token '(' identified as SPECIAL_SYMBOL
+Line 28: Token '"Unsigned: %u\n"' identified as STRING_CONSTANT
+Line 28: Token ',' identified as SPECIAL_SYMBOL
+ERROR!! UNKNOWN TOKEN WITH "@" at Line 28
+Line 28: Token ')' identified as SPECIAL_SYMBOL
+Line 28: Token ';' identified as SPECIAL_SYMBOL
+Multiline Comment Starts at line 30
+Multiline Comment Ends at line 31
+Line 32: Token 'if' identified as KEYWORD
+Line 32: Token '(' identified as SPECIAL_SYMBOL
+Line 32: Token 'value' identified as IDENTIFIER
+Line 32: Token '>' identified as OPERATOR
+Line 32: Token '0' identified as INTEGER_CONSTANT
+Line 32: Token '&&' identified as OPERATOR
+Line 32: Token 'value' identified as IDENTIFIER
+Line 32: Token '<' identified as OPERATOR
+Line 32: Token '100' identified as INTEGER_CONSTANT
+Line 32: Token ')' identified as SPECIAL_SYMBOL
+Line 32: Token '{' identified as SPECIAL_SYMBOL
+Line 33: Token 'printf' identified as IDENTIFIER
+Line 33: Token '(' identified as SPECIAL_SYMBOL
+Line 33: Token '"Value is in range\n"' identified as STRING_CONSTANT
+Line 33: Token ')' identified as SPECIAL_SYMBOL
+Line 33: Token ';' identified as SPECIAL_SYMBOL
+Line 34: Token '}' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 36
+Line 37: Token 'int' identified as KEYWORD
+Line 37: Token 'array' identified as IDENTIFIER
+Line 37: Token '[' identified as SPECIAL_SYMBOL
+Line 37: Token ']' identified as SPECIAL_SYMBOL
+Line 37: Token '=' identified as OPERATOR
+Line 37: Token '{' identified as SPECIAL_SYMBOL
+Line 37: Token '1' identified as INTEGER_CONSTANT
+Line 37: Token ',' identified as SPECIAL_SYMBOL
+Line 37: Token '2' identified as INTEGER_CONSTANT
+Line 37: Token ',' identified as SPECIAL_SYMBOL
+Line 37: Token '3' identified as INTEGER_CONSTANT
+Line 37: Token ',' identified as SPECIAL_SYMBOL
+Line 37: Token '4' identified as INTEGER_CONSTANT
+Line 37: Token ',' identified as SPECIAL_SYMBOL
+Line 37: Token '5' identified as INTEGER_CONSTANT
+Line 37: Token '}' identified as SPECIAL_SYMBOL
+Line 37: Token ';' identified as SPECIAL_SYMBOL
+Multiline Comment Starts at line 39
+Multiline Comment Ends at line 40
+Line 41: Token 'return' identified as KEYWORD
+Line 41: Token '0' identified as INTEGER_CONSTANT
+Line 41: Token ';' identified as SPECIAL_SYMBOL
+Line 42: Token '}' identified as SPECIAL_SYMBOL
+Multiline Comment Starts at line 44
+Multiline Comment Ends at line 44
+
+	******** SYMBOL TABLE ********
+
+SNo   | Name                 | Type            | Dimensions | Frequency    | Return Type  | Parameters Lists         
+------|----------------------|-----------------|------------|--------------|--------------|---------------------------
+1     | h                    | IDENTIFIER      | -          | 1            | -            | -                        
+2     | if                   | KEYWORD         | -          | 1            | -            | -                        
+3     | int                  | KEYWORD         | -          | 3            | -            | -                        
+4     | char                 | KEYWORD         | -          | 1            | -            | -                        
+5     | main()               | IDENTIFIER      | -          | 1            | -            | -                        
+6     | MESSAGE              | DEFINED IDENTIFIER | -          | 2            | -            | -                        
+7     | value                | IDENTIFIER      | -          | 4            | -            | -                        
+8     | array                | IDENTIFIER      | -          | 1            | -            | -                        
+9     | stdio                | IDENTIFIER      | -          | 1            | -            | -                        
+10    | buffer               | IDENTIFIER      | -          | 1            | -            | -                        
+11    | #define              | KEYWORD         | -          | 2            | -            | -                        
+12    | printf               | IDENTIFIER      | -          | 6            | -            | -                        
+13    | return               | KEYWORD         | -          | 1            | -            | -                        
+14    | #include             | KEYWORD         | -          | 1            | -            | -                        
+15    | BUFFER_SIZE          | DEFINED IDENTIFIER | -          | 2            | -            | -                        
+
+	******** CONSTANT TABLE ********
+
+SNo   | Variable Name        | Line Number  | Value                | Type           
+------|----------------------|--------------|----------------------|------------------
+1     | "Float: %f\n"        | 27           | "Float: %f\n"        | STRING CONSTANT
+2     | (                    | 24           | (                    | SPECIAL SYMBOL 
+3     | )                    | 24           | )                    | SPECIAL SYMBOL 
+4     | ,                    | 24           | ,                    | SPECIAL SYMBOL 
+5     | 0                    | 32           | 0                    | INTEGER CONSTANT
+6     | 1                    | 37           | 1                    | INTEGER CONSTANT
+7     | 2                    | 37           | 2                    | INTEGER CONSTANT
+8     | 3                    | 37           | 3                    | INTEGER CONSTANT
+9     | 4                    | 37           | 4                    | INTEGER CONSTANT
+10    | 5                    | 37           | 5                    | INTEGER CONSTANT
+11    | ;                    | 19           | ;                    | SPECIAL SYMBOL 
+12    | <                    | 2            | <                    | OPERATOR       
+13    | =                    | 21           | =                    | OPERATOR       
+14    | >                    | 2            | >                    | OPERATOR       
+15    | &&                   | 32           | &&                   | OPERATOR       
+16    | [                    | 19           | [                    | SPECIAL SYMBOL 
+17    | ]                    | 19           | ]                    | SPECIAL SYMBOL 
+18    | 42                   | 21           | 42                   | INTEGER CONSTANT
+19    | {                    | 17           | {                    | SPECIAL SYMBOL 
+20    | }                    | 34           | }                    | SPECIAL SYMBOL 
+21    | "String: %s\n"       | 25           | "String: %s\n"       | STRING CONSTANT
+22    | 100                  | 32           | 100                  | INTEGER CONSTANT
+23    | 256                  | 7            | 256                  | INTEGER CONSTANT
+24    | 'X'                  | 26           | 'X'                  | CHARACTER CONSTANT
+25    | "Hello, World!"      | 8            | "Hello, World!"      | STRING CONSTANT
+26    | "Integer: %d\n"      | 24           | "Integer: %d\n"      | STRING CONSTANT
+27    | "Unsigned: %u\n"     | 28           | "Unsigned: %u\n"     | STRING CONSTANT
+28    | 3.14159              | 27           | 3.14159              | FLOATING POINT CONSTANT
+29    | "Character: %c\n"    | 26           | "Character: %c\n"    | STRING CONSTANT
+30    | "Value is in range\n" | 33           | "Value is in range\n" | STRING CONSTANT
