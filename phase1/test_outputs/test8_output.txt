@@ -1,0 +1,24 @@
+Single Line Comment Removed at line 1
+Line 2: Token '#include' identified as KEYWORD
+Line 2: Token '<' identified as OPERATOR
+Line 2: Token 'stdio' identified as IDENTIFIER
+Line 2: Token 'h' identified as IDENTIFIER
+Line 2: Token '>' identified as OPERATOR
+Multiline Comment Starts at line 4
+Single Line Comment Removed at line 10
+ERROR!! UNMATCHED COMMENT STARTING at line 4
+
+	******** SYMBOL TABLE ********
+
+SNo   | Name                 | Type            | Dimensions | Frequency    | Return Type  | Parameters Lists         
+------|----------------------|-----------------|------------|--------------|--------------|---------------------------
+1     | h                    | IDENTIFIER      | -          | 1            | -            | -                        
+2     | stdio                | IDENTIFIER      | -          | 1            | -            | -                        
+3     | #include             | KEYWORD         | -          | 1            | -            | -                        
+
+	******** CONSTANT TABLE ********
+
+SNo   | Variable Name        | Line Number  | Value                | Type           
+------|----------------------|--------------|----------------------|------------------
+1     | <                    | 2            | <                    | OPERATOR       
+2     | >                    | 2            | >                    | OPERATOR       

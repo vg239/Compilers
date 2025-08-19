@@ -12,9 +12,9 @@ underScore [_]
 space [ ]
 tab [\t]
 newline [\n]
-char \'.\'
+char \'[^\']*\'
 at [@]
-string \"(.^([%d]|[%f]|[%s]|[%c]))\"
+string \"[^\"]*\"
 
 
 %%
@@ -99,6 +99,8 @@ while return 32;
 ")" return 65;
 "{" return 66;
 "}" return 67;
+"[" return 68;
+"]" return 69;
 
 ({digit}+)\.({digit}+)\.({digit}|\.)* return 71;
 ({digit}|{at})+({alpha}|{digit}|{underScore}|{at})* return 72;
@@ -110,7 +112,12 @@ while return 32;
 struct node{
 	char token[100];
     char kind[100];
-    int counter ;
+    int counter;
+    int lineNumber;
+    char value[100];
+    char dimensions[50];
+    char returnType[50];
+    char parameters[200];
 	struct node *next;
 };
 
@@ -128,6 +135,11 @@ struct node *newNode(char *token, char *kind){
 	strcpy(newnode->token, token);
 	strcpy(newnode->kind, kind);
     newnode->counter = 1;
+    newnode->lineNumber = lineno;
+    strcpy(newnode->value, token);
+    strcpy(newnode->dimensions, "-");
+    strcpy(newnode->returnType, "-");
+    strcpy(newnode->parameters, "-");
 	newnode->next = NULL;
 	return newnode;
 }
@@ -143,6 +155,40 @@ int hashToken(char *token){
 	return num;
 }
 
+void printTokenDetails(int tokenType, char* tokenValue, int lineNum) {
+    char* tokenTypeName;
+    switch(tokenType) {
+        case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10:
+        case 11: case 12: case 13: case 14: case 15: case 16: case 17: case 18: case 19: case 20:
+        case 21: case 22: case 23: case 24: case 25: case 26: case 27: case 28: case 29: case 30:
+        case 31: case 32: case 55: case 56:
+            tokenTypeName = "KEYWORD"; break;
+        case 33: case 57:
+            tokenTypeName = "IDENTIFIER"; break;
+        case 34: case 35: case 36:
+            tokenTypeName = "COMMENT"; break;
+        case 37: case 38: case 39: case 40: case 41: case 42: case 43: case 44: case 45: case 46:
+        case 47: case 48: case 49: case 50: case 51: case 52:
+            tokenTypeName = "OPERATOR"; break;
+        case 53: case 54: case 63: case 64: case 65: case 66: case 67: case 68: case 69:
+            tokenTypeName = "SPECIAL_SYMBOL"; break;
+        case 60:
+            tokenTypeName = "INTEGER_CONSTANT"; break;
+        case 61:
+            tokenTypeName = "FLOAT_CONSTANT"; break;
+        case 62:
+            tokenTypeName = "FORMAT_SPECIFIER"; break;
+        case 73:
+            tokenTypeName = "CHARACTER_CONSTANT"; break;
+        case 74:
+            tokenTypeName = "SIGNED_CONSTANT"; break;
+        case 75:
+            tokenTypeName = "STRING_CONSTANT"; break;
+        default:
+            tokenTypeName = "UNKNOWN"; break;
+    }
+    printf("Line %d: Token '%s' identified as %s\n", lineNum, tokenValue, tokenTypeName);
+}
 void insertToHashTable(char *token, char *kind,struct hash *hashTable){
 	int flag=0;
 	int num;
@@ -172,48 +218,53 @@ void insertToHashTable(char *token, char *kind,struct hash *hashTable){
 }
 
 void display(){
-    printf("\n\t******** SYMBOL TABLE ********\t\t\n");
+    printf("\n\t******** SYMBOL TABLE ********\n");
     struct node *myNode;
     int i,j, k=1;
-    printf("\nSNo \t|\tToken \t\t|\tToken Type \t|\t Times Used\t\n");
+    printf("\n%-5s | %-20s | %-15s | %-10s | %-12s | %-12s | %-25s\n", 
+           "SNo", "Name", "Type", "Dimensions", "Frequency", "Return Type", "Parameters Lists");
+    printf("------|----------------------|-----------------|------------|--------------|--------------|---------------------------\n");
+    
     for (i = 0; i < MOD; i++){
         if (symbolTable[i].count == 0){
             continue;
         }
         myNode = symbolTable[i].head;
         while (myNode != NULL){
-            printf("%d\t\t", k);
-            k++;
-            printf("%s\t\t\t", myNode->token);
-            printf("%s\t\t", myNode->kind);
-            printf("%d\t\n", myNode->counter);
+            printf("%-5d | %-20s | %-15s | %-10s | %-12d | %-12s | %-25s\n", 
+                   k++, myNode->token, myNode->kind, myNode->dimensions, 
+                   myNode->counter, myNode->returnType, myNode->parameters);
             myNode = myNode->next;
         }
 	}
 
-    printf("\n\t******** CONSTANT TABLE ********\t\t\n");
-    i=0,j=0, k=1;
-    printf("\nSNo \t|\tToken \t\t|\tToken Type \t|\t Times Used\t\n");
+    printf("\n\t******** CONSTANT TABLE ********\n");
+    k=1;
+    printf("\n%-5s | %-20s | %-12s | %-20s | %-15s\n", 
+           "SNo", "Variable Name", "Line Number", "Value", "Type");
+    printf("------|----------------------|--------------|----------------------|------------------\n");
+    
     for (i = 0; i < MOD; i++){
         if (constTable[i].count == 0){
             continue;
         }
         myNode = constTable[i].head;
         while (myNode != NULL){
-            printf("%d\t\t", k);
-            k++;
-            printf("%s\t\t\t", myNode->token);
-            printf("%s\t\t", myNode->kind);
-            printf("%d\t\n", myNode->counter);
+            printf("%-5d | %-20s | %-12d | %-20s | %-15s\n", 
+                   k++, myNode->token, myNode->lineNumber, myNode->value, myNode->kind);
             myNode = myNode->next;
         }
 	}
    	return;
 }
 
-int main(){
+int main(int argc, char *argv[]){
+    if(argc != 2) {
+        printf("Usage: %s <test_file>\n", argv[0]);
+        return 1;
+    }
     int scan, singleLineCommentLineNo=0, inMultiLineComment=0, multiLineCommentStartLineNo=0, doubleQuote=0, doubleQuoteLineNumber=0, includeLineNo=0, defineLineNo=0;
-	yyin = fopen("test8.c","r");
+	yyin = fopen(argv[1],"r");
 	while(scan = yylex()){
 
 		if(lineno == singleLineCommentLineNo){
@@ -226,9 +277,11 @@ int main(){
             doubleQuote=0;
 		}
 		if((scan>=1 && scan<=32) && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
 			insertToHashTable(yytext, "KEYWORD",symbolTable);
 		}
 		if(scan==33 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
             if(lineno == defineLineNo){
                 insertToHashTable(yytext, "DEFINED IDENTIFIER",symbolTable);
             }
@@ -253,33 +306,41 @@ int main(){
 			printf("Multiline Comment Ends at line %d\n", lineno);
 		}
 		if((scan>=37 && scan<=52) && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
 			insertToHashTable(yytext, "OPERATOR",constTable);
 		}
-		if((scan==53||scan==54||scan==63||(scan>=64 && scan<=68)) && inMultiLineComment==0){
+		if((scan==53||scan==54||scan==63||(scan>=64 && scan<=69)) && inMultiLineComment==0){
 			if(scan==63){
 				doubleQuote++;
 				doubleQuoteLineNumber = lineno;
 			}
+			printTokenDetails(scan, yytext, lineno);
 			insertToHashTable(yytext, "SPECIAL SYMBOL",constTable);
 		}
 		if(scan==55 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
             insertToHashTable(yytext, "KEYWORD",symbolTable);
             includeLineNo = lineno;
 		}
         if(scan==56 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
             insertToHashTable(yytext, "KEYWORD",symbolTable);
             defineLineNo = lineno;
 		}
 		if(scan==57 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
 			insertToHashTable(yytext, "IDENTIFIER",symbolTable);
 		}
 		if(scan==60 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
 			insertToHashTable(yytext, "INTEGER CONSTANT",constTable);
 		}
 		if(scan==61 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
 			insertToHashTable(yytext, "FLOATING POINT CONSTANT",constTable);
 		}
 		if(scan==62 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
             insertToHashTable(yytext, "FORMAT SPECIFIER",constTable);
 		}
 		if(scan==71 && inMultiLineComment==0){
@@ -289,12 +350,15 @@ int main(){
 			printf("ERROR!! UNKNOWN TOKEN WITH \"@\" at Line %d\n",  lineno);
 		}
 		if(scan==73 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
 			insertToHashTable(yytext, "CHARACTER CONSTANT",constTable);
 		}
 		if(scan==74 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
 			insertToHashTable(yytext, "SIGNED CONSTANT",constTable);
 		}
 		if(scan==75 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
             if(lineno == includeLineNo){
                 insertToHashTable(yytext, "HEADER FILE",constTable);
             }

@@ -1,0 +1,66 @@
+Single Line Comment Removed at line 1
+Line 2: Token '#include' identified as KEYWORD
+Line 2: Token '<' identified as OPERATOR
+Line 2: Token 'stdio' identified as IDENTIFIER
+Line 2: Token 'h' identified as IDENTIFIER
+Line 2: Token '>' identified as OPERATOR
+Line 4: Token 'struct' identified as KEYWORD
+Line 4: Token 'alpha' identified as IDENTIFIER
+Line 4: Token '{' identified as SPECIAL_SYMBOL
+Line 5: Token 'int' identified as KEYWORD
+Line 5: Token 'a' identified as IDENTIFIER
+Line 5: Token ';' identified as SPECIAL_SYMBOL
+Line 6: Token 'char' identified as KEYWORD
+Line 6: Token 'b' identified as IDENTIFIER
+Line 6: Token ';' identified as SPECIAL_SYMBOL
+Line 7: Token '}' identified as SPECIAL_SYMBOL
+Line 7: Token ';' identified as SPECIAL_SYMBOL
+Line 10: Token 'int' identified as KEYWORD
+Line 10: Token 'main()' identified as IDENTIFIER
+Line 11: Token '{' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 12
+Line 13: Token 'int' identified as KEYWORD
+Line 13: Token 'a' identified as IDENTIFIER
+Line 13: Token ';' identified as SPECIAL_SYMBOL
+Multiline Comment Starts at line 14
+Multiline Comment Ends at line 15
+Line 17: Token 'printf' identified as IDENTIFIER
+Line 17: Token '(' identified as SPECIAL_SYMBOL
+Line 17: Token '"Hello World"' identified as STRING_CONSTANT
+Line 17: Token ')' identified as SPECIAL_SYMBOL
+Line 17: Token ';' identified as SPECIAL_SYMBOL
+Line 18: Token 'return' identified as KEYWORD
+Line 18: Token '0' identified as INTEGER_CONSTANT
+Line 18: Token ';' identified as SPECIAL_SYMBOL
+Line 19: Token '}' identified as SPECIAL_SYMBOL
+
+	******** SYMBOL TABLE ********
+
+SNo   | Name                 | Type            | Dimensions | Frequency    | Return Type  | Parameters Lists         
+------|----------------------|-----------------|------------|--------------|--------------|---------------------------
+1     | a                    | IDENTIFIER      | -          | 2            | -            | -                        
+2     | b                    | IDENTIFIER      | -          | 1            | -            | -                        
+3     | h                    | IDENTIFIER      | -          | 1            | -            | -                        
+4     | int                  | KEYWORD         | -          | 3            | -            | -                        
+5     | char                 | KEYWORD         | -          | 1            | -            | -                        
+6     | main()               | IDENTIFIER      | -          | 1            | -            | -                        
+7     | alpha                | IDENTIFIER      | -          | 1            | -            | -                        
+8     | stdio                | IDENTIFIER      | -          | 1            | -            | -                        
+9     | printf               | IDENTIFIER      | -          | 1            | -            | -                        
+10    | return               | KEYWORD         | -          | 1            | -            | -                        
+11    | struct               | KEYWORD         | -          | 1            | -            | -                        
+12    | #include             | KEYWORD         | -          | 1            | -            | -                        
+
+	******** CONSTANT TABLE ********
+
+SNo   | Variable Name        | Line Number  | Value                | Type           
+------|----------------------|--------------|----------------------|------------------
+1     | (                    | 17           | (                    | SPECIAL SYMBOL 
+2     | )                    | 17           | )                    | SPECIAL SYMBOL 
+3     | 0                    | 18           | 0                    | INTEGER CONSTANT
+4     | ;                    | 5            | ;                    | SPECIAL SYMBOL 
+5     | <                    | 2            | <                    | OPERATOR       
+6     | >                    | 2            | >                    | OPERATOR       
+7     | "Hello World"        | 17           | "Hello World"        | STRING CONSTANT
+8     | {                    | 4            | {                    | SPECIAL SYMBOL 
+9     | }                    | 7            | }                    | SPECIAL SYMBOL 
