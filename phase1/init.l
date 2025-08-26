@@ -37,7 +37,7 @@ case return 3;
 char return 4;
 const return 5;
 continue return 6;
-default return 7;
+integer return 7;
 do return 8;
 double return 9;
 else return 10;
