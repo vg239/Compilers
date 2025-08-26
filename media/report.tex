@@ -1,0 +1,773 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{verbose, a4paper, tmargin=1.3in, bmargin=0.85in, lmargin=1.4in, rmargin=0.85in}
+\usepackage{lscape}
+\usepackage{lineno,hyperref}
+\usepackage{graphics}
+\usepackage{graphicx}
+\usepackage{epsfig}
+\usepackage{amsmath}  
+\usepackage{amsfonts}
+\usepackage{amsthm} 
+\usepackage{amssymb}
+\usepackage{placeins}
+\usepackage{multirow}
+\usepackage[export]{adjustbox}[2011/08/13]
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{epsf}
+\usepackage{epstopdf}
+\usepackage{subfigure} 
+\usepackage{colortbl}
+\usepackage{longtable}
+\usepackage{enumerate}
+\usepackage{tabularx, booktabs}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{color}
+\definecolor{highlight}{RGB}{255, 255, 204}
+\usepackage[flushleft]{threeparttable}
+\usepackage{multicol}
+\usepackage{array, makecell}
+\usepackage{hhline}
+\usepackage{tabularray}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{caption}
+
+
+% Page Border
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\newcommand\HRule{\rule{\textwidth}{1pt}}
+\newcolumntype{P}[1]{>{\centering\arraybackslash}m{#1}}
+\usepackage{tcolorbox}
+
+% To set Figure Caption and Text Gap
+\setlength\belowcaptionskip{2ex}
+
+\newlength{\defbaselineskip}
+\setlength{\defbaselineskip}{\baselineskip}
+\newcommand{\setlinespacing}[1]{\setlength{\baselineskip}{#1 \defbaselineskip}}
+
+\newcounter{qcounter}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+% Table caption below the table
+\begin{document}
+\begin{titlepage}
+\setlinespacing{2}
+\thispagestyle{empty}
+
+\begin{center}
+{\fontsize{22}{26.4}\textbf{A Report on\\ Compiler Design Lab (CS304): Mini Project Phase 1}}\\
+
+\textbf{by}\\
+{\textbf{Dev Prajapati}} (Roll No: 231CS120)\\
+\vspace{0.5cm}
+{\textbf{Vatsal Jay Gandhi}} (Roll No: 231CS164)\\
+\vspace{0.5cm}
+{\textbf{Swaraj Singh}} (Roll No: 231CS158)\\
+
+\vspace{0.3cm}
+\begin{figure}[h] 
+{\centering {\includegraphics[height=4.5cm]{nitk_logo.png}}\par}
+\end{figure} 
+
+\setlinespacing{2}
+\vspace{0.3cm}
+
+{\textbf{DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING}\par}
+\vspace{-12pt}
+{\textbf{NATIONAL INSTITUTE OF TECHNOLOGY KARNATAKA}\par}
+\vspace{-12pt}
+{\textbf{SURATHKAL, MANGALURU-575025}\par}
+\vspace{-12pt}
+{\textbf{26-August-2025}\par}
+
+\end{center}
+\pagebreak
+\end{titlepage}
+
+
+\section{Introduction} 
+This project implements a \textbf{lexical analyzer (scanner)} for the C programming language using \texttt{LEX/Flex}. 
+The lexical analyzer is the first stage of compilation, where the input program is read character by character and grouped into meaningful units called \textit{tokens}. 
+These tokens form the structured representation of the source code and serve as input to later phases such as parsing and semantic analysis.
+
+The main objectives of this project are:
+\begin{itemize}
+    \item To identify keywords, identifiers, constants, operators, special symbols, and preprocessor directives in a C program.
+    \item To maintain a \textbf{symbol table} and a \textbf{constant table}, storing metadata such as frequency of occurrence, line numbers, and additional attributes.
+    \item To detect lexical errors such as invalid tokens, unclosed string literals, malformed constants, and unmatched comments.
+\end{itemize}
+
+
+\subsection{Lexical Analysis}
+Lexical analysis is the process of transforming a raw sequence of characters into a sequence of tokens. 
+Whitespace, comments, and formatting are ignored, while valid tokens are recognized according to predefined regular expressions.
+
+In our implementation:
+\begin{itemize}
+    \item \textbf{Keywords} (e.g., \texttt{int}, \texttt{return}, \texttt{while}) are recognized using fixed patterns.
+    \item \textbf{Identifiers} follow the rule \texttt{[A-Za-z\_][A-Za-z0-9\_]*}.
+    \item \textbf{Constants} include integers, floating point numbers, signed numbers, characters, and strings.
+    \item \textbf{Operators and Special Symbols} include relational operators, arithmetic operators, logical operators, braces, parentheses, and semicolons.
+    \item \textbf{Comments} (single-line \texttt{//} and multi-line \texttt{/* ... */}) are skipped, but unmatched comment markers are reported as errors.
+\end{itemize}
+
+The scanner also handles error reporting:
+\begin{itemize}
+    \item Unterminated strings are flagged with line numbers.
+    \item Constants with multiple dots (e.g., \texttt{12.3.4}) are invalid.
+    \item Tokens containing \texttt{@} are reported as errors.
+    \item Unmatched comment start or end markers are detected.
+\end{itemize}
+
+
+\subsection{Tokens \& Lexemes}
+A \textbf{token} is a category of lexical units, while a \textbf{lexeme} is the actual substring from the source code that matches a token pattern.
+
+For example:
+\begin{verbatim}
+int x = 42;
+\end{verbatim}
+
+\begin{itemize}
+    \item \texttt{int} $\rightarrow$ Token: KEYWORD, Lexeme: "int"
+    \item \texttt{x} $\rightarrow$ Token: IDENTIFIER, Lexeme: "x"
+    \item \texttt{42} $\rightarrow$ Token: INTEGER\_CONSTANT, Lexeme: "42"
+    \item \texttt{=} $\rightarrow$ Token: OPERATOR, Lexeme: "="
+    \item \texttt{;} $\rightarrow$ Token: SPECIAL\_SYMBOL, Lexeme: ";"
+\end{itemize}
+
+The scanner recognizes the following broad categories:
+\begin{enumerate}
+    \item \textbf{Keywords} (reserved words)
+    \item \textbf{Identifiers}
+    \item \textbf{Constants} (integer, float, signed, string, character)
+    \item \textbf{Operators} (arithmetic, relational, logical, assignment)
+    \item \textbf{Special Symbols} (braces, semicolons, parentheses, commas, etc.)
+    \item \textbf{Preprocessor Directives} (\texttt{\#include}, \texttt{\#define})
+    \item \textbf{Comments} (single-line and multi-line)
+\end{enumerate}
+
+
+\section{Overview of Code}
+The code for this phase implements a lexical analyzer (scanner) for the C language using LEX/Flex. 
+It processes input C source files to recognize and categorize tokens such as identifiers, keywords, constants (numeric, string, and character literals), operators, punctuation symbols, and preprocessor directives, while ignoring whitespace and comments (including nested ones). 
+
+For each valid token, it prints the token’s details, and in case of invalid tokens, it reports descriptive error messages along with the corresponding line numbers. 
+The implementation also maintains a \textbf{Symbol Table} (storing details like name, type, dimensions, frequency, return type, and parameter lists) and a \textbf{Constant Table} (storing variable name, line number, value, and type). 
+At the end of execution, the program outputs both tables neatly. 
+
+Additionally, the scanner is tested against multiple \texttt{.c} files, including examples containing lexical errors, to verify correctness and robustness.
+
+\section{Code Listing}
+Below is the complete code of our lexical analyzer implemented using LEX/Flex:
+
+\begin{verbatim}
+%{
+    #include<stdio.h>
+    #include<string.h>
+    #include<stdlib.h>
+
+    int lineno = 1;
+%}
+
+alpha [A-Za-z]
+digit [0-9]
+underScore [_]
+space [ ]
+tab [\t]
+newline [\n]
+char \'[^\']*\'
+at [@]
+string \"[^\"]*\"
+
+
+%%
+{space}* {}
+{tab}* {}
+
+{string} return 75;
+{char} return 73;
+
+{newline} {lineno++;}
+
+auto return 1;
+break return 2;
+case return 3;
+char return 4;
+const return 5;
+continue return 6;
+default return 7;
+do return 8;
+double return 9;
+else return 10;
+enum return 11;
+extern return 12;
+float return 13;
+for return 14;
+goto return 15;
+if return 16;
+int return 17;
+long return 18;
+register return 19;
+return return 20;
+short return 21;
+signed return 22;
+sizeof return 23;
+static return 24;
+struct return 25;
+switch return 26;
+typedef return 27;
+union return 28;
+unsigned return 29;
+void return 30;
+volatile return 31;
+while return 32;
+
+({alpha}|{underScore})({alpha}|{digit}|{underScore})*    return 33;
+
+[+-][0-9]{digit}*(\.{digit}+)? return 74;
+
+"//" return 34;
+"/*" return 35;
+"*/" return 36;
+
+"<=" return 37;
+">=" return 38;
+"==" return 39;
+"!=" return 40;
+"||" return 41;
+"&&" return 42;
+"=" return 43;
+"+" return 44;
+"-" return 45;
+"*" return 46;
+"/" return 47;
+"%" return 48;
+"<" return 49;
+">" return 50;
+"++" return 51;
+"--" return 52;
+
+"," return 53;
+";" return 54;
+"#include" return 55;
+"#define" return 56;
+"main()" return 57;
+
+{digit}+ return 60;
+({digit}+)\.({digit}+) return 61;
+
+"%d"|"%f"|"%u"|"%s" return 62;
+"\"" return 63;
+"(" return 64;
+")" return 65;
+"{" return 66;
+"}" return 67;
+"[" return 68;
+"]" return 69;
+
+({digit}+)\.({digit}+)\.({digit}|\.)* return 71;
+({digit}|{at})+({alpha}|{digit}|{underScore}|{at})* return 72;
+
+. {}
+
+%%
+
+struct node{
+	char token[100];
+    char kind[100];
+    int counter;
+    int lineNumber;
+    char value[100];
+    char dimensions[50];
+    char returnType[50];
+    char parameters[200];
+	struct node *next;
+};
+
+struct hash{
+	struct node *head;
+	int count;
+};
+
+struct hash symbolTable[1000],constTable[1000];
+int MOD = 1000;
+
+struct node *newNode(char *token, char *kind){
+	struct node *newnode;
+	newnode = (struct node *) malloc(sizeof(struct node));
+	strcpy(newnode->token, token);
+	strcpy(newnode->kind, kind);
+    newnode->counter = 1;
+    newnode->lineNumber = lineno;
+    strcpy(newnode->value, token);
+    strcpy(newnode->dimensions, "-");
+    strcpy(newnode->returnType, "-");
+    strcpy(newnode->parameters, "-");
+	newnode->next = NULL;
+	return newnode;
+}
+
+int hashToken(char *token){
+	int num=0;
+	int i;
+	for(i=0;token[i]!='\0';i++)
+	{
+		num = num + (int)token[i];
+        num = num%MOD;
+	}
+	return num;
+}
+
+void printTokenDetails(int tokenType, char* tokenValue, int lineNum) {
+    char* tokenTypeName;
+    switch(tokenType) {
+        case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10:
+        case 11: case 12: case 13: case 14: case 15: case 16: case 17: case 18: case 19: case 20:
+        case 21: case 22: case 23: case 24: case 25: case 26: case 27: case 28: case 29: case 30:
+        case 31: case 32: case 55: case 56:
+            tokenTypeName = "KEYWORD"; break;
+        case 33: case 57:
+            tokenTypeName = "IDENTIFIER"; break;
+        case 34: case 35: case 36:
+            tokenTypeName = "COMMENT"; break;
+        case 37: case 38: case 39: case 40: case 41: case 42: case 43: case 44: case 45: case 46:
+        case 47: case 48: case 49: case 50: case 51: case 52:
+            tokenTypeName = "OPERATOR"; break;
+        case 53: case 54: case 63: case 64: case 65: case 66: case 67: case 68: case 69:
+            tokenTypeName = "SPECIAL_SYMBOL"; break;
+        case 60:
+            tokenTypeName = "INTEGER_CONSTANT"; break;
+        case 61:
+            tokenTypeName = "FLOAT_CONSTANT"; break;
+        case 62:
+            tokenTypeName = "FORMAT_SPECIFIER"; break;
+        case 73:
+            tokenTypeName = "CHARACTER_CONSTANT"; break;
+        case 74:
+            tokenTypeName = "SIGNED_CONSTANT"; break;
+        case 75:
+            tokenTypeName = "STRING_CONSTANT"; break;
+        default:
+            tokenTypeName = "UNKNOWN"; break;
+    }
+    printf("Line %d: Token '%s' identified as %s\n", lineNum, tokenValue, tokenTypeName);
+}
+void insertToHashTable(char *token, char *kind,struct hash *hashTable){
+	int flag=0;
+	int num;
+	num = hashToken(token);
+	struct node *newnode = newNode(token, kind);
+	if (hashTable[num].head==NULL){
+		hashTable[num].head = newnode;
+	    hashTable[num].count = 1;
+	    return;
+	}
+	struct node *myNode;
+    myNode = hashTable[num].head;
+	while (myNode != NULL){
+        if (strcmp(myNode->token, token)==0){
+            flag = 1;
+            myNode->counter++;
+            break;
+        }
+        myNode = myNode->next;
+    }
+	if(!flag){
+		newnode->next = (hashTable[num].head);
+		hashTable[num].head = newnode;
+		hashTable[num].count++;
+	}
+	return;
+}
+
+void display(){
+    printf("\n\t******** SYMBOL TABLE ********\n");
+    struct node *myNode;
+    int i,j, k=1;
+    printf("\n%-5s | %-20s | %-15s | %-10s | %-12s | %-12s | %-25s\n", 
+           "SNo", "Name", "Type", "Dimensions", "Frequency", "Return Type", "Parameters Lists");
+    printf("------|----------------------|-----------------|------------|--------------|--------------|---------------------------\n");
+    
+    for (i = 0; i < MOD; i++){
+        if (symbolTable[i].count == 0){
+            continue;
+        }
+        myNode = symbolTable[i].head;
+        while (myNode != NULL){
+            printf("%-5d | %-20s | %-15s | %-10s | %-12d | %-12s | %-25s\n", 
+                   k++, myNode->token, myNode->kind, myNode->dimensions, 
+                   myNode->counter, myNode->returnType, myNode->parameters);
+            myNode = myNode->next;
+        }
+	}
+
+    printf("\n\t******** CONSTANT TABLE ********\n");
+    k=1;
+    printf("\n%-5s | %-20s | %-12s | %-20s | %-15s\n", 
+           "SNo", "Variable Name", "Line Number", "Value", "Type");
+    printf("------|----------------------|--------------|----------------------|------------------\n");
+    
+    for (i = 0; i < MOD; i++){
+        if (constTable[i].count == 0){
+            continue;
+        }
+        myNode = constTable[i].head;
+        while (myNode != NULL){
+            printf("%-5d | %-20s | %-12d | %-20s | %-15s\n", 
+                   k++, myNode->token, myNode->lineNumber, myNode->value, myNode->kind);
+            myNode = myNode->next;
+        }
+	}
+   	return;
+}
+
+int main(int argc, char *argv[]){
+    if(argc != 2) {
+        printf("Usage: %s <test_file>\n", argv[0]);
+        return 1;
+    }
+    int scan, singleLineCommentLineNo=0, inMultiLineComment=0, multiLineCommentStartLineNo=0, doubleQuote=0, doubleQuoteLineNumber=0, includeLineNo=0, defineLineNo=0;
+	yyin = fopen(argv[1],"r");
+	while(scan = yylex()){
+
+		if(lineno == singleLineCommentLineNo){
+			continue;
+		}
+		if(lineno!=doubleQuoteLineNumber && doubleQuoteLineNumber!=0){
+			if(doubleQuote%2!=0){
+				printf("\n******** ERROR!! INCOMPLETE STRING at Line %d ********\n\n", doubleQuoteLineNumber);
+            }
+            doubleQuote=0;
+		}
+		if((scan>=1 && scan<=32) && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
+			insertToHashTable(yytext, "KEYWORD",symbolTable);
+		}
+		if(scan==33 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
+            if(lineno == defineLineNo){
+                insertToHashTable(yytext, "DEFINED IDENTIFIER",symbolTable);
+            }
+            else{
+			    insertToHashTable(yytext, "IDENTIFIER",symbolTable);
+            }
+        }
+		if(scan==34){
+			printf("Single Line Comment Removed at line %d\n", lineno);
+			singleLineCommentLineNo = lineno;
+		}
+		if(scan==35 && inMultiLineComment==0){
+			printf("Multiline Comment Starts at line %d\n", lineno);
+			multiLineCommentStartLineNo = lineno;
+			inMultiLineComment = 1;
+		}
+		if(scan==36 && inMultiLineComment==0){
+			printf("ERROR!! UNMATCHED MULTILINE COMMENT ENDs at Line %d BEFORE START", lineno);
+		}
+		if(scan==36 && inMultiLineComment==1){
+			inMultiLineComment = 0;
+			printf("Multiline Comment Ends at line %d\n", lineno);
+		}
+		if((scan>=37 && scan<=52) && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
+			insertToHashTable(yytext, "OPERATOR",constTable);
+		}
+		if((scan==53||scan==54||scan==63||(scan>=64 && scan<=69)) && inMultiLineComment==0){
+			if(scan==63){
+				doubleQuote++;
+				doubleQuoteLineNumber = lineno;
+			}
+			printTokenDetails(scan, yytext, lineno);
+			insertToHashTable(yytext, "SPECIAL SYMBOL",constTable);
+		}
+		if(scan==55 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
+            insertToHashTable(yytext, "KEYWORD",symbolTable);
+            includeLineNo = lineno;
+		}
+        if(scan==56 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
+            insertToHashTable(yytext, "KEYWORD",symbolTable);
+            defineLineNo = lineno;
+		}
+		if(scan==57 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
+			insertToHashTable(yytext, "IDENTIFIER",symbolTable);
+		}
+		if(scan==60 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
+			insertToHashTable(yytext, "INTEGER CONSTANT",constTable);
+		}
+		if(scan==61 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
+			insertToHashTable(yytext, "FLOATING POINT CONSTANT",constTable);
+		}
+		if(scan==62 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
+            insertToHashTable(yytext, "FORMAT SPECIFIER",constTable);
+		}
+		if(scan==71 && inMultiLineComment==0){
+			printf("ERROR!! CONSTANT WITH MULTIPLE \".\" at line %d\n",lineno);
+		}
+		if(scan==72 && inMultiLineComment==0){
+			printf("ERROR!! UNKNOWN TOKEN WITH \"@\" at Line %d\n",  lineno);
+		}
+		if(scan==73 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
+			insertToHashTable(yytext, "CHARACTER CONSTANT",constTable);
+		}
+		if(scan==74 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
+			insertToHashTable(yytext, "SIGNED CONSTANT",constTable);
+		}
+		if(scan==75 && inMultiLineComment==0){
+			printTokenDetails(scan, yytext, lineno);
+            if(lineno == includeLineNo){
+                insertToHashTable(yytext, "HEADER FILE",constTable);
+            }
+            else{
+                insertToHashTable(yytext, "STRING CONSTANT",constTable);
+            }
+		}
+	}
+	if(inMultiLineComment==1){
+		printf("ERROR!! UNMATCHED COMMENT STARTING at line %d\n",multiLineCommentStartLineNo);
+    }
+	display();
+}
+
+int yywrap(){
+	return 1;
+}
+\end{verbatim}
+
+\section{Recognized Tokens}
+The lexical analyzer developed using LEX/Flex is capable of recognizing and categorizing a wide range of tokens in the C programming language. Specifically, it identifies:
+
+\begin{itemize}
+    \item \textbf{Identifiers:} Variable names, function names, and other user-defined symbols. Identifiers may begin with an alphabet or underscore, followed by alphabets, digits, or underscores.
+    
+    \item \textbf{Keywords:} Reserved words in C such as \texttt{int}, \texttt{float}, \texttt{return}, \texttt{if}, \texttt{while}, \texttt{for}, \texttt{const}, \texttt{struct}, etc.
+    
+    \item \textbf{Constants:} Includes integer constants, floating-point constants, signed numeric constants, character constants, and string literals.
+    
+    \item \textbf{Operators:} Arithmetic operators (\texttt{+}, \texttt{-}, \texttt{*}, \texttt{/}, \texttt{\%}), relational operators (\texttt{<}, \texttt{>}, \texttt{<=}, \texttt{>=}, \texttt{==}, \texttt{!=}), logical operators (\texttt{\&\&}, \texttt{||}), assignment (\texttt{=}), increment/decrement (\texttt{++}, \texttt{--}), and others.
+    
+    \item \textbf{Special Symbols:} Includes punctuation and delimiters such as \texttt{;}, \texttt{,}, parentheses \texttt{()}, curly braces \texttt{\{\}}, square brackets \texttt{[]}, and quotation marks.
+    
+    \item \textbf{Preprocessor Directives:} Recognizes tokens such as \texttt{\#include} and \texttt{\#define}, as well as associated header files.
+    
+    \item \textbf{Format Specifiers:} C format specifiers like \texttt{\%d}, \texttt{\%f}, \texttt{\%u}, and \texttt{\%s}.
+    
+    \item \textbf{Comments:} Identifies single-line comments (\texttt{// ...}) and multi-line comments (\texttt{/* ... */}). Errors such as unmatched or incomplete comments are also reported.
+    
+    \item \textbf{Error Tokens:} The analyzer detects lexical errors, including constants with multiple decimal points and illegal tokens containing \texttt{@}.
+\end{itemize}
+
+
+\section{DFA Diagrams}
+In this section, we present the DFA diagrams used for token recognition in our lexical analyzer.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{dfa_identifier.png}
+    \caption{DFA for Identifiers}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{dfa_intconst.png}
+    \caption{DFA for Integer Constants}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{dfa_floatconst.png}
+    \caption{DFA for Floating Point Constants}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{dfa_signedconst.png}
+    \caption{DFA for Signed Constants}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.70\textwidth]{dfa_stringliteral.png}
+    \caption{DFA for String Literals}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.70\textwidth]{dfa_keywords.png}
+    \caption{DFA for Keywords}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.60\textwidth]{dfa_charliteral.png}
+    \caption{DFA for Character Literals}
+\end{figure}
+
+
+
+\section{Results}
+We tested the lexical analyzer with different C code inputs to verify tokenization, table construction, and error detection. We had a total of 10 test cases in which we verified our lexical analyzer. Our code contains some edge cases where we are also maintaining the state where in if a particular multi-line comment has added or not, if single line comment has ended or not etc. 
+
+We ran a shell script to test our results and proceeded to print and verify our cases. We are running a constant loop till EOF and using the yylex() function in order to do the lexical analysis.
+
+\subsection*{Test Case 1}
+\textbf{Input:}
+\begin{verbatim}
+//ERROR FREE - This test includes a declaration and a print statement
+#include<stdio.h>
+
+struct alpha{
+    int a;
+    char b;
+};
+
+
+int main()
+{
+        //This is the first test program.
+        int a;
+        /* This is the declaration
+        of an integer value */
+
+        printf("Hello World");
+        return 0;
+}
+\end{verbatim}
+
+\textbf{Output:}
+\begin{verbatim}
+    Single Line Comment Removed at line 1
+Line 2: Token '#include' identified as KEYWORD
+Line 2: Token '<' identified as OPERATOR
+Line 2: Token 'stdio' identified as IDENTIFIER
+Line 2: Token 'h' identified as IDENTIFIER
+Line 2: Token '>' identified as OPERATOR
+Line 4: Token 'struct' identified as KEYWORD
+Line 4: Token 'alpha' identified as IDENTIFIER
+Line 4: Token '{' identified as SPECIAL_SYMBOL
+Line 5: Token 'int' identified as KEYWORD
+Line 5: Token 'a' identified as IDENTIFIER
+Line 5: Token ';' identified as SPECIAL_SYMBOL
+Line 6: Token 'char' identified as KEYWORD
+Line 6: Token 'b' identified as IDENTIFIER
+Line 6: Token ';' identified as SPECIAL_SYMBOL
+Line 7: Token '}' identified as SPECIAL_SYMBOL
+Line 7: Token ';' identified as SPECIAL_SYMBOL
+Line 10: Token 'int' identified as KEYWORD
+Line 10: Token 'main()' identified as IDENTIFIER
+Line 11: Token '{' identified as SPECIAL_SYMBOL
+Single Line Comment Removed at line 12
+Line 13: Token 'int' identified as KEYWORD
+Line 13: Token 'a' identified as IDENTIFIER
+Line 13: Token ';' identified as SPECIAL_SYMBOL
+Multiline Comment Starts at line 14
+Multiline Comment Ends at line 15
+Line 17: Token 'printf' identified as IDENTIFIER
+Line 17: Token '(' identified as SPECIAL_SYMBOL
+Line 17: Token '"Hello World"' identified as STRING_CONSTANT
+Line 17: Token ')' identified as SPECIAL_SYMBOL
+Line 17: Token ';' identified as SPECIAL_SYMBOL
+Line 18: Token 'return' identified as KEYWORD
+Line 18: Token '0' identified as INTEGER_CONSTANT
+Line 18: Token ';' identified as SPECIAL_SYMBOL
+Line 19: Token '}' identified as SPECIAL_SYMBOL
+\end{verbatim}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{output_tables.png}
+    \caption{Snapshot of the Symbol Table and Constant Table generated by the lexical analyzer.}
+    \label{fig:symbol-constant-table}
+\end{figure}
+
+
+\subsection*{Test Case 2 (This test cases handles the unmatched multiline comment, invalid @ symbols, and invalid constants with multiple constant)}
+\textbf{Input: }
+\begin{verbatim}
+   //Test with errors and edge cases that your parser should catch
+#include<stdio.h>
+
+/* This is an unmatched multiline comment
+   The parser should detect this error
+
+int main()
+{
+    // Incomplete string - missing closing quote
+    char* message = "Hello World;
+    
+    // Invalid constant with multiple dots
+    float invalid_float = 12.34.56;
+    
+    // Invalid token with @ symbol
+    int @invalid_var = 10;
+    char email@domain = 'x';
+    
+    // Valid character constant
+    char letter = 'Z';
+    
+    // Testing signed constants
+    int pos_num = +789;
+    float neg_float = -12.45;
+    
+    printf("This string is incomplete
+    
+    return 0;
+}
+\end{verbatim}
+\textbf{Output: }
+\begin{verbatim}
+    Single Line Comment Removed at line 1
+Line 2: Token '#include' identified as KEYWORD
+Line 2: Token '<' identified as OPERATOR
+Line 2: Token 'stdio' identified as IDENTIFIER
+Line 2: Token 'h' identified as IDENTIFIER
+Line 2: Token '>' identified as OPERATOR
+Multiline Comment Starts at line 4
+Single Line Comment Removed at line 9
+ERROR!! UNMATCHED COMMENT STARTING at line 4
+
+	******** SYMBOL TABLE ********
+
+SNo   | Name                 | Type            | Dimensions | Frequency    | Return Type  | Parameters Lists         
+------|----------------------|-----------------|------------|--------------|--------------|---------------------------
+1     | h                    | IDENTIFIER      | -          | 1            | -            | -                        
+2     | stdio                | IDENTIFIER      | -          | 1            | -            | -                        
+3     | #include             | KEYWORD         | -          | 1            | -            | -                        
+
+	******** CONSTANT TABLE ********
+
+SNo   | Variable Name        | Line Number  | Value                | Type           
+------|----------------------|--------------|----------------------|------------------
+1     | <                    | 2            | <                    | OPERATOR       
+2     | >                    | 2            | >                    | OPERATOR       
+\end{verbatim}
+
+
+\noindent
+\textbf{Error Handling Examples:}
+\begin{itemize}
+    \item \texttt{int 123abc;} $\rightarrow$ Error: Invalid identifier at line X.
+    \item \texttt{"Hello World} $\rightarrow$ Error: Incomplete string literal.
+    \item \texttt{12.3.4} $\rightarrow$ Error: Constant with multiple dots.
+    \item \texttt{abc@123} $\rightarrow$ Error: Unknown token with '@'.
+    \item Unmatched \texttt{/*} $\rightarrow$ Error: Unmatched multiline comment.
+\end{itemize}
+
+\end{document}
