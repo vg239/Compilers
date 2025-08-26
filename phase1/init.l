@@ -15,6 +15,11 @@ newline [\n]
 char \'[^\']*\'
 at [@]
 string \"[^\"]*\"
+hex_digit [0-9a-fA-F]
+octal_digit [0-7]
+hex_constant 0[xX]{hex_digit}+
+octal_constant 0{octal_digit}+
+preprocessor_directive ^#.*
 
 
 %%
@@ -59,7 +64,7 @@ void return 30;
 volatile return 31;
 while return 32;
 
-{alpha}({alpha}|{digit}|{underScore})* return 33;
+({alpha}|{underScore})({alpha}|{digit}|{underScore})* return 33;
 
 [+-][0-9]{digit}*(\.{digit}+)? return 74;
 
@@ -89,7 +94,10 @@ while return 32;
 "#include" return 55;
 "#define" return 56;
 "main()" return 57;
+{preprocessor_directive} return 78;
 
+{hex_constant}      return 76;
+{octal_constant}    return 77;
 {digit}+ return 60;
 ({digit}+)\.({digit}+) return 61;
 
@@ -184,6 +192,13 @@ void printTokenDetails(int tokenType, char* tokenValue, int lineNum) {
             tokenTypeName = "SIGNED_CONSTANT"; break;
         case 75:
             tokenTypeName = "STRING_CONSTANT"; break;
+        case 76:
+            tokenTypeName = "HEX_CONSTANT"; break;
+        case 77:
+            tokenTypeName = "OCTAL_CONSTANT"; break;
+        case 78:
+            printf("This is the preprocessor_directive");
+            tokenTypeName = "PREPROCESSOR_DIRECTIVE"; break;
         default:
             tokenTypeName = "UNKNOWN"; break;
     }
@@ -366,6 +381,15 @@ int main(int argc, char *argv[]){
                 insertToHashTable(yytext, "STRING CONSTANT",constTable);
             }
 		}
+        if(scan == 76 && inMultiLineComment == 0){
+            printf("This is a hexadecimal constant %s",yytext);
+        }
+        if(scan == 77 && inMultiLineComment == 0){
+            printf("This is a octal constant %s", yytext);
+        }
+        if(scan==78 && inMultiLineComment==0){
+            printf("This is the preprocessor_directive %s \n\n",yytext);
+        }
 	}
 	if(inMultiLineComment==1){
 		printf("ERROR!! UNMATCHED COMMENT STARTING at line %d\n",multiLineCommentStartLineNo);
