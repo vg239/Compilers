@@ -1,0 +1,292 @@
+C Subset Grammar Analysis
+=========================
+
+Grammar:
+--------
+
+Non-terminals: begin_parse declarations declaration variable_dec function_dec structure_dec structure_content structure_initialize variables multiple_variables identifier_name extended_identifier array_identifier array_dims initilization string_initilization array_initialization array_values multiple_array_values datatype unsigned_grammar signed_grammar long_grammar short_grammar function_datatype function_parameters parameters all_parameter_identifiers multiple_parameters parameter_identifier extended_parameter statement multiple_statement statments expression_statment conditional_statements extended_conditional_statements iterative_statements for_initialization return_statement return_suffix break_statement expression expressions simple_expression simple_expression_breakup and_expression and_expression_breakup unary_relation_expression regular_expression regular_expression_breakup relational_operators sum_expression sum_operators term multiply_operators factor iden extended_iden func func_call arguments arguments_list extended_arguments constant 
+
+Terminals: INT CHAR FLOAT DOUBLE LONG SHORT SIGNED UNSIGNED VOID STRUCT RETURN IF ELSE WHILE FOR DO BREAK CONTINUE GOTO SWITCH CASE DEFAULT identifier integer_constant float_constant character_constant string_constant + - * / % < > = ! & ^ ( ) [ ] { } ; , . OR_OR AND_AND EQUAL NOT_EQUAL LESS_EQUAL GREAT_EQUAL INCREMENT DECREMENT ADD_EQUAL SUBTRACT_EQUAL MULTIPLY_EQUAL DIVIDE_EQUAL MOD_EQUAL $ 
+
+Start symbol: begin_parse
+
+Production rules:
+begin_parse -> declarations 
+declarations -> declaration declarations 
+declarations -> ε
+declaration -> variable_dec 
+declaration -> function_dec 
+declaration -> structure_dec 
+structure_dec -> STRUCT identifier { structure_content } ; 
+structure_content -> variable_dec structure_content 
+structure_content -> ε
+variable_dec -> datatype variables ; 
+variable_dec -> structure_initialize 
+structure_initialize -> STRUCT identifier variables 
+variables -> identifier_name multiple_variables 
+multiple_variables -> , variables 
+multiple_variables -> ε
+identifier_name -> identifier extended_identifier 
+extended_identifier -> array_identifier 
+extended_identifier -> = expression 
+array_identifier -> [ array_dims 
+array_identifier -> ε
+array_dims -> integer_constant ] initilization 
+array_dims -> ] string_initilization 
+initilization -> string_initilization 
+initilization -> array_initialization 
+initilization -> ε
+string_initilization -> = string_constant 
+array_initialization -> = { array_values } 
+array_values -> integer_constant multiple_array_values 
+multiple_array_values -> , array_values 
+multiple_array_values -> ε
+datatype -> INT 
+datatype -> CHAR 
+datatype -> FLOAT 
+datatype -> DOUBLE 
+datatype -> LONG long_grammar 
+datatype -> SHORT short_grammar 
+datatype -> UNSIGNED unsigned_grammar 
+datatype -> SIGNED signed_grammar 
+datatype -> VOID 
+unsigned_grammar -> INT 
+unsigned_grammar -> LONG long_grammar 
+unsigned_grammar -> SHORT short_grammar 
+unsigned_grammar -> ε
+signed_grammar -> INT 
+signed_grammar -> LONG long_grammar 
+signed_grammar -> SHORT short_grammar 
+signed_grammar -> ε
+long_grammar -> INT 
+long_grammar -> ε
+short_grammar -> INT 
+short_grammar -> ε
+function_dec -> function_datatype function_parameters 
+function_datatype -> datatype identifier ( 
+function_parameters -> parameters ) statement 
+parameters -> datatype all_parameter_identifiers 
+parameters -> ε
+all_parameter_identifiers -> parameter_identifier multiple_parameters 
+multiple_parameters -> , parameters 
+multiple_parameters -> ε
+parameter_identifier -> identifier extended_parameter 
+extended_parameter -> [ ] 
+extended_parameter -> ε
+statement -> expression_statment 
+statement -> multiple_statement 
+statement -> conditional_statements 
+statement -> iterative_statements 
+statement -> return_statement 
+statement -> break_statement 
+statement -> variable_dec 
+multiple_statement -> { statments } 
+statments -> statement statments 
+statments -> ε
+expression_statment -> expression ; 
+expression_statment -> ; 
+conditional_statements -> IF ( simple_expression ) statement extended_conditional_statements 
+extended_conditional_statementELSE -> ELSE statement 
+extended_conditional_statements -> ε
+iterative_statements -> WHILE ( simple_expression ) statement 
+iterative_statements -> FOR ( for_initialization simple_expression ; expression ) statement 
+iterative_statements -> DO statement WHILE ( simple_expression ) ; 
+for_initialization -> variable_dec 
+for_initialization -> expression ; 
+for_initialization -> ; 
+return_statement -> RETURN return_suffix 
+return_suffix -> ; 
+return_suffix -> expression ; 
+break_statement -> BREAK ; 
+expression -> iden expressions 
+expression -> simple_expression 
+expressions -> = expression 
+expressions -> ADD_EQUAL expression 
+expressions -> SUBTRACT_EQUAL expression 
+expressions -> MULTIPLY_EQUAL expression 
+expressions -> DIVIDE_EQUAL expression 
+expressions -> MOD_EQUAL expression 
+expressions -> INCREMENT 
+expressions -> DECREMENT 
+simple_expression -> and_expression simple_expression_breakup 
+simple_expression_breakup -> OR_OR and_expression simple_expression_breakup 
+simple_expression_breakup -> ε
+and_expression -> unary_relation_expression and_expression_breakup 
+and_expression_breakup -> AND_AND unary_relation_expression and_expression_breakup 
+and_expression_breakup -> ε
+unary_relation_expression -> NOT unary_relation_expression 
+unary_relation_expression -> regular_expression 
+regular_expression -> sum_expression regular_expression_breakup 
+regular_expression_breakup -> relational_operators sum_expression 
+regular_expression_breakup -> ε
+relational_operators -> GREAT_EQUAL 
+relational_operators -> LESS_EQUAL 
+relational_operators -> GREAT 
+relational_operators -> LESS 
+relational_operators -> EQUAL 
+relational_operators -> NOT_EQUAL 
+sum_expression -> sum_expression sum_operators term 
+sum_expression -> term 
+sum_operators -> + 
+sum_operators -> - 
+term -> term multiply_operators factor 
+term -> factor 
+multiply_operators -> * 
+multiply_operators -> / 
+multiply_operators -> % 
+factor -> func 
+factor -> iden 
+iden -> identifier 
+iden -> iden extended_iden 
+extended_iden -> [ expression ] 
+extended_iden -> . identifier 
+func -> ( expression ) 
+func -> func_call 
+func -> constant 
+func_call -> identifier ( arguments ) 
+arguments -> arguments_list 
+arguments -> ε
+arguments_list -> expression extended_arguments 
+extended_arguments -> , expression extended_arguments 
+extended_arguments -> ε
+constant -> integer_constant 
+constant -> string_constant 
+constant -> float_constant 
+constant -> character_constant 
+
+FIRST Sets:
+-----------
+FIRST(begin_parse) = { STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , ε }
+FIRST(declarations) = { STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , ε }
+FIRST(declaration) = { STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID  }
+FIRST(variable_dec) = { INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , STRUCT  }
+FIRST(function_dec) = { INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID  }
+FIRST(structure_dec) = { STRUCT  }
+FIRST(structure_content) = { INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , STRUCT , ε }
+FIRST(structure_initialize) = { STRUCT  }
+FIRST(variables) = { identifier  }
+FIRST(multiple_variables) = { , , ε }
+FIRST(identifier_name) = { identifier  }
+FIRST(extended_identifier) = { = , [ , ε }
+FIRST(array_identifier) = { [ , ε }
+FIRST(array_dims) = { integer_constant , ]  }
+FIRST(initilization) = { = , ε }
+FIRST(string_initilization) = { =  }
+FIRST(array_initialization) = { =  }
+FIRST(array_values) = { integer_constant  }
+FIRST(multiple_array_values) = { , , ε }
+FIRST(datatype) = { INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID  }
+FIRST(unsigned_grammar) = { INT , LONG , SHORT , ε }
+FIRST(signed_grammar) = { INT , LONG , SHORT , ε }
+FIRST(long_grammar) = { INT , ε }
+FIRST(short_grammar) = { INT , ε }
+FIRST(function_datatype) = { INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID  }
+FIRST(function_parameters) = { INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , )  }
+FIRST(parameters) = { INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , ε }
+FIRST(all_parameter_identifiers) = { identifier  }
+FIRST(multiple_parameters) = { , , ε }
+FIRST(parameter_identifier) = { identifier  }
+FIRST(extended_parameter) = { [ , ε }
+FIRST(statement) = { ; , { , IF , WHILE , FOR , DO , RETURN , BREAK , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , STRUCT , identifier , ( , integer_constant , string_constant , float_constant , character_constant  }
+FIRST(multiple_statement) = { {  }
+FIRST(statments) = { ; , { , IF , WHILE , FOR , DO , RETURN , BREAK , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , STRUCT , identifier , ( , integer_constant , string_constant , float_constant , character_constant , ε }
+FIRST(expression_statment) = { ; , identifier , ( , integer_constant , string_constant , float_constant , character_constant  }
+FIRST(conditional_statements) = { IF  }
+FIRST(extended_conditional_statements) = { ε }
+FIRST(iterative_statements) = { WHILE , FOR , DO  }
+FIRST(for_initialization) = { ; , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , STRUCT , identifier , ( , integer_constant , string_constant , float_constant , character_constant  }
+FIRST(return_statement) = { RETURN  }
+FIRST(return_suffix) = { ; , identifier , ( , integer_constant , string_constant , float_constant , character_constant  }
+FIRST(break_statement) = { BREAK  }
+FIRST(expression) = { identifier , ( , integer_constant , string_constant , float_constant , character_constant  }
+FIRST(expressions) = { = , ADD_EQUAL , SUBTRACT_EQUAL , MULTIPLY_EQUAL , DIVIDE_EQUAL , MOD_EQUAL , INCREMENT , DECREMENT  }
+FIRST(simple_expression) = { ( , identifier , integer_constant , string_constant , float_constant , character_constant  }
+FIRST(simple_expression_breakup) = { OR_OR , ε }
+FIRST(and_expression) = { ( , identifier , integer_constant , string_constant , float_constant , character_constant  }
+FIRST(and_expression_breakup) = { AND_AND , ε }
+FIRST(unary_relation_expression) = { ( , identifier , integer_constant , string_constant , float_constant , character_constant  }
+FIRST(regular_expression) = { ( , identifier , integer_constant , string_constant , float_constant , character_constant  }
+FIRST(regular_expression_breakup) = { GREAT_EQUAL , LESS_EQUAL , EQUAL , NOT_EQUAL , ( , identifier , integer_constant , string_constant , float_constant , character_constant , ε }
+FIRST(relational_operators) = { GREAT_EQUAL , LESS_EQUAL , EQUAL , NOT_EQUAL , ε }
+FIRST(sum_expression) = { ( , identifier , integer_constant , string_constant , float_constant , character_constant  }
+FIRST(sum_operators) = { + , -  }
+FIRST(term) = { ( , identifier , integer_constant , string_constant , float_constant , character_constant  }
+FIRST(multiply_operators) = { * , / , %  }
+FIRST(factor) = { ( , identifier , integer_constant , string_constant , float_constant , character_constant  }
+FIRST(iden) = { identifier  }
+FIRST(extended_iden) = { [ , .  }
+FIRST(func) = { ( , identifier , integer_constant , string_constant , float_constant , character_constant  }
+FIRST(func_call) = { identifier  }
+FIRST(arguments) = { identifier , ( , integer_constant , string_constant , float_constant , character_constant , ε }
+FIRST(arguments_list) = { identifier , ( , integer_constant , string_constant , float_constant , character_constant  }
+FIRST(extended_arguments) = { , , ε }
+FIRST(constant) = { integer_constant , string_constant , float_constant , character_constant  }
+
+FOLLOW Sets:
+------------
+FOLLOW(begin_parse) = { $  }
+FOLLOW(declarations) = { $  }
+FOLLOW(declaration) = { STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $  }
+FOLLOW(variable_dec) = { STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , ( , identifier , integer_constant , string_constant , float_constant , character_constant , ; , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(function_dec) = { STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $  }
+FOLLOW(structure_dec) = { STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $  }
+FOLLOW(structure_content) = { }  }
+FOLLOW(structure_initialize) = { STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , ( , identifier , integer_constant , string_constant , float_constant , character_constant , ; , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(variables) = { ; , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , ( , identifier , integer_constant , string_constant , float_constant , character_constant , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(multiple_variables) = { ; , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , ( , identifier , integer_constant , string_constant , float_constant , character_constant , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(identifier_name) = { , , ; , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , ( , identifier , integer_constant , string_constant , float_constant , character_constant , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(extended_identifier) = { , , ; , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , ( , identifier , integer_constant , string_constant , float_constant , character_constant , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(array_identifier) = { , , ; , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , ( , identifier , integer_constant , string_constant , float_constant , character_constant , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(array_dims) = { , , ; , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , ( , identifier , integer_constant , string_constant , float_constant , character_constant , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(initilization) = { , , ; , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , ( , identifier , integer_constant , string_constant , float_constant , character_constant , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(string_initilization) = { , , ; , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , ( , identifier , integer_constant , string_constant , float_constant , character_constant , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(array_initialization) = { , , ; , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , ( , identifier , integer_constant , string_constant , float_constant , character_constant , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(array_values) = { }  }
+FOLLOW(multiple_array_values) = { }  }
+FOLLOW(datatype) = { identifier  }
+FOLLOW(unsigned_grammar) = { identifier  }
+FOLLOW(signed_grammar) = { identifier  }
+FOLLOW(long_grammar) = { identifier  }
+FOLLOW(short_grammar) = { identifier  }
+FOLLOW(function_datatype) = { INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , )  }
+FOLLOW(function_parameters) = { STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $  }
+FOLLOW(parameters) = { )  }
+FOLLOW(all_parameter_identifiers) = { )  }
+FOLLOW(multiple_parameters) = { )  }
+FOLLOW(parameter_identifier) = { , , )  }
+FOLLOW(extended_parameter) = { , , )  }
+FOLLOW(statement) = { STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , ; , { , IF , WHILE , FOR , DO , RETURN , BREAK , identifier , ( , integer_constant , string_constant , float_constant , character_constant , }  }
+FOLLOW(multiple_statement) = { STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , ; , { , IF , WHILE , FOR , DO , RETURN , BREAK , identifier , ( , integer_constant , string_constant , float_constant , character_constant , }  }
+FOLLOW(statments) = { }  }
+FOLLOW(expression_statment) = { STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , ; , { , IF , WHILE , FOR , DO , RETURN , BREAK , identifier , ( , integer_constant , string_constant , float_constant , character_constant , }  }
+FOLLOW(conditional_statements) = { STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , ; , { , IF , WHILE , FOR , DO , RETURN , BREAK , identifier , ( , integer_constant , string_constant , float_constant , character_constant , }  }
+FOLLOW(extended_conditional_statements) = { STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , ; , { , IF , WHILE , FOR , DO , RETURN , BREAK , identifier , ( , integer_constant , string_constant , float_constant , character_constant , }  }
+FOLLOW(iterative_statements) = { STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , ; , { , IF , WHILE , FOR , DO , RETURN , BREAK , identifier , ( , integer_constant , string_constant , float_constant , character_constant , }  }
+FOLLOW(for_initialization) = { ( , identifier , integer_constant , string_constant , float_constant , character_constant  }
+FOLLOW(return_statement) = { STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , ; , { , IF , WHILE , FOR , DO , RETURN , BREAK , identifier , ( , integer_constant , string_constant , float_constant , character_constant , }  }
+FOLLOW(return_suffix) = { STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , ; , { , IF , WHILE , FOR , DO , RETURN , BREAK , identifier , ( , integer_constant , string_constant , float_constant , character_constant , }  }
+FOLLOW(break_statement) = { STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , ; , { , IF , WHILE , FOR , DO , RETURN , BREAK , identifier , ( , integer_constant , string_constant , float_constant , character_constant , }  }
+FOLLOW(expression) = { , , ; , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , ) , ] , ( , identifier , integer_constant , string_constant , float_constant , character_constant , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(expressions) = { , , ; , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , ) , ] , ( , identifier , integer_constant , string_constant , float_constant , character_constant , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(simple_expression) = { ) , ; , , , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , ] , ( , identifier , integer_constant , string_constant , float_constant , character_constant , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(simple_expression_breakup) = { ) , ; , , , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , ] , ( , identifier , integer_constant , string_constant , float_constant , character_constant , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(and_expression) = { OR_OR , ) , ; , , , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , ] , ( , identifier , integer_constant , string_constant , float_constant , character_constant , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(and_expression_breakup) = { OR_OR , ) , ; , , , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , ] , ( , identifier , integer_constant , string_constant , float_constant , character_constant , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(unary_relation_expression) = { AND_AND , OR_OR , ) , ; , , , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , ] , ( , identifier , integer_constant , string_constant , float_constant , character_constant , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(regular_expression) = { AND_AND , OR_OR , ) , ; , , , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , ] , ( , identifier , integer_constant , string_constant , float_constant , character_constant , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(regular_expression_breakup) = { AND_AND , OR_OR , ) , ; , , , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , ] , ( , identifier , integer_constant , string_constant , float_constant , character_constant , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(relational_operators) = { ( , identifier , integer_constant , string_constant , float_constant , character_constant  }
+FOLLOW(sum_expression) = { GREAT_EQUAL , LESS_EQUAL , EQUAL , NOT_EQUAL , ( , identifier , integer_constant , string_constant , float_constant , character_constant , AND_AND , OR_OR , ) , ; , , , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , + , - , ] , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(sum_operators) = { ( , identifier , integer_constant , string_constant , float_constant , character_constant  }
+FOLLOW(term) = { GREAT_EQUAL , LESS_EQUAL , EQUAL , NOT_EQUAL , ( , identifier , integer_constant , string_constant , float_constant , character_constant , AND_AND , OR_OR , ) , ; , , , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , + , - , * , / , % , ] , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(multiply_operators) = { ( , identifier , integer_constant , string_constant , float_constant , character_constant  }
+FOLLOW(factor) = { GREAT_EQUAL , LESS_EQUAL , EQUAL , NOT_EQUAL , ( , identifier , integer_constant , string_constant , float_constant , character_constant , AND_AND , OR_OR , ) , ; , , , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , + , - , * , / , % , ] , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(iden) = { = , ADD_EQUAL , SUBTRACT_EQUAL , MULTIPLY_EQUAL , DIVIDE_EQUAL , MOD_EQUAL , INCREMENT , DECREMENT , GREAT_EQUAL , LESS_EQUAL , EQUAL , NOT_EQUAL , ( , identifier , integer_constant , string_constant , float_constant , character_constant , AND_AND , OR_OR , ) , ; , , , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , + , - , * , / , % , [ , . , ] , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(extended_iden) = { = , ADD_EQUAL , SUBTRACT_EQUAL , MULTIPLY_EQUAL , DIVIDE_EQUAL , MOD_EQUAL , INCREMENT , DECREMENT , GREAT_EQUAL , LESS_EQUAL , EQUAL , NOT_EQUAL , ( , identifier , integer_constant , string_constant , float_constant , character_constant , AND_AND , OR_OR , ) , ; , , , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , + , - , * , / , % , [ , . , ] , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(func) = { GREAT_EQUAL , LESS_EQUAL , EQUAL , NOT_EQUAL , ( , identifier , integer_constant , string_constant , float_constant , character_constant , AND_AND , OR_OR , ) , ; , , , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , + , - , * , / , % , ] , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(func_call) = { GREAT_EQUAL , LESS_EQUAL , EQUAL , NOT_EQUAL , ( , identifier , integer_constant , string_constant , float_constant , character_constant , AND_AND , OR_OR , ) , ; , , , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , + , - , * , / , % , ] , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+FOLLOW(arguments) = { )  }
+FOLLOW(arguments_list) = { )  }
+FOLLOW(extended_arguments) = { )  }
+FOLLOW(constant) = { GREAT_EQUAL , LESS_EQUAL , EQUAL , NOT_EQUAL , ( , identifier , integer_constant , string_constant , float_constant , character_constant , AND_AND , OR_OR , ) , ; , , , STRUCT , INT , CHAR , FLOAT , DOUBLE , LONG , SHORT , UNSIGNED , SIGNED , VOID , $ , } , + , - , * , / , % , ] , { , IF , WHILE , FOR , DO , RETURN , BREAK  }
+
