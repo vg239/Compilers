@@ -126,6 +126,8 @@ void insert_symbol_table(char *name, char *class) {
             sym_T[val].line_number[0] = yylineno; 
             sym_T[val].last_line_index = 1;
             sym_T[val].nesting_level = nesting_level;  // Store current nesting level
+            sym_T[val].procedure_definition_flag = 0;  // Initialize procedure flag
+            sym_T[val].boundaries_list[0] = '\0';     // Initialize boundaries as empty
 
             sym_T[val].exist = 1;
             return;
@@ -141,6 +143,8 @@ void insert_symbol_table(char *name, char *class) {
                 sym_T[i].line_number[0] = yylineno; 
                 sym_T[i].last_line_index = 1;
                 sym_T[i].nesting_level = nesting_level;  // Store current nesting level
+                sym_T[i].procedure_definition_flag = 0;  // Initialize procedure flag
+                sym_T[i].boundaries_list[0] = '\0';     // Initialize boundaries as empty
 
                 sym_T[i].exist = 1;
                 break;
@@ -200,19 +204,34 @@ void insert_symbol_table_line(char *str1, int line) {
     }
 }
 
+void insert_symbol_table_boundaries(char *str1, char *bounds) {
+    for (int i = 0; i < 1000; i++) {
+        if (strcmp(sym_T[i].symbol_name, str1) == 0) {
+            strcpy(sym_T[i].boundaries_list, bounds);
+        }
+    }
+}
+
+void set_procedure_definition_flag(char *str1, int flag) {
+    for (int i = 0; i < 1000; i++) {
+        if (strcmp(sym_T[i].symbol_name, str1) == 0) {
+            sym_T[i].procedure_definition_flag = flag;
+        }
+    }
+}
 
 
 #include <stdio.h>
 
 void printSeparator() {
-    printf("+------------+--------------------+------------+------------+------------+------------+----------------------------------------------------+--------+\n");
+    printf("+------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+\n");
 }
 
 
 void printSymbolTable() {
     printSeparator();
-    printf("| %-10s | %-18s | %-10s | %-10s | %-10s | %-10s | %-50s | %-6s |\n",
-           "SYMBOL", "CLASS", "TYPE", "VALUE", "DIMENSIONS", "PARAMETERS", "LINE NO", "NESTING");
+    printf("| %-10s | %-18s | %-10s | %-10s | %-10s | %-10s | %-10s | %-6s | %-50s | %-6s |\n",
+           "SYMBOL", "CLASS", "TYPE", "VALUE", "DIMENSIONS", "PARAMETERS", "BOUNDARIES", "PROC", "LINE NO", "NESTING");
     printSeparator();
 
     for (int i = 0; i < 1000; ++i) {
@@ -231,9 +250,10 @@ void printSymbolTable() {
             }
         }
 
-        printf("| %-10s | %-18s | %-10s | %-10s | %-10s | %-10s | %-50s | %-6d |\n",
+        printf("| %-10s | %-18s | %-10s | %-10s | %-10s | %-10s | %-10s | %-6d | %-50s | %-6d |\n",
                sym_T[i].symbol_name, sym_T[i].class, sym_T[i].symbol_type, sym_T[i].value,
-               sym_T[i].array_dimensions, sym_T[i].parameters, line_numbers, sym_T[i].nesting_level);
+               sym_T[i].array_dimensions, sym_T[i].parameters, sym_T[i].boundaries_list, 
+               sym_T[i].procedure_definition_flag, line_numbers, sym_T[i].nesting_level);
     }
     printSeparator();
 }

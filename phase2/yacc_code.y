@@ -10,6 +10,8 @@
 	void insert_value();
 	void insert_dimensions();
 	void insert_parameters();
+	void insert_symbol_table_boundaries(char *str1, char *bounds);
+	void set_procedure_definition_flag(char *str1, int flag);
 	extern int flag;
 	int insert_flag = 0;
 	int nesting_level = 0;  // Track scope nesting level
@@ -104,7 +106,11 @@ array_identifier
 	| ;
 
 array_dims
-	: integer_constant { insert_dimensions(); printf("PARSED: Array dimension [%s]\n", current_value); } ']' initilization
+	: integer_constant { 
+		insert_dimensions(); 
+		insert_symbol_table_boundaries(current_identifier, current_value); 
+		printf("PARSED: Array dimension [%s]\n", current_value); 
+	} ']' initilization
 	| ']' string_initilization;
 
 initilization
@@ -160,7 +166,12 @@ function_dec
 	: function_datatype function_parameters { printf("PARSED: Function '%s' with type '%s'\n", current_function, current_type); nesting_level--; };
 
 function_datatype
-	: datatype identifier '(' { strcpy(current_function, current_identifier); insert_type(); nesting_level++; };
+	: datatype identifier '(' { 
+		strcpy(current_function, current_identifier); 
+		insert_type(); 
+		set_procedure_definition_flag(current_identifier, 1);  // Mark as procedure definition
+		nesting_level++; 
+	};
 
 function_parameters
 	: parameters ')' statement;
