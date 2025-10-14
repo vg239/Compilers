@@ -1,0 +1,3535 @@
+   0  $accept : begin_parse $end
+
+   1  begin_parse : declarations
+
+   2  declarations : declaration declarations
+   3               |
+
+   4  declaration : variable_dec
+   5              | function_dec
+   6              | structure_dec
+
+   7  $$1 :
+
+   8  structure_dec : STRUCT identifier $$1 '{' structure_content '}' ';'
+
+   9  structure_content : variable_dec structure_content
+  10                    |
+
+  11  variable_dec : datatype variables ';'
+  12               | structure_initialize
+
+  13  structure_initialize : STRUCT identifier variables
+
+  14  variables : identifier_name multiple_variables
+
+  15  multiple_variables : ',' variables
+  16                     |
+
+  17  $$2 :
+
+  18  identifier_name : identifier $$2 extended_identifier
+
+  19  extended_identifier : array_identifier
+
+  20  $$3 :
+
+  21  extended_identifier : '=' $$3 expression
+
+  22  array_identifier : '[' array_dims
+  23                   |
+
+  24  $$4 :
+
+  25  array_dims : integer_constant $$4 ']' initilization
+  26             | ']' string_initilization
+
+  27  initilization : string_initilization
+  28                | array_initialization
+  29                |
+
+  30  $$5 :
+
+  31  string_initilization : '=' $$5 string_constant
+
+  32  $$6 :
+
+  33  array_initialization : '=' $$6 '{' array_values '}'
+
+  34  array_values : integer_constant multiple_array_values
+
+  35  multiple_array_values : ',' array_values
+  36                        |
+
+  37  datatype : INT
+  38           | CHAR
+  39           | FLOAT
+  40           | DOUBLE
+  41           | LONG long_grammar
+  42           | SHORT short_grammar
+  43           | UNSIGNED unsigned_grammar
+  44           | SIGNED signed_grammar
+  45           | VOID
+
+  46  unsigned_grammar : INT
+  47                   | LONG long_grammar
+  48                   | SHORT short_grammar
+  49                   |
+
+  50  signed_grammar : INT
+  51                 | LONG long_grammar
+  52                 | SHORT short_grammar
+  53                 |
+
+  54  long_grammar : INT
+  55               |
+
+  56  short_grammar : INT
+  57                |
+
+  58  function_dec : function_datatype function_parameters
+
+  59  function_datatype : datatype identifier '('
+
+  60  function_parameters : parameters ')' statement
+
+  61  parameters : datatype all_parameter_identifiers
+  62             |
+
+  63  all_parameter_identifiers : parameter_identifier multiple_parameters
+
+  64  multiple_parameters : ',' parameters
+  65                      |
+
+  66  $$7 :
+
+  67  parameter_identifier : identifier $$7 extended_parameter
+
+  68  extended_parameter : '[' ']'
+  69                     |
+
+  70  statement : expression_statment
+  71            | multiple_statement
+  72            | conditional_statements
+  73            | iterative_statements
+  74            | return_statement
+  75            | break_statement
+  76            | variable_dec
+
+  77  multiple_statement : '{' statments '}'
+
+  78  statments : statement statments
+  79            |
+
+  80  expression_statment : expression ';'
+  81                      | ';'
+
+  82  conditional_statements : IF '(' simple_expression ')' statement extended_conditional_statements
+
+  83  extended_conditional_statements : ELSE statement
+  84                                  |
+
+  85  iterative_statements : WHILE '(' simple_expression ')' statement
+  86                       | FOR '(' for_initialization simple_expression ';' expression ')'
+  87                       | DO statement WHILE '(' simple_expression ')' ';'
+
+  88  for_initialization : variable_dec
+  89                     | expression ';'
+  90                     | ';'
+
+  91  return_statement : RETURN return_suffix
+
+  92  return_suffix : ';'
+  93                | expression ';'
+
+  94  break_statement : BREAK ';'
+
+  95  expression : iden expressions
+  96             | simple_expression
+
+  97  $$8 :
+
+  98  expressions : '=' $$8 expression
+
+  99  $$9 :
+
+ 100  expressions : ADD_EQUAL $$9 expression
+
+ 101  $$10 :
+
+ 102  expressions : SUBTRACT_EQUAL $$10 expression
+
+ 103  $$11 :
+
+ 104  expressions : MULTIPLY_EQUAL $$11 expression
+
+ 105  $$12 :
+
+ 106  expressions : DIVIDE_EQUAL $$12 expression
+
+ 107  $$13 :
+
+ 108  expressions : MOD_EQUAL $$13 expression
+ 109              | INCREMENT
+ 110              | DECREMENT
+
+ 111  simple_expression : and_expression simple_expression_breakup
+
+ 112  simple_expression_breakup : OR_OR and_expression simple_expression_breakup
+ 113                            |
+
+ 114  and_expression : unary_relation_expression and_expression_breakup
+
+ 115  and_expression_breakup : AND_AND unary_relation_expression and_expression_breakup
+ 116                         |
+
+ 117  unary_relation_expression : NOT unary_relation_expression
+ 118                            | regular_expression
+
+ 119  regular_expression : sum_expression regular_expression_breakup
+
+ 120  regular_expression_breakup : relational_operators sum_expression
+ 121                             |
+
+ 122  relational_operators : GREAT_EQUAL
+ 123                       | LESS_EQUAL
+ 124                       | GREAT
+ 125                       | LESS
+ 126                       | EQUAL
+ 127                       | NOT_EQUAL
+
+ 128  sum_expression : sum_expression sum_operators term
+ 129                 | term
+
+ 130  sum_operators : '+'
+ 131                | '-'
+
+ 132  term : term multiply_operators factor
+ 133       | factor
+
+ 134  multiply_operators : '*'
+ 135                     | '/'
+ 136                     | '%'
+
+ 137  factor : func
+ 138         | iden
+
+ 139  iden : identifier
+ 140       | iden extended_iden
+
+ 141  extended_iden : '[' expression ']'
+ 142                | '.' identifier
+
+ 143  $$14 :
+
+ 144  func : '(' $$14 expression ')'
+ 145       | func_call
+ 146       | constant
+
+ 147  $$15 :
+
+ 148  func_call : identifier '(' $$15 arguments ')'
+
+ 149  arguments : arguments_list
+ 150            |
+
+ 151  arguments_list : expression extended_arguments
+
+ 152  extended_arguments : ',' expression extended_arguments
+ 153                     |
+
+ 154  constant : integer_constant
+ 155           | string_constant
+ 156           | float_constant
+ 157           | character_constant
+
+state 0
+	$accept : . begin_parse $end  (0)
+	declarations : .  (3)
+
+	INT  shift 1
+	CHAR  shift 2
+	FLOAT  shift 3
+	DOUBLE  shift 4
+	LONG  shift 5
+	SHORT  shift 6
+	SIGNED  shift 7
+	UNSIGNED  shift 8
+	STRUCT  shift 9
+	VOID  shift 10
+	$end  reduce 3
+
+	begin_parse  goto 11
+	declarations  goto 12
+	declaration  goto 13
+	variable_dec  goto 14
+	function_dec  goto 15
+	structure_dec  goto 16
+	datatype  goto 17
+	structure_initialize  goto 18
+	function_datatype  goto 19
+
+
+state 1
+	datatype : INT .  (37)
+
+	.  reduce 37
+
+
+state 2
+	datatype : CHAR .  (38)
+
+	.  reduce 38
+
+
+state 3
+	datatype : FLOAT .  (39)
+
+	.  reduce 39
+
+
+state 4
+	datatype : DOUBLE .  (40)
+
+	.  reduce 40
+
+
+state 5
+	datatype : LONG . long_grammar  (41)
+	long_grammar : .  (55)
+
+	INT  shift 20
+	identifier  reduce 55
+
+	long_grammar  goto 21
+
+
+state 6
+	datatype : SHORT . short_grammar  (42)
+	short_grammar : .  (57)
+
+	INT  shift 22
+	identifier  reduce 57
+
+	short_grammar  goto 23
+
+
+state 7
+	datatype : SIGNED . signed_grammar  (44)
+	signed_grammar : .  (53)
+
+	INT  shift 24
+	LONG  shift 25
+	SHORT  shift 26
+	identifier  reduce 53
+
+	signed_grammar  goto 27
+
+
+state 8
+	datatype : UNSIGNED . unsigned_grammar  (43)
+	unsigned_grammar : .  (49)
+
+	INT  shift 28
+	LONG  shift 29
+	SHORT  shift 30
+	identifier  reduce 49
+
+	unsigned_grammar  goto 31
+
+
+state 9
+	structure_dec : STRUCT . identifier $$1 '{' structure_content '}' ';'  (8)
+	structure_initialize : STRUCT . identifier variables  (13)
+
+	identifier  shift 32
+	.  error
+
+
+state 10
+	datatype : VOID .  (45)
+
+	.  reduce 45
+
+
+state 11
+	$accept : begin_parse . $end  (0)
+
+	$end  accept
+
+
+state 12
+	begin_parse : declarations .  (1)
+
+	.  reduce 1
+
+
+state 13
+	declarations : declaration . declarations  (2)
+	declarations : .  (3)
+
+	INT  shift 1
+	CHAR  shift 2
+	FLOAT  shift 3
+	DOUBLE  shift 4
+	LONG  shift 5
+	SHORT  shift 6
+	SIGNED  shift 7
+	UNSIGNED  shift 8
+	STRUCT  shift 9
+	VOID  shift 10
+	$end  reduce 3
+
+	declarations  goto 33
+	declaration  goto 13
+	variable_dec  goto 14
+	function_dec  goto 15
+	structure_dec  goto 16
+	datatype  goto 17
+	structure_initialize  goto 18
+	function_datatype  goto 19
+
+
+state 14
+	declaration : variable_dec .  (4)
+
+	.  reduce 4
+
+
+state 15
+	declaration : function_dec .  (5)
+
+	.  reduce 5
+
+
+state 16
+	declaration : structure_dec .  (6)
+
+	.  reduce 6
+
+
+state 17
+	variable_dec : datatype . variables ';'  (11)
+	function_datatype : datatype . identifier '('  (59)
+
+	identifier  shift 34
+	.  error
+
+	variables  goto 35
+	identifier_name  goto 36
+
+
+state 18
+	variable_dec : structure_initialize .  (12)
+
+	.  reduce 12
+
+
+state 19
+	function_dec : function_datatype . function_parameters  (58)
+	parameters : .  (62)
+
+	INT  shift 1
+	CHAR  shift 2
+	FLOAT  shift 3
+	DOUBLE  shift 4
+	LONG  shift 5
+	SHORT  shift 6
+	SIGNED  shift 7
+	UNSIGNED  shift 8
+	VOID  shift 10
+	')'  reduce 62
+
+	datatype  goto 37
+	function_parameters  goto 38
+	parameters  goto 39
+
+
+state 20
+	long_grammar : INT .  (54)
+
+	.  reduce 54
+
+
+state 21
+	datatype : LONG long_grammar .  (41)
+
+	.  reduce 41
+
+
+state 22
+	short_grammar : INT .  (56)
+
+	.  reduce 56
+
+
+state 23
+	datatype : SHORT short_grammar .  (42)
+
+	.  reduce 42
+
+
+state 24
+	signed_grammar : INT .  (50)
+
+	.  reduce 50
+
+
+state 25
+	signed_grammar : LONG . long_grammar  (51)
+	long_grammar : .  (55)
+
+	INT  shift 20
+	identifier  reduce 55
+
+	long_grammar  goto 40
+
+
+state 26
+	signed_grammar : SHORT . short_grammar  (52)
+	short_grammar : .  (57)
+
+	INT  shift 22
+	identifier  reduce 57
+
+	short_grammar  goto 41
+
+
+state 27
+	datatype : SIGNED signed_grammar .  (44)
+
+	.  reduce 44
+
+
+state 28
+	unsigned_grammar : INT .  (46)
+
+	.  reduce 46
+
+
+state 29
+	unsigned_grammar : LONG . long_grammar  (47)
+	long_grammar : .  (55)
+
+	INT  shift 20
+	identifier  reduce 55
+
+	long_grammar  goto 42
+
+
+state 30
+	unsigned_grammar : SHORT . short_grammar  (48)
+	short_grammar : .  (57)
+
+	INT  shift 22
+	identifier  reduce 57
+
+	short_grammar  goto 43
+
+
+state 31
+	datatype : UNSIGNED unsigned_grammar .  (43)
+
+	.  reduce 43
+
+
+state 32
+	structure_dec : STRUCT identifier . $$1 '{' structure_content '}' ';'  (8)
+	structure_initialize : STRUCT identifier . variables  (13)
+	$$1 : .  (7)
+
+	identifier  shift 44
+	'{'  reduce 7
+
+	$$1  goto 45
+	variables  goto 46
+	identifier_name  goto 36
+
+
+state 33
+	declarations : declaration declarations .  (2)
+
+	.  reduce 2
+
+
+state 34
+	identifier_name : identifier . $$2 extended_identifier  (18)
+	function_datatype : datatype identifier . '('  (59)
+	$$2 : .  (17)
+
+	'('  shift 47
+	'='  reduce 17
+	';'  reduce 17
+	','  reduce 17
+	'['  reduce 17
+
+	$$2  goto 48
+
+
+state 35
+	variable_dec : datatype variables . ';'  (11)
+
+	';'  shift 49
+	.  error
+
+
+state 36
+	variables : identifier_name . multiple_variables  (14)
+	multiple_variables : .  (16)
+
+	','  shift 50
+	$end  reduce 16
+	IF  reduce 16
+	INT  reduce 16
+	CHAR  reduce 16
+	FLOAT  reduce 16
+	DOUBLE  reduce 16
+	LONG  reduce 16
+	SHORT  reduce 16
+	SIGNED  reduce 16
+	UNSIGNED  reduce 16
+	STRUCT  reduce 16
+	RETURN  reduce 16
+	VOID  reduce 16
+	WHILE  reduce 16
+	FOR  reduce 16
+	DO  reduce 16
+	BREAK  reduce 16
+	identifier  reduce 16
+	integer_constant  reduce 16
+	string_constant  reduce 16
+	float_constant  reduce 16
+	character_constant  reduce 16
+	ELSE  reduce 16
+	NOT  reduce 16
+	'{'  reduce 16
+	'}'  reduce 16
+	';'  reduce 16
+	'('  reduce 16
+
+	multiple_variables  goto 51
+
+
+state 37
+	parameters : datatype . all_parameter_identifiers  (61)
+
+	identifier  shift 52
+	.  error
+
+	all_parameter_identifiers  goto 53
+	parameter_identifier  goto 54
+
+
+state 38
+	function_dec : function_datatype function_parameters .  (58)
+
+	.  reduce 58
+
+
+state 39
+	function_parameters : parameters . ')' statement  (60)
+
+	')'  shift 55
+	.  error
+
+
+state 40
+	signed_grammar : LONG long_grammar .  (51)
+
+	.  reduce 51
+
+
+state 41
+	signed_grammar : SHORT short_grammar .  (52)
+
+	.  reduce 52
+
+
+state 42
+	unsigned_grammar : LONG long_grammar .  (47)
+
+	.  reduce 47
+
+
+state 43
+	unsigned_grammar : SHORT short_grammar .  (48)
+
+	.  reduce 48
+
+
+state 44
+	identifier_name : identifier . $$2 extended_identifier  (18)
+	$$2 : .  (17)
+
+	.  reduce 17
+
+	$$2  goto 48
+
+
+state 45
+	structure_dec : STRUCT identifier $$1 . '{' structure_content '}' ';'  (8)
+
+	'{'  shift 56
+	.  error
+
+
+state 46
+	structure_initialize : STRUCT identifier variables .  (13)
+
+	.  reduce 13
+
+
+state 47
+	function_datatype : datatype identifier '(' .  (59)
+
+	.  reduce 59
+
+
+state 48
+	identifier_name : identifier $$2 . extended_identifier  (18)
+	array_identifier : .  (23)
+
+	'='  shift 57
+	'['  shift 58
+	$end  reduce 23
+	IF  reduce 23
+	INT  reduce 23
+	CHAR  reduce 23
+	FLOAT  reduce 23
+	DOUBLE  reduce 23
+	LONG  reduce 23
+	SHORT  reduce 23
+	SIGNED  reduce 23
+	UNSIGNED  reduce 23
+	STRUCT  reduce 23
+	RETURN  reduce 23
+	VOID  reduce 23
+	WHILE  reduce 23
+	FOR  reduce 23
+	DO  reduce 23
+	BREAK  reduce 23
+	identifier  reduce 23
+	integer_constant  reduce 23
+	string_constant  reduce 23
+	float_constant  reduce 23
+	character_constant  reduce 23
+	ELSE  reduce 23
+	NOT  reduce 23
+	'{'  reduce 23
+	'}'  reduce 23
+	';'  reduce 23
+	','  reduce 23
+	'('  reduce 23
+
+	extended_identifier  goto 59
+	array_identifier  goto 60
+
+
+state 49
+	variable_dec : datatype variables ';' .  (11)
+
+	.  reduce 11
+
+
+state 50
+	multiple_variables : ',' . variables  (15)
+
+	identifier  shift 44
+	.  error
+
+	variables  goto 61
+	identifier_name  goto 36
+
+
+state 51
+	variables : identifier_name multiple_variables .  (14)
+
+	.  reduce 14
+
+
+state 52
+	parameter_identifier : identifier . $$7 extended_parameter  (67)
+	$$7 : .  (66)
+
+	.  reduce 66
+
+	$$7  goto 62
+
+
+state 53
+	parameters : datatype all_parameter_identifiers .  (61)
+
+	.  reduce 61
+
+
+state 54
+	all_parameter_identifiers : parameter_identifier . multiple_parameters  (63)
+	multiple_parameters : .  (65)
+
+	','  shift 63
+	')'  reduce 65
+
+	multiple_parameters  goto 64
+
+
+state 55
+	function_parameters : parameters ')' . statement  (60)
+
+	IF  shift 65
+	INT  shift 1
+	CHAR  shift 2
+	FLOAT  shift 3
+	DOUBLE  shift 4
+	LONG  shift 5
+	SHORT  shift 6
+	SIGNED  shift 7
+	UNSIGNED  shift 8
+	STRUCT  shift 66
+	RETURN  shift 67
+	VOID  shift 10
+	WHILE  shift 68
+	FOR  shift 69
+	DO  shift 70
+	BREAK  shift 71
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'{'  shift 78
+	';'  shift 79
+	'('  shift 80
+	.  error
+
+	variable_dec  goto 81
+	datatype  goto 82
+	structure_initialize  goto 18
+	expression  goto 83
+	statement  goto 84
+	expression_statment  goto 85
+	multiple_statement  goto 86
+	conditional_statements  goto 87
+	iterative_statements  goto 88
+	return_statement  goto 89
+	break_statement  goto 90
+	simple_expression  goto 91
+	iden  goto 92
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 56
+	structure_dec : STRUCT identifier $$1 '{' . structure_content '}' ';'  (8)
+	structure_content : .  (10)
+
+	INT  shift 1
+	CHAR  shift 2
+	FLOAT  shift 3
+	DOUBLE  shift 4
+	LONG  shift 5
+	SHORT  shift 6
+	SIGNED  shift 7
+	UNSIGNED  shift 8
+	STRUCT  shift 66
+	VOID  shift 10
+	'}'  reduce 10
+
+	variable_dec  goto 102
+	structure_content  goto 103
+	datatype  goto 82
+	structure_initialize  goto 18
+
+
+state 57
+	extended_identifier : '=' . $$3 expression  (21)
+	$$3 : .  (20)
+
+	.  reduce 20
+
+	$$3  goto 104
+
+
+state 58
+	array_identifier : '[' . array_dims  (22)
+
+	integer_constant  shift 105
+	']'  shift 106
+	.  error
+
+	array_dims  goto 107
+
+
+state 59
+	identifier_name : identifier $$2 extended_identifier .  (18)
+
+	.  reduce 18
+
+
+state 60
+	extended_identifier : array_identifier .  (19)
+
+	.  reduce 19
+
+
+state 61
+	multiple_variables : ',' variables .  (15)
+
+	.  reduce 15
+
+
+state 62
+	parameter_identifier : identifier $$7 . extended_parameter  (67)
+	extended_parameter : .  (69)
+
+	'['  shift 108
+	','  reduce 69
+	')'  reduce 69
+
+	extended_parameter  goto 109
+
+
+state 63
+	multiple_parameters : ',' . parameters  (64)
+	parameters : .  (62)
+
+	INT  shift 1
+	CHAR  shift 2
+	FLOAT  shift 3
+	DOUBLE  shift 4
+	LONG  shift 5
+	SHORT  shift 6
+	SIGNED  shift 7
+	UNSIGNED  shift 8
+	VOID  shift 10
+	')'  reduce 62
+
+	datatype  goto 37
+	parameters  goto 110
+
+
+state 64
+	all_parameter_identifiers : parameter_identifier multiple_parameters .  (63)
+
+	.  reduce 63
+
+
+state 65
+	conditional_statements : IF . '(' simple_expression ')' statement extended_conditional_statements  (82)
+
+	'('  shift 111
+	.  error
+
+
+state 66
+	structure_initialize : STRUCT . identifier variables  (13)
+
+	identifier  shift 112
+	.  error
+
+
+state 67
+	return_statement : RETURN . return_suffix  (91)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	';'  shift 113
+	'('  shift 80
+	.  error
+
+	expression  goto 114
+	simple_expression  goto 91
+	return_suffix  goto 115
+	iden  goto 92
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 68
+	iterative_statements : WHILE . '(' simple_expression ')' statement  (85)
+
+	'('  shift 116
+	.  error
+
+
+state 69
+	iterative_statements : FOR . '(' for_initialization simple_expression ';' expression ')'  (86)
+
+	'('  shift 117
+	.  error
+
+
+state 70
+	iterative_statements : DO . statement WHILE '(' simple_expression ')' ';'  (87)
+
+	IF  shift 65
+	INT  shift 1
+	CHAR  shift 2
+	FLOAT  shift 3
+	DOUBLE  shift 4
+	LONG  shift 5
+	SHORT  shift 6
+	SIGNED  shift 7
+	UNSIGNED  shift 8
+	STRUCT  shift 66
+	RETURN  shift 67
+	VOID  shift 10
+	WHILE  shift 68
+	FOR  shift 69
+	DO  shift 70
+	BREAK  shift 71
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'{'  shift 78
+	';'  shift 79
+	'('  shift 80
+	.  error
+
+	variable_dec  goto 81
+	datatype  goto 82
+	structure_initialize  goto 18
+	expression  goto 83
+	statement  goto 118
+	expression_statment  goto 85
+	multiple_statement  goto 86
+	conditional_statements  goto 87
+	iterative_statements  goto 88
+	return_statement  goto 89
+	break_statement  goto 90
+	simple_expression  goto 91
+	iden  goto 92
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 71
+	break_statement : BREAK . ';'  (94)
+
+	';'  shift 119
+	.  error
+
+
+72: shift/reduce conflict (shift 120, reduce 139) on '('
+state 72
+	iden : identifier .  (139)
+	func_call : identifier . '(' $$15 arguments ')'  (148)
+
+	'('  shift 120
+	$end  reduce 139
+	IF  reduce 139
+	INT  reduce 139
+	CHAR  reduce 139
+	FLOAT  reduce 139
+	DOUBLE  reduce 139
+	LONG  reduce 139
+	SHORT  reduce 139
+	SIGNED  reduce 139
+	UNSIGNED  reduce 139
+	STRUCT  reduce 139
+	RETURN  reduce 139
+	VOID  reduce 139
+	WHILE  reduce 139
+	FOR  reduce 139
+	DO  reduce 139
+	BREAK  reduce 139
+	identifier  reduce 139
+	integer_constant  reduce 139
+	string_constant  reduce 139
+	float_constant  reduce 139
+	character_constant  reduce 139
+	ELSE  reduce 139
+	MOD_EQUAL  reduce 139
+	MULTIPLY_EQUAL  reduce 139
+	DIVIDE_EQUAL  reduce 139
+	ADD_EQUAL  reduce 139
+	SUBTRACT_EQUAL  reduce 139
+	'='  reduce 139
+	OR_OR  reduce 139
+	AND_AND  reduce 139
+	EQUAL  reduce 139
+	NOT_EQUAL  reduce 139
+	LESS_EQUAL  reduce 139
+	LESS  reduce 139
+	GREAT_EQUAL  reduce 139
+	GREAT  reduce 139
+	'+'  reduce 139
+	'-'  reduce 139
+	'*'  reduce 139
+	'/'  reduce 139
+	'%'  reduce 139
+	NOT  reduce 139
+	INCREMENT  reduce 139
+	DECREMENT  reduce 139
+	'{'  reduce 139
+	'}'  reduce 139
+	';'  reduce 139
+	','  reduce 139
+	'['  reduce 139
+	']'  reduce 139
+	')'  reduce 139
+	'.'  reduce 139
+
+
+state 73
+	constant : integer_constant .  (154)
+
+	.  reduce 154
+
+
+state 74
+	constant : string_constant .  (155)
+
+	.  reduce 155
+
+
+state 75
+	constant : float_constant .  (156)
+
+	.  reduce 156
+
+
+state 76
+	constant : character_constant .  (157)
+
+	.  reduce 157
+
+
+state 77
+	unary_relation_expression : NOT . unary_relation_expression  (117)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'('  shift 80
+	.  error
+
+	iden  goto 121
+	unary_relation_expression  goto 122
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 78
+	multiple_statement : '{' . statments '}'  (77)
+	statments : .  (79)
+
+	IF  shift 65
+	INT  shift 1
+	CHAR  shift 2
+	FLOAT  shift 3
+	DOUBLE  shift 4
+	LONG  shift 5
+	SHORT  shift 6
+	SIGNED  shift 7
+	UNSIGNED  shift 8
+	STRUCT  shift 66
+	RETURN  shift 67
+	VOID  shift 10
+	WHILE  shift 68
+	FOR  shift 69
+	DO  shift 70
+	BREAK  shift 71
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'{'  shift 78
+	';'  shift 79
+	'('  shift 80
+	'}'  reduce 79
+
+	variable_dec  goto 81
+	datatype  goto 82
+	structure_initialize  goto 18
+	expression  goto 83
+	statement  goto 123
+	expression_statment  goto 85
+	multiple_statement  goto 86
+	conditional_statements  goto 87
+	iterative_statements  goto 88
+	return_statement  goto 89
+	break_statement  goto 90
+	statments  goto 124
+	simple_expression  goto 91
+	iden  goto 92
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 79
+	expression_statment : ';' .  (81)
+
+	.  reduce 81
+
+
+state 80
+	func : '(' . $$14 expression ')'  (144)
+	$$14 : .  (143)
+
+	.  reduce 143
+
+	$$14  goto 125
+
+
+state 81
+	statement : variable_dec .  (76)
+
+	.  reduce 76
+
+
+state 82
+	variable_dec : datatype . variables ';'  (11)
+
+	identifier  shift 44
+	.  error
+
+	variables  goto 35
+	identifier_name  goto 36
+
+
+state 83
+	expression_statment : expression . ';'  (80)
+
+	';'  shift 126
+	.  error
+
+
+state 84
+	function_parameters : parameters ')' statement .  (60)
+
+	.  reduce 60
+
+
+state 85
+	statement : expression_statment .  (70)
+
+	.  reduce 70
+
+
+state 86
+	statement : multiple_statement .  (71)
+
+	.  reduce 71
+
+
+state 87
+	statement : conditional_statements .  (72)
+
+	.  reduce 72
+
+
+state 88
+	statement : iterative_statements .  (73)
+
+	.  reduce 73
+
+
+state 89
+	statement : return_statement .  (74)
+
+	.  reduce 74
+
+
+state 90
+	statement : break_statement .  (75)
+
+	.  reduce 75
+
+
+state 91
+	expression : simple_expression .  (96)
+
+	.  reduce 96
+
+
+state 92
+	expression : iden . expressions  (95)
+	factor : iden .  (138)
+	iden : iden . extended_iden  (140)
+
+	MOD_EQUAL  shift 127
+	MULTIPLY_EQUAL  shift 128
+	DIVIDE_EQUAL  shift 129
+	ADD_EQUAL  shift 130
+	SUBTRACT_EQUAL  shift 131
+	'='  shift 132
+	INCREMENT  shift 133
+	DECREMENT  shift 134
+	'['  shift 135
+	'.'  shift 136
+	$end  reduce 138
+	IF  reduce 138
+	INT  reduce 138
+	CHAR  reduce 138
+	FLOAT  reduce 138
+	DOUBLE  reduce 138
+	LONG  reduce 138
+	SHORT  reduce 138
+	SIGNED  reduce 138
+	UNSIGNED  reduce 138
+	STRUCT  reduce 138
+	RETURN  reduce 138
+	VOID  reduce 138
+	WHILE  reduce 138
+	FOR  reduce 138
+	DO  reduce 138
+	BREAK  reduce 138
+	identifier  reduce 138
+	integer_constant  reduce 138
+	string_constant  reduce 138
+	float_constant  reduce 138
+	character_constant  reduce 138
+	ELSE  reduce 138
+	OR_OR  reduce 138
+	AND_AND  reduce 138
+	EQUAL  reduce 138
+	NOT_EQUAL  reduce 138
+	LESS_EQUAL  reduce 138
+	LESS  reduce 138
+	GREAT_EQUAL  reduce 138
+	GREAT  reduce 138
+	'+'  reduce 138
+	'-'  reduce 138
+	'*'  reduce 138
+	'/'  reduce 138
+	'%'  reduce 138
+	NOT  reduce 138
+	'{'  reduce 138
+	'}'  reduce 138
+	';'  reduce 138
+	','  reduce 138
+	']'  reduce 138
+	'('  reduce 138
+	')'  reduce 138
+
+	expressions  goto 137
+	extended_iden  goto 138
+
+
+state 93
+	simple_expression : and_expression . simple_expression_breakup  (111)
+	simple_expression_breakup : .  (113)
+
+	OR_OR  shift 139
+	$end  reduce 113
+	IF  reduce 113
+	INT  reduce 113
+	CHAR  reduce 113
+	FLOAT  reduce 113
+	DOUBLE  reduce 113
+	LONG  reduce 113
+	SHORT  reduce 113
+	SIGNED  reduce 113
+	UNSIGNED  reduce 113
+	STRUCT  reduce 113
+	RETURN  reduce 113
+	VOID  reduce 113
+	WHILE  reduce 113
+	FOR  reduce 113
+	DO  reduce 113
+	BREAK  reduce 113
+	identifier  reduce 113
+	integer_constant  reduce 113
+	string_constant  reduce 113
+	float_constant  reduce 113
+	character_constant  reduce 113
+	ELSE  reduce 113
+	NOT  reduce 113
+	'{'  reduce 113
+	'}'  reduce 113
+	';'  reduce 113
+	','  reduce 113
+	']'  reduce 113
+	'('  reduce 113
+	')'  reduce 113
+
+	simple_expression_breakup  goto 140
+
+
+state 94
+	and_expression : unary_relation_expression . and_expression_breakup  (114)
+	and_expression_breakup : .  (116)
+
+	AND_AND  shift 141
+	$end  reduce 116
+	IF  reduce 116
+	INT  reduce 116
+	CHAR  reduce 116
+	FLOAT  reduce 116
+	DOUBLE  reduce 116
+	LONG  reduce 116
+	SHORT  reduce 116
+	SIGNED  reduce 116
+	UNSIGNED  reduce 116
+	STRUCT  reduce 116
+	RETURN  reduce 116
+	VOID  reduce 116
+	WHILE  reduce 116
+	FOR  reduce 116
+	DO  reduce 116
+	BREAK  reduce 116
+	identifier  reduce 116
+	integer_constant  reduce 116
+	string_constant  reduce 116
+	float_constant  reduce 116
+	character_constant  reduce 116
+	ELSE  reduce 116
+	OR_OR  reduce 116
+	NOT  reduce 116
+	'{'  reduce 116
+	'}'  reduce 116
+	';'  reduce 116
+	','  reduce 116
+	']'  reduce 116
+	'('  reduce 116
+	')'  reduce 116
+
+	and_expression_breakup  goto 142
+
+
+state 95
+	unary_relation_expression : regular_expression .  (118)
+
+	.  reduce 118
+
+
+state 96
+	regular_expression : sum_expression . regular_expression_breakup  (119)
+	sum_expression : sum_expression . sum_operators term  (128)
+	regular_expression_breakup : .  (121)
+
+	EQUAL  shift 143
+	NOT_EQUAL  shift 144
+	LESS_EQUAL  shift 145
+	LESS  shift 146
+	GREAT_EQUAL  shift 147
+	GREAT  shift 148
+	'+'  shift 149
+	'-'  shift 150
+	$end  reduce 121
+	IF  reduce 121
+	INT  reduce 121
+	CHAR  reduce 121
+	FLOAT  reduce 121
+	DOUBLE  reduce 121
+	LONG  reduce 121
+	SHORT  reduce 121
+	SIGNED  reduce 121
+	UNSIGNED  reduce 121
+	STRUCT  reduce 121
+	RETURN  reduce 121
+	VOID  reduce 121
+	WHILE  reduce 121
+	FOR  reduce 121
+	DO  reduce 121
+	BREAK  reduce 121
+	identifier  reduce 121
+	integer_constant  reduce 121
+	string_constant  reduce 121
+	float_constant  reduce 121
+	character_constant  reduce 121
+	ELSE  reduce 121
+	OR_OR  reduce 121
+	AND_AND  reduce 121
+	NOT  reduce 121
+	'{'  reduce 121
+	'}'  reduce 121
+	';'  reduce 121
+	','  reduce 121
+	']'  reduce 121
+	'('  reduce 121
+	')'  reduce 121
+
+	regular_expression_breakup  goto 151
+	relational_operators  goto 152
+	sum_operators  goto 153
+
+
+state 97
+	sum_expression : term .  (129)
+	term : term . multiply_operators factor  (132)
+
+	'*'  shift 154
+	'/'  shift 155
+	'%'  shift 156
+	$end  reduce 129
+	IF  reduce 129
+	INT  reduce 129
+	CHAR  reduce 129
+	FLOAT  reduce 129
+	DOUBLE  reduce 129
+	LONG  reduce 129
+	SHORT  reduce 129
+	SIGNED  reduce 129
+	UNSIGNED  reduce 129
+	STRUCT  reduce 129
+	RETURN  reduce 129
+	VOID  reduce 129
+	WHILE  reduce 129
+	FOR  reduce 129
+	DO  reduce 129
+	BREAK  reduce 129
+	identifier  reduce 129
+	integer_constant  reduce 129
+	string_constant  reduce 129
+	float_constant  reduce 129
+	character_constant  reduce 129
+	ELSE  reduce 129
+	OR_OR  reduce 129
+	AND_AND  reduce 129
+	EQUAL  reduce 129
+	NOT_EQUAL  reduce 129
+	LESS_EQUAL  reduce 129
+	LESS  reduce 129
+	GREAT_EQUAL  reduce 129
+	GREAT  reduce 129
+	'+'  reduce 129
+	'-'  reduce 129
+	NOT  reduce 129
+	'{'  reduce 129
+	'}'  reduce 129
+	';'  reduce 129
+	','  reduce 129
+	']'  reduce 129
+	'('  reduce 129
+	')'  reduce 129
+
+	multiply_operators  goto 157
+
+
+state 98
+	term : factor .  (133)
+
+	.  reduce 133
+
+
+state 99
+	factor : func .  (137)
+
+	.  reduce 137
+
+
+state 100
+	func : func_call .  (145)
+
+	.  reduce 145
+
+
+state 101
+	func : constant .  (146)
+
+	.  reduce 146
+
+
+state 102
+	structure_content : variable_dec . structure_content  (9)
+	structure_content : .  (10)
+
+	INT  shift 1
+	CHAR  shift 2
+	FLOAT  shift 3
+	DOUBLE  shift 4
+	LONG  shift 5
+	SHORT  shift 6
+	SIGNED  shift 7
+	UNSIGNED  shift 8
+	STRUCT  shift 66
+	VOID  shift 10
+	'}'  reduce 10
+
+	variable_dec  goto 102
+	structure_content  goto 158
+	datatype  goto 82
+	structure_initialize  goto 18
+
+
+state 103
+	structure_dec : STRUCT identifier $$1 '{' structure_content . '}' ';'  (8)
+
+	'}'  shift 159
+	.  error
+
+
+state 104
+	extended_identifier : '=' $$3 . expression  (21)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'('  shift 80
+	.  error
+
+	expression  goto 160
+	simple_expression  goto 91
+	iden  goto 92
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 105
+	array_dims : integer_constant . $$4 ']' initilization  (25)
+	$$4 : .  (24)
+
+	.  reduce 24
+
+	$$4  goto 161
+
+
+state 106
+	array_dims : ']' . string_initilization  (26)
+
+	'='  shift 162
+	.  error
+
+	string_initilization  goto 163
+
+
+state 107
+	array_identifier : '[' array_dims .  (22)
+
+	.  reduce 22
+
+
+state 108
+	extended_parameter : '[' . ']'  (68)
+
+	']'  shift 164
+	.  error
+
+
+state 109
+	parameter_identifier : identifier $$7 extended_parameter .  (67)
+
+	.  reduce 67
+
+
+state 110
+	multiple_parameters : ',' parameters .  (64)
+
+	.  reduce 64
+
+
+state 111
+	conditional_statements : IF '(' . simple_expression ')' statement extended_conditional_statements  (82)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'('  shift 80
+	.  error
+
+	simple_expression  goto 165
+	iden  goto 121
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 112
+	structure_initialize : STRUCT identifier . variables  (13)
+
+	identifier  shift 44
+	.  error
+
+	variables  goto 46
+	identifier_name  goto 36
+
+
+state 113
+	return_suffix : ';' .  (92)
+
+	.  reduce 92
+
+
+state 114
+	return_suffix : expression . ';'  (93)
+
+	';'  shift 166
+	.  error
+
+
+state 115
+	return_statement : RETURN return_suffix .  (91)
+
+	.  reduce 91
+
+
+state 116
+	iterative_statements : WHILE '(' . simple_expression ')' statement  (85)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'('  shift 80
+	.  error
+
+	simple_expression  goto 167
+	iden  goto 121
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 117
+	iterative_statements : FOR '(' . for_initialization simple_expression ';' expression ')'  (86)
+
+	INT  shift 1
+	CHAR  shift 2
+	FLOAT  shift 3
+	DOUBLE  shift 4
+	LONG  shift 5
+	SHORT  shift 6
+	SIGNED  shift 7
+	UNSIGNED  shift 8
+	STRUCT  shift 66
+	VOID  shift 10
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	';'  shift 168
+	'('  shift 80
+	.  error
+
+	variable_dec  goto 169
+	datatype  goto 82
+	structure_initialize  goto 18
+	expression  goto 170
+	simple_expression  goto 91
+	for_initialization  goto 171
+	iden  goto 92
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 118
+	iterative_statements : DO statement . WHILE '(' simple_expression ')' ';'  (87)
+
+	WHILE  shift 172
+	.  error
+
+
+state 119
+	break_statement : BREAK ';' .  (94)
+
+	.  reduce 94
+
+
+state 120
+	func_call : identifier '(' . $$15 arguments ')'  (148)
+	$$15 : .  (147)
+
+	.  reduce 147
+
+	$$15  goto 173
+
+
+state 121
+	factor : iden .  (138)
+	iden : iden . extended_iden  (140)
+
+	'['  shift 135
+	'.'  shift 136
+	$end  reduce 138
+	IF  reduce 138
+	INT  reduce 138
+	CHAR  reduce 138
+	FLOAT  reduce 138
+	DOUBLE  reduce 138
+	LONG  reduce 138
+	SHORT  reduce 138
+	SIGNED  reduce 138
+	UNSIGNED  reduce 138
+	STRUCT  reduce 138
+	RETURN  reduce 138
+	VOID  reduce 138
+	WHILE  reduce 138
+	FOR  reduce 138
+	DO  reduce 138
+	BREAK  reduce 138
+	identifier  reduce 138
+	integer_constant  reduce 138
+	string_constant  reduce 138
+	float_constant  reduce 138
+	character_constant  reduce 138
+	ELSE  reduce 138
+	OR_OR  reduce 138
+	AND_AND  reduce 138
+	EQUAL  reduce 138
+	NOT_EQUAL  reduce 138
+	LESS_EQUAL  reduce 138
+	LESS  reduce 138
+	GREAT_EQUAL  reduce 138
+	GREAT  reduce 138
+	'+'  reduce 138
+	'-'  reduce 138
+	'*'  reduce 138
+	'/'  reduce 138
+	'%'  reduce 138
+	NOT  reduce 138
+	'{'  reduce 138
+	'}'  reduce 138
+	';'  reduce 138
+	','  reduce 138
+	']'  reduce 138
+	'('  reduce 138
+	')'  reduce 138
+
+	extended_iden  goto 138
+
+
+state 122
+	unary_relation_expression : NOT unary_relation_expression .  (117)
+
+	.  reduce 117
+
+
+state 123
+	statments : statement . statments  (78)
+	statments : .  (79)
+
+	IF  shift 65
+	INT  shift 1
+	CHAR  shift 2
+	FLOAT  shift 3
+	DOUBLE  shift 4
+	LONG  shift 5
+	SHORT  shift 6
+	SIGNED  shift 7
+	UNSIGNED  shift 8
+	STRUCT  shift 66
+	RETURN  shift 67
+	VOID  shift 10
+	WHILE  shift 68
+	FOR  shift 69
+	DO  shift 70
+	BREAK  shift 71
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'{'  shift 78
+	';'  shift 79
+	'('  shift 80
+	'}'  reduce 79
+
+	variable_dec  goto 81
+	datatype  goto 82
+	structure_initialize  goto 18
+	expression  goto 83
+	statement  goto 123
+	expression_statment  goto 85
+	multiple_statement  goto 86
+	conditional_statements  goto 87
+	iterative_statements  goto 88
+	return_statement  goto 89
+	break_statement  goto 90
+	statments  goto 174
+	simple_expression  goto 91
+	iden  goto 92
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 124
+	multiple_statement : '{' statments . '}'  (77)
+
+	'}'  shift 175
+	.  error
+
+
+state 125
+	func : '(' $$14 . expression ')'  (144)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'('  shift 80
+	.  error
+
+	expression  goto 176
+	simple_expression  goto 91
+	iden  goto 92
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 126
+	expression_statment : expression ';' .  (80)
+
+	.  reduce 80
+
+
+state 127
+	expressions : MOD_EQUAL . $$13 expression  (108)
+	$$13 : .  (107)
+
+	.  reduce 107
+
+	$$13  goto 177
+
+
+state 128
+	expressions : MULTIPLY_EQUAL . $$11 expression  (104)
+	$$11 : .  (103)
+
+	.  reduce 103
+
+	$$11  goto 178
+
+
+state 129
+	expressions : DIVIDE_EQUAL . $$12 expression  (106)
+	$$12 : .  (105)
+
+	.  reduce 105
+
+	$$12  goto 179
+
+
+state 130
+	expressions : ADD_EQUAL . $$9 expression  (100)
+	$$9 : .  (99)
+
+	.  reduce 99
+
+	$$9  goto 180
+
+
+state 131
+	expressions : SUBTRACT_EQUAL . $$10 expression  (102)
+	$$10 : .  (101)
+
+	.  reduce 101
+
+	$$10  goto 181
+
+
+state 132
+	expressions : '=' . $$8 expression  (98)
+	$$8 : .  (97)
+
+	.  reduce 97
+
+	$$8  goto 182
+
+
+state 133
+	expressions : INCREMENT .  (109)
+
+	.  reduce 109
+
+
+state 134
+	expressions : DECREMENT .  (110)
+
+	.  reduce 110
+
+
+state 135
+	extended_iden : '[' . expression ']'  (141)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'('  shift 80
+	.  error
+
+	expression  goto 183
+	simple_expression  goto 91
+	iden  goto 92
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 136
+	extended_iden : '.' . identifier  (142)
+
+	identifier  shift 184
+	.  error
+
+
+state 137
+	expression : iden expressions .  (95)
+
+	.  reduce 95
+
+
+state 138
+	iden : iden extended_iden .  (140)
+
+	.  reduce 140
+
+
+state 139
+	simple_expression_breakup : OR_OR . and_expression simple_expression_breakup  (112)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'('  shift 80
+	.  error
+
+	iden  goto 121
+	and_expression  goto 185
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 140
+	simple_expression : and_expression simple_expression_breakup .  (111)
+
+	.  reduce 111
+
+
+state 141
+	and_expression_breakup : AND_AND . unary_relation_expression and_expression_breakup  (115)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'('  shift 80
+	.  error
+
+	iden  goto 121
+	unary_relation_expression  goto 186
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 142
+	and_expression : unary_relation_expression and_expression_breakup .  (114)
+
+	.  reduce 114
+
+
+state 143
+	relational_operators : EQUAL .  (126)
+
+	.  reduce 126
+
+
+state 144
+	relational_operators : NOT_EQUAL .  (127)
+
+	.  reduce 127
+
+
+state 145
+	relational_operators : LESS_EQUAL .  (123)
+
+	.  reduce 123
+
+
+state 146
+	relational_operators : LESS .  (125)
+
+	.  reduce 125
+
+
+state 147
+	relational_operators : GREAT_EQUAL .  (122)
+
+	.  reduce 122
+
+
+state 148
+	relational_operators : GREAT .  (124)
+
+	.  reduce 124
+
+
+state 149
+	sum_operators : '+' .  (130)
+
+	.  reduce 130
+
+
+state 150
+	sum_operators : '-' .  (131)
+
+	.  reduce 131
+
+
+state 151
+	regular_expression : sum_expression regular_expression_breakup .  (119)
+
+	.  reduce 119
+
+
+state 152
+	regular_expression_breakup : relational_operators . sum_expression  (120)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	'('  shift 80
+	.  error
+
+	iden  goto 121
+	sum_expression  goto 187
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 153
+	sum_expression : sum_expression sum_operators . term  (128)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	'('  shift 80
+	.  error
+
+	iden  goto 121
+	term  goto 188
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 154
+	multiply_operators : '*' .  (134)
+
+	.  reduce 134
+
+
+state 155
+	multiply_operators : '/' .  (135)
+
+	.  reduce 135
+
+
+state 156
+	multiply_operators : '%' .  (136)
+
+	.  reduce 136
+
+
+state 157
+	term : term multiply_operators . factor  (132)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	'('  shift 80
+	.  error
+
+	iden  goto 121
+	factor  goto 189
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 158
+	structure_content : variable_dec structure_content .  (9)
+
+	.  reduce 9
+
+
+state 159
+	structure_dec : STRUCT identifier $$1 '{' structure_content '}' . ';'  (8)
+
+	';'  shift 190
+	.  error
+
+
+state 160
+	extended_identifier : '=' $$3 expression .  (21)
+
+	.  reduce 21
+
+
+state 161
+	array_dims : integer_constant $$4 . ']' initilization  (25)
+
+	']'  shift 191
+	.  error
+
+
+state 162
+	string_initilization : '=' . $$5 string_constant  (31)
+	$$5 : .  (30)
+
+	.  reduce 30
+
+	$$5  goto 192
+
+
+state 163
+	array_dims : ']' string_initilization .  (26)
+
+	.  reduce 26
+
+
+state 164
+	extended_parameter : '[' ']' .  (68)
+
+	.  reduce 68
+
+
+state 165
+	conditional_statements : IF '(' simple_expression . ')' statement extended_conditional_statements  (82)
+
+	')'  shift 193
+	.  error
+
+
+state 166
+	return_suffix : expression ';' .  (93)
+
+	.  reduce 93
+
+
+state 167
+	iterative_statements : WHILE '(' simple_expression . ')' statement  (85)
+
+	')'  shift 194
+	.  error
+
+
+state 168
+	for_initialization : ';' .  (90)
+
+	.  reduce 90
+
+
+state 169
+	for_initialization : variable_dec .  (88)
+
+	.  reduce 88
+
+
+state 170
+	for_initialization : expression . ';'  (89)
+
+	';'  shift 195
+	.  error
+
+
+state 171
+	iterative_statements : FOR '(' for_initialization . simple_expression ';' expression ')'  (86)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'('  shift 80
+	.  error
+
+	simple_expression  goto 196
+	iden  goto 121
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 172
+	iterative_statements : DO statement WHILE . '(' simple_expression ')' ';'  (87)
+
+	'('  shift 197
+	.  error
+
+
+state 173
+	func_call : identifier '(' $$15 . arguments ')'  (148)
+	arguments : .  (150)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'('  shift 80
+	')'  reduce 150
+
+	expression  goto 198
+	simple_expression  goto 91
+	iden  goto 92
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+	arguments  goto 199
+	arguments_list  goto 200
+
+
+state 174
+	statments : statement statments .  (78)
+
+	.  reduce 78
+
+
+state 175
+	multiple_statement : '{' statments '}' .  (77)
+
+	.  reduce 77
+
+
+state 176
+	func : '(' $$14 expression . ')'  (144)
+
+	')'  shift 201
+	.  error
+
+
+state 177
+	expressions : MOD_EQUAL $$13 . expression  (108)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'('  shift 80
+	.  error
+
+	expression  goto 202
+	simple_expression  goto 91
+	iden  goto 92
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 178
+	expressions : MULTIPLY_EQUAL $$11 . expression  (104)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'('  shift 80
+	.  error
+
+	expression  goto 203
+	simple_expression  goto 91
+	iden  goto 92
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 179
+	expressions : DIVIDE_EQUAL $$12 . expression  (106)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'('  shift 80
+	.  error
+
+	expression  goto 204
+	simple_expression  goto 91
+	iden  goto 92
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 180
+	expressions : ADD_EQUAL $$9 . expression  (100)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'('  shift 80
+	.  error
+
+	expression  goto 205
+	simple_expression  goto 91
+	iden  goto 92
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 181
+	expressions : SUBTRACT_EQUAL $$10 . expression  (102)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'('  shift 80
+	.  error
+
+	expression  goto 206
+	simple_expression  goto 91
+	iden  goto 92
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 182
+	expressions : '=' $$8 . expression  (98)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'('  shift 80
+	.  error
+
+	expression  goto 207
+	simple_expression  goto 91
+	iden  goto 92
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 183
+	extended_iden : '[' expression . ']'  (141)
+
+	']'  shift 208
+	.  error
+
+
+state 184
+	extended_iden : '.' identifier .  (142)
+
+	.  reduce 142
+
+
+state 185
+	simple_expression_breakup : OR_OR and_expression . simple_expression_breakup  (112)
+	simple_expression_breakup : .  (113)
+
+	OR_OR  shift 139
+	$end  reduce 113
+	IF  reduce 113
+	INT  reduce 113
+	CHAR  reduce 113
+	FLOAT  reduce 113
+	DOUBLE  reduce 113
+	LONG  reduce 113
+	SHORT  reduce 113
+	SIGNED  reduce 113
+	UNSIGNED  reduce 113
+	STRUCT  reduce 113
+	RETURN  reduce 113
+	VOID  reduce 113
+	WHILE  reduce 113
+	FOR  reduce 113
+	DO  reduce 113
+	BREAK  reduce 113
+	identifier  reduce 113
+	integer_constant  reduce 113
+	string_constant  reduce 113
+	float_constant  reduce 113
+	character_constant  reduce 113
+	ELSE  reduce 113
+	NOT  reduce 113
+	'{'  reduce 113
+	'}'  reduce 113
+	';'  reduce 113
+	','  reduce 113
+	']'  reduce 113
+	'('  reduce 113
+	')'  reduce 113
+
+	simple_expression_breakup  goto 209
+
+
+state 186
+	and_expression_breakup : AND_AND unary_relation_expression . and_expression_breakup  (115)
+	and_expression_breakup : .  (116)
+
+	AND_AND  shift 141
+	$end  reduce 116
+	IF  reduce 116
+	INT  reduce 116
+	CHAR  reduce 116
+	FLOAT  reduce 116
+	DOUBLE  reduce 116
+	LONG  reduce 116
+	SHORT  reduce 116
+	SIGNED  reduce 116
+	UNSIGNED  reduce 116
+	STRUCT  reduce 116
+	RETURN  reduce 116
+	VOID  reduce 116
+	WHILE  reduce 116
+	FOR  reduce 116
+	DO  reduce 116
+	BREAK  reduce 116
+	identifier  reduce 116
+	integer_constant  reduce 116
+	string_constant  reduce 116
+	float_constant  reduce 116
+	character_constant  reduce 116
+	ELSE  reduce 116
+	OR_OR  reduce 116
+	NOT  reduce 116
+	'{'  reduce 116
+	'}'  reduce 116
+	';'  reduce 116
+	','  reduce 116
+	']'  reduce 116
+	'('  reduce 116
+	')'  reduce 116
+
+	and_expression_breakup  goto 210
+
+
+state 187
+	regular_expression_breakup : relational_operators sum_expression .  (120)
+	sum_expression : sum_expression . sum_operators term  (128)
+
+	'+'  shift 149
+	'-'  shift 150
+	$end  reduce 120
+	IF  reduce 120
+	INT  reduce 120
+	CHAR  reduce 120
+	FLOAT  reduce 120
+	DOUBLE  reduce 120
+	LONG  reduce 120
+	SHORT  reduce 120
+	SIGNED  reduce 120
+	UNSIGNED  reduce 120
+	STRUCT  reduce 120
+	RETURN  reduce 120
+	VOID  reduce 120
+	WHILE  reduce 120
+	FOR  reduce 120
+	DO  reduce 120
+	BREAK  reduce 120
+	identifier  reduce 120
+	integer_constant  reduce 120
+	string_constant  reduce 120
+	float_constant  reduce 120
+	character_constant  reduce 120
+	ELSE  reduce 120
+	OR_OR  reduce 120
+	AND_AND  reduce 120
+	NOT  reduce 120
+	'{'  reduce 120
+	'}'  reduce 120
+	';'  reduce 120
+	','  reduce 120
+	']'  reduce 120
+	'('  reduce 120
+	')'  reduce 120
+
+	sum_operators  goto 153
+
+
+state 188
+	sum_expression : sum_expression sum_operators term .  (128)
+	term : term . multiply_operators factor  (132)
+
+	'*'  shift 154
+	'/'  shift 155
+	'%'  shift 156
+	$end  reduce 128
+	IF  reduce 128
+	INT  reduce 128
+	CHAR  reduce 128
+	FLOAT  reduce 128
+	DOUBLE  reduce 128
+	LONG  reduce 128
+	SHORT  reduce 128
+	SIGNED  reduce 128
+	UNSIGNED  reduce 128
+	STRUCT  reduce 128
+	RETURN  reduce 128
+	VOID  reduce 128
+	WHILE  reduce 128
+	FOR  reduce 128
+	DO  reduce 128
+	BREAK  reduce 128
+	identifier  reduce 128
+	integer_constant  reduce 128
+	string_constant  reduce 128
+	float_constant  reduce 128
+	character_constant  reduce 128
+	ELSE  reduce 128
+	OR_OR  reduce 128
+	AND_AND  reduce 128
+	EQUAL  reduce 128
+	NOT_EQUAL  reduce 128
+	LESS_EQUAL  reduce 128
+	LESS  reduce 128
+	GREAT_EQUAL  reduce 128
+	GREAT  reduce 128
+	'+'  reduce 128
+	'-'  reduce 128
+	NOT  reduce 128
+	'{'  reduce 128
+	'}'  reduce 128
+	';'  reduce 128
+	','  reduce 128
+	']'  reduce 128
+	'('  reduce 128
+	')'  reduce 128
+
+	multiply_operators  goto 157
+
+
+state 189
+	term : term multiply_operators factor .  (132)
+
+	.  reduce 132
+
+
+state 190
+	structure_dec : STRUCT identifier $$1 '{' structure_content '}' ';' .  (8)
+
+	.  reduce 8
+
+
+state 191
+	array_dims : integer_constant $$4 ']' . initilization  (25)
+	initilization : .  (29)
+
+	'='  shift 211
+	$end  reduce 29
+	IF  reduce 29
+	INT  reduce 29
+	CHAR  reduce 29
+	FLOAT  reduce 29
+	DOUBLE  reduce 29
+	LONG  reduce 29
+	SHORT  reduce 29
+	SIGNED  reduce 29
+	UNSIGNED  reduce 29
+	STRUCT  reduce 29
+	RETURN  reduce 29
+	VOID  reduce 29
+	WHILE  reduce 29
+	FOR  reduce 29
+	DO  reduce 29
+	BREAK  reduce 29
+	identifier  reduce 29
+	integer_constant  reduce 29
+	string_constant  reduce 29
+	float_constant  reduce 29
+	character_constant  reduce 29
+	ELSE  reduce 29
+	NOT  reduce 29
+	'{'  reduce 29
+	'}'  reduce 29
+	';'  reduce 29
+	','  reduce 29
+	'('  reduce 29
+
+	initilization  goto 212
+	string_initilization  goto 213
+	array_initialization  goto 214
+
+
+state 192
+	string_initilization : '=' $$5 . string_constant  (31)
+
+	string_constant  shift 215
+	.  error
+
+
+state 193
+	conditional_statements : IF '(' simple_expression ')' . statement extended_conditional_statements  (82)
+
+	IF  shift 65
+	INT  shift 1
+	CHAR  shift 2
+	FLOAT  shift 3
+	DOUBLE  shift 4
+	LONG  shift 5
+	SHORT  shift 6
+	SIGNED  shift 7
+	UNSIGNED  shift 8
+	STRUCT  shift 66
+	RETURN  shift 67
+	VOID  shift 10
+	WHILE  shift 68
+	FOR  shift 69
+	DO  shift 70
+	BREAK  shift 71
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'{'  shift 78
+	';'  shift 79
+	'('  shift 80
+	.  error
+
+	variable_dec  goto 81
+	datatype  goto 82
+	structure_initialize  goto 18
+	expression  goto 83
+	statement  goto 216
+	expression_statment  goto 85
+	multiple_statement  goto 86
+	conditional_statements  goto 87
+	iterative_statements  goto 88
+	return_statement  goto 89
+	break_statement  goto 90
+	simple_expression  goto 91
+	iden  goto 92
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 194
+	iterative_statements : WHILE '(' simple_expression ')' . statement  (85)
+
+	IF  shift 65
+	INT  shift 1
+	CHAR  shift 2
+	FLOAT  shift 3
+	DOUBLE  shift 4
+	LONG  shift 5
+	SHORT  shift 6
+	SIGNED  shift 7
+	UNSIGNED  shift 8
+	STRUCT  shift 66
+	RETURN  shift 67
+	VOID  shift 10
+	WHILE  shift 68
+	FOR  shift 69
+	DO  shift 70
+	BREAK  shift 71
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'{'  shift 78
+	';'  shift 79
+	'('  shift 80
+	.  error
+
+	variable_dec  goto 81
+	datatype  goto 82
+	structure_initialize  goto 18
+	expression  goto 83
+	statement  goto 217
+	expression_statment  goto 85
+	multiple_statement  goto 86
+	conditional_statements  goto 87
+	iterative_statements  goto 88
+	return_statement  goto 89
+	break_statement  goto 90
+	simple_expression  goto 91
+	iden  goto 92
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 195
+	for_initialization : expression ';' .  (89)
+
+	.  reduce 89
+
+
+state 196
+	iterative_statements : FOR '(' for_initialization simple_expression . ';' expression ')'  (86)
+
+	';'  shift 218
+	.  error
+
+
+state 197
+	iterative_statements : DO statement WHILE '(' . simple_expression ')' ';'  (87)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'('  shift 80
+	.  error
+
+	simple_expression  goto 219
+	iden  goto 121
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 198
+	arguments_list : expression . extended_arguments  (151)
+	extended_arguments : .  (153)
+
+	','  shift 220
+	')'  reduce 153
+
+	extended_arguments  goto 221
+
+
+state 199
+	func_call : identifier '(' $$15 arguments . ')'  (148)
+
+	')'  shift 222
+	.  error
+
+
+state 200
+	arguments : arguments_list .  (149)
+
+	.  reduce 149
+
+
+state 201
+	func : '(' $$14 expression ')' .  (144)
+
+	.  reduce 144
+
+
+state 202
+	expressions : MOD_EQUAL $$13 expression .  (108)
+
+	.  reduce 108
+
+
+state 203
+	expressions : MULTIPLY_EQUAL $$11 expression .  (104)
+
+	.  reduce 104
+
+
+state 204
+	expressions : DIVIDE_EQUAL $$12 expression .  (106)
+
+	.  reduce 106
+
+
+state 205
+	expressions : ADD_EQUAL $$9 expression .  (100)
+
+	.  reduce 100
+
+
+state 206
+	expressions : SUBTRACT_EQUAL $$10 expression .  (102)
+
+	.  reduce 102
+
+
+state 207
+	expressions : '=' $$8 expression .  (98)
+
+	.  reduce 98
+
+
+state 208
+	extended_iden : '[' expression ']' .  (141)
+
+	.  reduce 141
+
+
+state 209
+	simple_expression_breakup : OR_OR and_expression simple_expression_breakup .  (112)
+
+	.  reduce 112
+
+
+state 210
+	and_expression_breakup : AND_AND unary_relation_expression and_expression_breakup .  (115)
+
+	.  reduce 115
+
+
+state 211
+	string_initilization : '=' . $$5 string_constant  (31)
+	array_initialization : '=' . $$6 '{' array_values '}'  (33)
+	$$5 : .  (30)
+	$$6 : .  (32)
+
+	string_constant  reduce 30
+	'{'  reduce 32
+
+	$$5  goto 192
+	$$6  goto 223
+
+
+state 212
+	array_dims : integer_constant $$4 ']' initilization .  (25)
+
+	.  reduce 25
+
+
+state 213
+	initilization : string_initilization .  (27)
+
+	.  reduce 27
+
+
+state 214
+	initilization : array_initialization .  (28)
+
+	.  reduce 28
+
+
+state 215
+	string_initilization : '=' $$5 string_constant .  (31)
+
+	.  reduce 31
+
+
+216: shift/reduce conflict (shift 224, reduce 84) on ELSE
+state 216
+	conditional_statements : IF '(' simple_expression ')' statement . extended_conditional_statements  (82)
+	extended_conditional_statements : .  (84)
+
+	ELSE  shift 224
+	$end  reduce 84
+	IF  reduce 84
+	INT  reduce 84
+	CHAR  reduce 84
+	FLOAT  reduce 84
+	DOUBLE  reduce 84
+	LONG  reduce 84
+	SHORT  reduce 84
+	SIGNED  reduce 84
+	UNSIGNED  reduce 84
+	STRUCT  reduce 84
+	RETURN  reduce 84
+	VOID  reduce 84
+	WHILE  reduce 84
+	FOR  reduce 84
+	DO  reduce 84
+	BREAK  reduce 84
+	identifier  reduce 84
+	integer_constant  reduce 84
+	string_constant  reduce 84
+	float_constant  reduce 84
+	character_constant  reduce 84
+	NOT  reduce 84
+	'{'  reduce 84
+	'}'  reduce 84
+	';'  reduce 84
+	'('  reduce 84
+
+	extended_conditional_statements  goto 225
+
+
+state 217
+	iterative_statements : WHILE '(' simple_expression ')' statement .  (85)
+
+	.  reduce 85
+
+
+state 218
+	iterative_statements : FOR '(' for_initialization simple_expression ';' . expression ')'  (86)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'('  shift 80
+	.  error
+
+	expression  goto 226
+	simple_expression  goto 91
+	iden  goto 92
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 219
+	iterative_statements : DO statement WHILE '(' simple_expression . ')' ';'  (87)
+
+	')'  shift 227
+	.  error
+
+
+state 220
+	extended_arguments : ',' . expression extended_arguments  (152)
+
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'('  shift 80
+	.  error
+
+	expression  goto 228
+	simple_expression  goto 91
+	iden  goto 92
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 221
+	arguments_list : expression extended_arguments .  (151)
+
+	.  reduce 151
+
+
+state 222
+	func_call : identifier '(' $$15 arguments ')' .  (148)
+
+	.  reduce 148
+
+
+state 223
+	array_initialization : '=' $$6 . '{' array_values '}'  (33)
+
+	'{'  shift 229
+	.  error
+
+
+state 224
+	extended_conditional_statements : ELSE . statement  (83)
+
+	IF  shift 65
+	INT  shift 1
+	CHAR  shift 2
+	FLOAT  shift 3
+	DOUBLE  shift 4
+	LONG  shift 5
+	SHORT  shift 6
+	SIGNED  shift 7
+	UNSIGNED  shift 8
+	STRUCT  shift 66
+	RETURN  shift 67
+	VOID  shift 10
+	WHILE  shift 68
+	FOR  shift 69
+	DO  shift 70
+	BREAK  shift 71
+	identifier  shift 72
+	integer_constant  shift 73
+	string_constant  shift 74
+	float_constant  shift 75
+	character_constant  shift 76
+	NOT  shift 77
+	'{'  shift 78
+	';'  shift 79
+	'('  shift 80
+	.  error
+
+	variable_dec  goto 81
+	datatype  goto 82
+	structure_initialize  goto 18
+	expression  goto 83
+	statement  goto 230
+	expression_statment  goto 85
+	multiple_statement  goto 86
+	conditional_statements  goto 87
+	iterative_statements  goto 88
+	return_statement  goto 89
+	break_statement  goto 90
+	simple_expression  goto 91
+	iden  goto 92
+	and_expression  goto 93
+	unary_relation_expression  goto 94
+	regular_expression  goto 95
+	sum_expression  goto 96
+	term  goto 97
+	factor  goto 98
+	func  goto 99
+	func_call  goto 100
+	constant  goto 101
+
+
+state 225
+	conditional_statements : IF '(' simple_expression ')' statement extended_conditional_statements .  (82)
+
+	.  reduce 82
+
+
+state 226
+	iterative_statements : FOR '(' for_initialization simple_expression ';' expression . ')'  (86)
+
+	')'  shift 231
+	.  error
+
+
+state 227
+	iterative_statements : DO statement WHILE '(' simple_expression ')' . ';'  (87)
+
+	';'  shift 232
+	.  error
+
+
+state 228
+	extended_arguments : ',' expression . extended_arguments  (152)
+	extended_arguments : .  (153)
+
+	','  shift 220
+	')'  reduce 153
+
+	extended_arguments  goto 233
+
+
+state 229
+	array_initialization : '=' $$6 '{' . array_values '}'  (33)
+
+	integer_constant  shift 234
+	.  error
+
+	array_values  goto 235
+
+
+state 230
+	extended_conditional_statements : ELSE statement .  (83)
+
+	.  reduce 83
+
+
+state 231
+	iterative_statements : FOR '(' for_initialization simple_expression ';' expression ')' .  (86)
+
+	.  reduce 86
+
+
+state 232
+	iterative_statements : DO statement WHILE '(' simple_expression ')' ';' .  (87)
+
+	.  reduce 87
+
+
+state 233
+	extended_arguments : ',' expression extended_arguments .  (152)
+
+	.  reduce 152
+
+
+state 234
+	array_values : integer_constant . multiple_array_values  (34)
+	multiple_array_values : .  (36)
+
+	','  shift 236
+	'}'  reduce 36
+
+	multiple_array_values  goto 237
+
+
+state 235
+	array_initialization : '=' $$6 '{' array_values . '}'  (33)
+
+	'}'  shift 238
+	.  error
+
+
+state 236
+	multiple_array_values : ',' . array_values  (35)
+
+	integer_constant  shift 234
+	.  error
+
+	array_values  goto 239
+
+
+state 237
+	array_values : integer_constant multiple_array_values .  (34)
+
+	.  reduce 34
+
+
+state 238
+	array_initialization : '=' $$6 '{' array_values '}' .  (33)
+
+	.  reduce 33
+
+
+state 239
+	multiple_array_values : ',' array_values .  (35)
+
+	.  reduce 35
+
+
+State 72 contains 1 shift/reduce conflict.
+State 216 contains 1 shift/reduce conflict.
+
+
+64 terminals, 81 nonterminals
+158 grammar rules, 240 states
+
+grammar parser grammar
+symbol# value# symbol
+     0      0  $end
+     1    256  error
+     2    257  IF
+     3    258  INT
+     4    259  CHAR
+     5    260  FLOAT
+     6    261  DOUBLE
+     7    262  LONG
+     8    263  SHORT
+     9    264  SIGNED
+    10    265  UNSIGNED
+    11    266  STRUCT
+    12    267  RETURN
+    13    268  MAIN
+    14    269  VOID
+    15    270  WHILE
+    16    271  FOR
+    17    272  DO
+    18    273  BREAK
+    19    274  CONTINUE
+    20    275  GOTO
+    21    276  ENDIF
+    22    277  SWITCH
+    23    278  CASE
+    24    279  DEFAULT
+    25    280  identifier
+    26    281  integer_constant
+    27    282  string_constant
+    28    283  float_constant
+    29    284  character_constant
+    30    285  ELSE
+    31    286  MOD_EQUAL
+    32    287  MULTIPLY_EQUAL
+    33    288  DIVIDE_EQUAL
+    34    289  ADD_EQUAL
+    35    290  SUBTRACT_EQUAL
+    36     61  '='
+    37    291  OR_OR
+    38    292  AND_AND
+    39     94  '^'
+    40    293  EQUAL
+    41    294  NOT_EQUAL
+    42    295  LESS_EQUAL
+    43    296  LESS
+    44    297  GREAT_EQUAL
+    45    298  GREAT
+    46     43  '+'
+    47     45  '-'
+    48     42  '*'
+    49     47  '/'
+    50     37  '%'
+    51    299  SIZEOF
+    52    300  NOT
+    53    301  INCREMENT
+    54    302  DECREMENT
+    55    123  '{'
+    56    125  '}'
+    57     59  ';'
+    58     44  ','
+    59     91  '['
+    60     93  ']'
+    61     40  '('
+    62     41  ')'
+    63     46  '.'
+    64    303  $accept
+    65    304  begin_parse
+    66    305  declarations
+    67    306  declaration
+    68    307  variable_dec
+    69    308  function_dec
+    70    309  structure_dec
+    71    310  $$1
+    72    311  structure_content
+    73    312  datatype
+    74    313  variables
+    75    314  structure_initialize
+    76    315  identifier_name
+    77    316  multiple_variables
+    78    317  extended_identifier
+    79    318  $$2
+    80    319  array_identifier
+    81    320  expression
+    82    321  $$3
+    83    322  array_dims
+    84    323  $$4
+    85    324  initilization
+    86    325  string_initilization
+    87    326  array_initialization
+    88    327  $$5
+    89    328  $$6
+    90    329  array_values
+    91    330  multiple_array_values
+    92    331  long_grammar
+    93    332  short_grammar
+    94    333  unsigned_grammar
+    95    334  signed_grammar
+    96    335  function_datatype
+    97    336  function_parameters
+    98    337  parameters
+    99    338  statement
+   100    339  all_parameter_identifiers
+   101    340  parameter_identifier
+   102    341  multiple_parameters
+   103    342  extended_parameter
+   104    343  $$7
+   105    344  expression_statment
+   106    345  multiple_statement
+   107    346  conditional_statements
+   108    347  iterative_statements
+   109    348  return_statement
+   110    349  break_statement
+   111    350  statments
+   112    351  simple_expression
+   113    352  extended_conditional_statements
+   114    353  for_initialization
+   115    354  return_suffix
+   116    355  iden
+   117    356  expressions
+   118    357  $$8
+   119    358  $$9
+   120    359  $$10
+   121    360  $$11
+   122    361  $$12
+   123    362  $$13
+   124    363  and_expression
+   125    364  simple_expression_breakup
+   126    365  unary_relation_expression
+   127    366  and_expression_breakup
+   128    367  regular_expression
+   129    368  sum_expression
+   130    369  regular_expression_breakup
+   131    370  relational_operators
+   132    371  sum_operators
+   133    372  term
+   134    373  multiply_operators
+   135    374  factor
+   136    375  func
+   137    376  extended_iden
+   138    377  $$14
+   139    378  func_call
+   140    379  constant
+   141    380  arguments
+   142    381  $$15
+   143    382  arguments_list
+   144    383  extended_arguments
