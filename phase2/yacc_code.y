@@ -66,7 +66,9 @@ declarations
 declaration
 	: variable_dec { printf("PARSED: Variable declaration\n"); }
 	| function_dec { printf("PARSED: Function declaration\n"); }
-	| structure_dec { printf("PARSED: Structure declaration\n"); };
+	| structure_dec { printf("PARSED: Structure declaration\n"); }
+	| error ';' { yyerror("Error in declaration, skipping to next semicolon"); yyerrok; }
+	| error '}' { yyerror("Error in declaration, skipping to closing brace"); yyerrok; };
 
 structure_dec
 	: STRUCT identifier { insert_type(); } '{' structure_content '}' ';';
@@ -77,7 +79,8 @@ structure_content
 
 variable_dec
 	: datatype variables ';' { printf("PARSED: Variable declaration of type '%s'\n", current_type); }
-	| structure_initialize;
+	| structure_initialize
+	| datatype error ';' { yyerror("Error in variable declaration"); yyerrok; };
 
 structure_initialize 
 	: STRUCT identifier variables;
@@ -203,6 +206,7 @@ expression_statment
 
 conditional_statements 
 	: IF '(' simple_expression ')' { nesting_level++; } statement { nesting_level--; } extended_conditional_statements { printf("PARSED: IF statement\n"); };
+	| IF '(' simple_expression { nesting_level++; } statement { nesting_level--; } extended_conditional_statements { yyerror("IF statement doesnt have right bracket"); };
 
 
 extended_conditional_statements
@@ -213,6 +217,8 @@ iterative_statements
 	: WHILE '(' simple_expression ')' { nesting_level++; } statement { nesting_level--; printf("PARSED: WHILE loop\n"); }
 	| FOR '(' for_initialization simple_expression ';' expression ')' { nesting_level++; } statement { nesting_level--; printf("PARSED: FOR loop\n"); }
 	| DO { nesting_level++; } statement { nesting_level--; } WHILE '(' simple_expression ')' ';' { printf("PARSED: DO-WHILE loop\n"); };
+	| FOR '(' for_initialization simple_expression ';' expression  { nesting_level++; } statement { nesting_level--; yyerror("Right bracket missing in the FOR loop"); };
+	| WHILE '(' simple_expression '' { nesting_level++; } statement { nesting_level--; yyerror("Right bracket missing in the WHILE loop"); };
 
 for_initialization
 	: variable_dec
