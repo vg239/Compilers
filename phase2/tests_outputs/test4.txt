@@ -1,0 +1,77 @@
+
+========== PARSING OUTPUT ==========
+
+PARSED: Identifier 'num' with type 'int'
+PARSED: Integer constant 3
+PARSED: Variable declaration of type 'int'
+PARSED: Function call to 'printf'
+PARSED: String constant "Squares of numbers from 1 to %d:\n"
+PARSED: Expression statement
+PARSED: Identifier 'i' with type 'int'
+PARSED: Integer constant 1
+PARSED: Variable declaration of type 'int'
+PARSED: Increment operation
+PARSED: Function call to 'printf'
+PARSED: String constant "%d "
+PARSED: Expression statement
+PARSED: Block statement
+PARSED: FOR loop
+PARSED: Iterative statement
+PARSED: Function call to 'printf'
+PARSED: String constant "\n"
+PARSED: Expression statement
+PARSED: Identifier 'sum' with type 'int'
+PARSED: Integer constant 0
+PARSED: Variable declaration of type 'int'
+PARSED: Identifier 'j' with type 'int'
+PARSED: Integer constant 1
+PARSED: Variable declaration of type 'int'
+PARSED: += expression
+PARSED: Expression statement
+PARSED: Increment operation
+PARSED: Expression statement
+PARSED: Block statement
+PARSED: WHILE loop
+PARSED: Iterative statement
+PARSED: Function call to 'printf'
+PARSED: String constant "Sum of numbers from 1 to %d: %d\n"
+PARSED: Expression statement
+PARSED: Integer constant 0
+PARSED: Return statement
+PARSED: Block statement
+PARSED: Function '\n"' with type 'int'
+PARSED: Function declaration
+
+========== PARSING COMPLETE ==========
+
+                               SYMBOL TABLE 
+                               ------------
++------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+
+| SYMBOL     | CLASS              | TYPE       | VALUE      | DIMENSIONS | PARAMETERS | BOUNDARIES | PROC   | LINE NO                                            | NESTING |
++------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+
+| int        | Keyword            |            |            |            |            |            | 0      | 3,5,10,16,17                                       | 0      |
+| sum        | Identifier         | int        | 0          |            |            |            | 0      | 16,19,22                                           | 2      |
+| main       | Identifier         | int        |            |            |            |            | 1      | 3                                                  | 0      |
+| printf     | Identifier         |            |            |            |            |            | 0      | 9,11,13,22                                         | 2      |
+| i          | Identifier         | int        | 1          |            |            |            | 0      | 10,10,10,11,11                                     | 2      |
+| j          | Identifier         | int        | 1          |            |            |            | 0      | 17,18,19,20                                        | 2      |
+| num        | Identifier         | int        | 3          |            |            |            | 0      | 5,9,10,18,22                                       | 2      |
+| while      | Keyword            |            |            |            |            |            | 0      | 18                                                 | 2      |
+| for        | Keyword            |            |            |            |            |            | 0      | 10                                                 | 2      |
+| return     | Keyword            |            |            |            |            |            | 0      | 24                                                 | 2      |
++------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+
+
+
+                               CONSTANT TABLE 
+                               --------------
+VALUE                                              | TYPE                 | VARIABLE NAME   | LINE NUMBER 
+-------------------------------------------------------------------------------------------------------
+"\n"                                               | String Constant      | -               | 13          
+0                                                  | Number Constant      | sum             | 16          
+1                                                  | Number Constant      | j               | 10          
+3                                                  | Number Constant      | num             | 5           
+"%d "                                              | String Constant      | -               | 11          
+"Squares of numbers from 1 to %d:\n"               | String Constant      | -               | 9           
+"Sum of numbers from 1 to %d: %d\n"                | String Constant      | -               | 22          
+
+VALID PARSE

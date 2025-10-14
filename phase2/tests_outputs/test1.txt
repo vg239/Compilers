@@ -1,0 +1,34 @@
+
+========== PARSING OUTPUT ==========
+
+PARSED: Function call to 'printf'
+PARSED: String constant "Hello World"
+PARSED: Expression statement
+PARSED: Integer constant 0
+PARSED: Return statement
+PARSED: Block statement
+PARSED: Function 'main' with type 'int'
+PARSED: Function declaration
+
+========== PARSING COMPLETE ==========
+
+                               SYMBOL TABLE 
+                               ------------
++------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+
+| SYMBOL     | CLASS              | TYPE       | VALUE      | DIMENSIONS | PARAMETERS | BOUNDARIES | PROC   | LINE NO                                            | NESTING |
++------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+
+| int        | Keyword            |            |            |            |            |            | 0      | 9                                                  | 0      |
+| main       | Identifier         | int        |            |            |            |            | 1      | 9                                                  | 0      |
+| printf     | Identifier         |            |            |            |            |            | 0      | 12                                                 | 2      |
+| return     | Keyword            |            |            |            |            |            | 0      | 14                                                 | 2      |
++------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+
+
+
+                               CONSTANT TABLE 
+                               --------------
+VALUE                                              | TYPE                 | VARIABLE NAME   | LINE NUMBER 
+-------------------------------------------------------------------------------------------------------
+"Hello World"                                      | String Constant      | -               | 12          
+0                                                  | Number Constant      | -               | 14          
+
+VALID PARSE

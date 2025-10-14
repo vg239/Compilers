@@ -1,0 +1,114 @@
+
+========== PARSING OUTPUT ==========
+
+PARSED: Function parameter 'a'
+PARSED: Function parameter 'b'
+PARSED: Function call to 'printf'
+PARSED: String constant "Hello, World!\n"
+PARSED: Expression statement
+PARSED: Block statement
+PARSED: Function 'fn' with type 'int'
+PARSED: Function declaration
+PARSED: Function call to 'fn'
+PARSED: Integer constant 5
+PARSED: Integer constant 10
+PARSED: Expression statement
+PARSED: Identifier 'z' with type 'int'
+PARSED: Integer constant 5
+PARSED: Variable declaration of type 'int'
+PARSED: Integer constant 0
+PARSED: Function call to 'printf'
+PARSED: String constant "Z is positive\n"
+PARSED: Expression statement
+PARSED: Function call to 'printf'
+PARSED: String constant "Z is non-positive\n"
+PARSED: Expression statement
+PARSED: IF statement
+PARSED: Conditional statement
+PARSED: Integer constant 0
+PARSED: Return statement
+PARSED: Identifier 'numbers' with type 'int'
+PARSED: Array dimension [5]
+PARSED: Variable declaration of type 'int'
+PARSED: Identifier 'greeting' with type 'char'
+PARSED: Array dimension [10]
+PARSED: Variable declaration of type 'char'
+PARSED: Integer constant 0
+PARSED: Character constant 'H'
+PARSED: Integer constant 0
+PARSED: Integer constant 1
+PARSED: Function call to 'printf'
+PARSED: String constant "Greeting starts with H and first number is 1"
+PARSED: Expression statement
+PARSED: Function call to 'printf'
+PARSED: String constant "Greeting starts with H but first number is not 1"
+PARSED: Expression statement
+PARSED: IF statement
+PARSED: Conditional statement
+PARSED: Block statement
+PARSED: Function call to 'printf'
+PARSED: String constant "Greeting does not start with H"
+PARSED: Expression statement
+PARSED: Integer constant 0
+PARSED: Integer constant 1
+PARSED: Function call to 'printf'
+PARSED: String constant "First number is 1"
+PARSED: Expression statement
+PARSED: Function call to 'printf'
+PARSED: String constant "First number is not 1"
+PARSED: Expression statement
+PARSED: IF statement
+PARSED: Conditional statement
+PARSED: Block statement
+PARSED: IF statement
+PARSED: Conditional statement
+PARSED: Block statement
+PARSED: Function '' with type 'char'
+PARSED: Function declaration
+
+========== PARSING COMPLETE ==========
+
+                               SYMBOL TABLE 
+                               ------------
++------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+
+| SYMBOL     | CLASS              | TYPE       | VALUE      | DIMENSIONS | PARAMETERS | BOUNDARIES | PROC   | LINE NO                                            | NESTING |
++------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+
+| else       | Keyword            |            |            |            |            |            | 0      | 12,21,24,28                                        | 2      |
+| int        | Keyword            |            |            |            |            |            | 0      | 3,3,3,7,9,15                                       | 0      |
+| char       | Keyword            |            |            |            |            |            | 0      | 16                                                 | 2      |
+| main       | Identifier         | int        |            |            |            |            | 1      | 7                                                  | 0      |
+| printf     | Identifier         |            |            |            |            |            | 0      | 4,11,13,20,22,25,27,29                             | 2      |
+| fn         | Identifier         | int        |            |            |  a b       |            | 1      | 3,8                                                | 0      |
+| greeting   | Array Identifier   | char       | 0          | 10         |            | 10         | 0      | 16,18                                              | 2      |
+| if         | Keyword            |            |            |            |            |            | 0      | 10,18,19,26                                        | 2      |
+| a          | Identifier         | int        |            |            |            |            | 0      | 3                                                  | 1      |
+| b          | Identifier         | int        |            |            |            |            | 0      | 3                                                  | 1      |
+| z          | Identifier         | int        | 5          |            |            |            | 0      | 9,10                                               | 2      |
+| numbers    | Array Identifier   | int        |            | 5          |            | 5          | 0      | 15,19,26                                           | 2      |
+| return     | Keyword            |            |            |            |            |            | 0      | 14                                                 | 2      |
++------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+
+
+
+                               CONSTANT TABLE 
+                               --------------
+VALUE                                              | TYPE                 | VARIABLE NAME   | LINE NUMBER 
+-------------------------------------------------------------------------------------------------------
+"Hello"                                            | String Constant      | greeting        | 16          
+"Greeting starts with H and first number is 1"     | String Constant      | -               | 20          
+"Hello, World!\n"                                  | String Constant      | -               | 4           
+"First number is 1"                                | String Constant      | -               | 27          
+"First number is not 1"                            | String Constant      | -               | 29          
+"Greeting starts with H but first number is not 1" | String Constant      | -               | 22          
+10                                                 | Number Constant      | -               | 8           
+0                                                  | Number Constant      | greeting        | 10          
+1                                                  | Number Constant      | -               | 15          
+2                                                  | Number Constant      | -               | 15          
+3                                                  | Number Constant      | -               | 15          
+4                                                  | Number Constant      | -               | 15          
+5                                                  | Number Constant      | z               | 8           
+"Greeting does not start with H"                   | String Constant      | -               | 25          
+"Z is positive\n"                                  | String Constant      | -               | 11          
+'H'                                                | Character Constant   | -               | 18          
+"Z is non-positive\n"                              | String Constant      | -               | 13          
+
+VALID PARSE

@@ -1,0 +1,99 @@
+
+========== PARSING OUTPUT ==========
+
+PARSED: Identifier 'global_var' with type 'int'
+PARSED: Integer constant 10
+PARSED: Variable declaration of type 'int'
+PARSED: Variable declaration
+PARSED: Identifier 'pi' with type 'float'
+PARSED: Float constant 3.14159
+PARSED: Variable declaration of type 'float'
+PARSED: Variable declaration
+PARSED: Identifier 'x' with type 'int'
+PARSED: Variable declaration of type 'int'
+PARSED: Identifier 'y' with type 'int'
+PARSED: Variable declaration of type 'int'
+PARSED: Structure declaration
+PARSED: Function parameter 'width'
+PARSED: Function parameter 'height'
+PARSED: Identifier 'area' with type 'int'
+PARSED: Variable declaration of type 'int'
+PARSED: Identifier 'temp' with type 'int'
+PARSED: Integer constant 2
+PARSED: Variable declaration of type 'int'
+PARSED: Integer constant 10
+PARSED: Identifier 'special_bonus' with type 'int'
+PARSED: Integer constant 5
+PARSED: Variable declaration of type 'int'
+PARSED: Assignment expression
+PARSED: Expression statement
+PARSED: Block statement
+PARSED: Assignment expression
+PARSED: Expression statement
+PARSED: Block statement
+PARSED: IF statement
+PARSED: Conditional statement
+PARSED: Block statement
+PARSED: Identifier 'i' with type 'int'
+PARSED: Integer constant 0
+PARSED: Variable declaration of type 'int'
+PARSED: Integer constant 5
+PARSED: Increment operation
+PARSED: += expression
+PARSED: Expression statement
+PARSED: Block statement
+PARSED: FOR loop
+PARSED: Iterative statement
+PARSED: Return statement
+PARSED: Block statement
+PARSED: Function 'calculate_area' with type 'int'
+PARSED: Function declaration
+PARSED: Identifier 'p' with type 'struct'
+PARSED: Integer constant 1
+PARSED: Expression statement
+Line No. : 41 syntax error 1
+Line No. 41 ERROR ILLEGAL CHARACTER - .
+
+========== PARSING COMPLETE ==========
+
+                               SYMBOL TABLE 
+                               ------------
++------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+
+| SYMBOL     | CLASS              | TYPE       | VALUE      | DIMENSIONS | PARAMETERS | BOUNDARIES | PROC   | LINE NO                                            | NESTING |
++------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+
+| else       | Keyword            |            |            |            |            |            | 0      | 25                                                 | 3      |
+| float      | Keyword            |            |            |            |            |            | 0      | 6                                                  | 0      |
+| global_var | Identifier         | int        | 10         |            |            |            | 0      | 5                                                  | 0      |
+| int        | Keyword            |            |            |            |            |            | 0      | 5,10,11,15,15,15,17,21,23,31,39                    | 0      |
+| height     | Identifier         | int        |            |            |            |            | 0      | 15,24,26                                           | 1      |
+| main       | Identifier         | int        |            |            |            |            | 1      | 39                                                 | 0      |
+| temp       | Identifier         | int        |            |            |            |            | 0      | 21,22                                              | 3      |
+| area       | Identifier         | int        |            |            |            |            | 0      | 17,24,26,32,35                                     | 2      |
+| if         | Keyword            |            |            |            |            |            | 0      | 22                                                 | 3      |
+| Point      | Identifier         | struct     |            |            |            |            | 0      | 9,40                                               | 0      |
+| width      | Identifier         | int        | 2          |            |            |            | 0      | 15,21,24,26                                        | 1      |
+| calculate_area | Identifier         | int        |            |            |  width height |            | 1      | 15                                                 | 0      |
+| i          | Identifier         | int        | 0          |            |            |            | 0      | 31,31,31,32                                        | 2      |
+| p          | Identifier         | struct     |            |            |            |            | 0      | 40,41                                              | 2      |
+| x          | Identifier         | int        |            |            |            |            | 0      | 10                                                 | 0      |
+| y          | Identifier         | int        |            |            |            |            | 0      | 11                                                 | 0      |
+| pi         | Identifier         | float      | 3.14159    |            |            |            | 0      | 6                                                  | 0      |
+| special_bonus | Identifier         | int        | 5          |            |            |            | 0      | 23,24                                              | 5      |
+| struct     | Keyword            |            |            |            |            |            | 0      | 9,40                                               | 0      |
+| for        | Keyword            |            |            |            |            |            | 0      | 31                                                 | 2      |
+| return     | Keyword            |            |            |            |            |            | 0      | 35                                                 | 2      |
++------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+
+
+
+                               CONSTANT TABLE 
+                               --------------
+VALUE                                              | TYPE                 | VARIABLE NAME   | LINE NUMBER 
+-------------------------------------------------------------------------------------------------------
+10                                                 | Number Constant      | global_var      | 5           
+0                                                  | Number Constant      | i               | 31          
+1                                                  | Number Constant      | -               | 40          
+2                                                  | Number Constant      | width           | 21          
+5                                                  | Number Constant      | special_bonus   | 23          
+3.14159                                            | Floating Constant    | pi              | 6           
+
+INVALID PARSE

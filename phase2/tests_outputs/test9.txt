@@ -1,0 +1,87 @@
+
+========== PARSING OUTPUT ==========
+
+PARSED: Identifier 'a' with type 'int'
+PARSED: Integer constant 5
+PARSED: Identifier 'b' with type 'int'
+PARSED: Integer constant 10
+PARSED: Identifier 'c' with type 'int'
+PARSED: Integer constant 15
+PARSED: Identifier 'd' with type 'int'
+PARSED: Integer constant 20
+PARSED: Variable declaration of type 'int'
+PARSED: Identifier 'result' with type 'int'
+PARSED: Variable declaration of type 'int'
+PARSED: Integer constant 5
+PARSED: Assignment expression
+PARSED: Expression statement
+PARSED: Integer constant 5
+PARSED: Assignment expression
+PARSED: Expression statement
+PARSED: Integer constant 5
+PARSED: Assignment expression
+PARSED: Assignment expression
+PARSED: Assignment expression
+PARSED: Assignment expression
+PARSED: Expression statement
+PARSED: Integer constant 10
+PARSED: += expression
+PARSED: Expression statement
+PARSED: Integer constant 2
+PARSED: -= expression
+PARSED: Expression statement
+PARSED: Integer constant 2
+PARSED: *= expression
+PARSED: Expression statement
+PARSED: Integer constant 5
+PARSED: /= expression
+PARSED: Expression statement
+PARSED: Increment operation
+PARSED: Expression statement
+Line No. : 25 syntax error ++
+Line No. : 25 Error in declaration, skipping to next semicolon ;
+Line No. : 26 syntax error c
+Line No. : 26 Error in declaration, skipping to next semicolon ;
+Line No. : 27 syntax error --
+Line No. : 27 Error in declaration, skipping to next semicolon ;
+PARSED: Identifier 'flag' with type 'int'
+PARSED: Integer constant 0
+PARSED: Variable declaration of type 'int'
+PARSED: Variable declaration
+Line No. : 33 syntax error flag
+Line No. : 33 Error in declaration, skipping to next semicolon ;
+Line No. : 36 syntax error result
+Line No. 36 ERROR ILLEGAL CHARACTER - ?
+
+========== PARSING COMPLETE ==========
+
+                               SYMBOL TABLE 
+                               ------------
++------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+
+| SYMBOL     | CLASS              | TYPE       | VALUE      | DIMENSIONS | PARAMETERS | BOUNDARIES | PROC   | LINE NO                                            | NESTING |
++------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+
+| int        | Keyword            |            |            |            |            |            | 0      | 4,5,6,30                                           | 0      |
+| main       | Identifier         | int        |            |            |            |            | 1      | 4                                                  | 0      |
+| flag       | Identifier         | int        |            |            |            |            | 0      | 30,33                                              | 2      |
+| a          | Identifier         | int        | 5          |            |            |            | 0      | 5,9,12,15,18,24,30,30,33,33,36,36                  | 2      |
+| b          | Identifier         | int        | 10         |            |            |            | 0      | 5,9,12,15,19,25,30,33,33,36,36                     | 2      |
+| c          | Identifier         | int        | 15         |            |            |            | 0      | 5,9,12,15,20,26,30,33,33,36                        | 2      |
+| d          | Identifier         | int        | 5          |            |            |            | 0      | 5,9,12,15,21,27,30,33,33,36                        | 2      |
+| result     | Identifier         | int        |            |            |            |            | 0      | 6,9,12,36                                          | 2      |
++------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+
+
+
+                               CONSTANT TABLE 
+                               --------------
+VALUE                                              | TYPE                 | VARIABLE NAME   | LINE NUMBER 
+-------------------------------------------------------------------------------------------------------
+10                                                 | Number Constant      | b               | 5           
+15                                                 | Number Constant      | c               | 5           
+20                                                 | Number Constant      | d               | 5           
+0                                                  | Number Constant      | -               | 30          
+2                                                  | Number Constant      | -               | 19          
+3                                                  | Number Constant      | -               | 36          
+5                                                  | Number Constant      | d               | 5           
+7                                                  | Number Constant      | -               | 36          
+
+INVALID PARSE

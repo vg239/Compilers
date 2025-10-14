@@ -1,0 +1,66 @@
+
+========== PARSING OUTPUT ==========
+
+PARSED: Identifier 'x' with type 'int'
+PARSED: Integer constant 10
+Line No. : 9 syntax error int
+Line No. : 9 Error in variable declaration ;
+PARSED: Identifier 'arr' with type 'int'
+Line No. : 12 syntax error {
+Line No. : 12 Error in variable declaration ;
+PARSED: Integer constant 100
+PARSED: Assignment expression
+PARSED: Expression statement
+PARSED: Integer constant 5
+PARSED: Integer constant 1
+PARSED: Assignment expression
+PARSED: Expression statement
+PARSED: Integer constant 5
+Line No. : 22 syntax error =
+Line No. : 22 Error in declaration, skipping to next semicolon ;
+PARSED: Identifier 'result' with type 'int'
+Line No. : 25 syntax error ;
+Line No. : 25 Error in variable declaration ;
+PARSED: Variable declaration
+Line No. : 28 syntax error printf
+Line No. : 31 Error in declaration, skipping to next semicolon ;
+Line No. : 33 syntax error return
+Line No. : 33 Error in declaration, skipping to next semicolon ;
+Line No. : 34 syntax error }
+Line No. : 34 Error in declaration, skipping to closing brace }
+
+========== PARSING COMPLETE ==========
+
+                               SYMBOL TABLE 
+                               ------------
++------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+
+| SYMBOL     | CLASS              | TYPE       | VALUE      | DIMENSIONS | PARAMETERS | BOUNDARIES | PROC   | LINE NO                                            | NESTING |
++------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+
+| int        | Keyword            |            |            |            |            |            | 0      | 4,6,9,12,25,31                                     | 0      |
+| main       | Identifier         | int        |            |            |            |            | 1      | 4                                                  | 0      |
+| printf     | Identifier         |            |            |            |            |            | 0      | 28                                                 | 4      |
+| if         | Keyword            |            |            |            |            |            | 0      | 18                                                 | 2      |
+| arr        | Array Identifier   | int        |            |            |            |            | 0      | 12                                                 | 2      |
+| x          | Identifier         | int        | 5          |            |            |            | 0      | 6,18,19,19,22,25,31                                | 2      |
+| y          | Identifier         |            |            |            |            |            | 0      | 9                                                  | 2      |
+| z          | Identifier         |            | 100        |            |            |            | 0      | 15                                                 | 2      |
+| result     | Identifier         | int        |            |            |            |            | 0      | 25                                                 | 4      |
+| return     | Keyword            |            |            |            |            |            | 0      | 33                                                 | 4      |
++------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+
+
+
+                               CONSTANT TABLE 
+                               --------------
+VALUE                                              | TYPE                 | VARIABLE NAME   | LINE NUMBER 
+-------------------------------------------------------------------------------------------------------
+"Hello, world!"                                    | String Constant      | -               | 28          
+10                                                 | Number Constant      | x               | 6           
+20                                                 | Number Constant      | -               | 31          
+0                                                  | Number Constant      | -               | 33          
+1                                                  | Number Constant      | x               | 12          
+2                                                  | Number Constant      | -               | 9           
+3                                                  | Number Constant      | -               | 9           
+5                                                  | Number Constant      | x               | 9           
+100                                                | Number Constant      | z               | 15          
+
+INVALID PARSE

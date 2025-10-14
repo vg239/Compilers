@@ -1,0 +1,96 @@
+
+========== PARSING OUTPUT ==========
+
+PARSED: Identifier 'i' with type 'int'
+PARSED: Identifier 'sum' with type 'int'
+PARSED: Identifier 'num' with type 'int'
+PARSED: Identifier 'count' with type 'int'
+PARSED: Integer constant 0
+PARSED: Variable declaration of type 'int'
+PARSED: Identifier 'arr' with type 'int'
+PARSED: Array dimension [200]
+PARSED: Variable declaration of type 'int'
+PARSED: Function call to 'printf'
+PARSED: String constant "All Armstrong number between 1 and 1000 are:\n"
+PARSED: Expression statement
+PARSED: Integer constant 1
+PARSED: Assignment expression
+PARSED: Integer constant 1000
+PARSED: Increment operation
+PARSED: Assignment expression
+PARSED: Expression statement
+PARSED: Integer constant 0
+PARSED: Integer constant 10
+PARSED: /= expression
+PARSED: Expression statement
+PARSED: Increment operation
+PARSED: Expression statement
+PARSED: Block statement
+PARSED: WHILE loop
+PARSED: Iterative statement
+PARSED: Assignment expression
+PARSED: Expression statement
+PARSED: Function call to 'pow'
+PARSED: Integer constant 10
+PARSED: Function call to 'pow'
+PARSED: Integer constant 100
+PARSED: Integer constant 10
+PARSED: Integer constant 10
+PARSED: Function call to 'pow'
+PARSED: Integer constant 1000
+PARSED: Integer constant 100
+PARSED: Integer constant 100
+PARSED: Assignment expression
+PARSED: Expression statement
+PARSED: Function call to 'printf'
+PARSED: String constant "%d "
+PARSED: Expression statement
+PARSED: Block statement
+PARSED: IF statement
+PARSED: Conditional statement
+PARSED: Integer constant 0
+PARSED: Assignment expression
+PARSED: Expression statement
+PARSED: Block statement
+PARSED: FOR loop
+PARSED: Iterative statement
+PARSED: Block statement
+PARSED: Function 'and 1000 are:\n"' with type 'int'
+PARSED: Function declaration
+
+========== PARSING COMPLETE ==========
+
+                               SYMBOL TABLE 
+                               ------------
++------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+
+| SYMBOL     | CLASS              | TYPE       | VALUE      | DIMENSIONS | PARAMETERS | BOUNDARIES | PROC   | LINE NO                                            | NESTING |
++------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+
+| count      | Identifier         | int        | 0          |            |            |            | 0      | 11,22,25,26,27,32                                  | 2      |
+| int        | Keyword            |            |            |            |            |            | 0      | 9,11,12                                            | 0      |
+| sum        | Identifier         | int        |            |            |            |            | 0      | 11,25,29                                           | 2      |
+| main       | Identifier         | int        |            |            |            |            | 1      | 9                                                  | 0      |
+| printf     | Identifier         |            |            |            |            |            | 0      | 13,30                                              | 2      |
+| if         | Keyword            |            |            |            |            |            | 0      | 29                                                 | 4      |
+| arr        | Array Identifier   | int        |            | 200        |            | 200        | 0      | 12                                                 | 2      |
+| i          | Identifier         | int        | 1          |            |            |            | 0      | 11,17,17,17,18,24,29,30                            | 2      |
+| pow        | Identifier         |            |            |            |            |            | 0      | 25,26,27                                           | 4      |
+| num        | Identifier         | int        |            |            |            |            | 0      | 11,18,20,21,24,25,26,26,27,27                      | 2      |
+| while      | Keyword            |            |            |            |            |            | 0      | 20                                                 | 4      |
+| for        | Keyword            |            |            |            |            |            | 0      | 17                                                 | 2      |
++------------+--------------------+------------+------------+------------+------------+------------+--------+----------------------------------------------------+--------+
+
+
+                               CONSTANT TABLE 
+                               --------------
+VALUE                                              | TYPE                 | VARIABLE NAME   | LINE NUMBER 
+-------------------------------------------------------------------------------------------------------
+200                                                | Number Constant      | -               | 12          
+10                                                 | Number Constant      | -               | 21          
+0                                                  | Number Constant      | count           | 11          
+1                                                  | Number Constant      | i               | 17          
+"All Armstrong number between 1 and 1000 are:\n"   | String Constant      | -               | 14          
+"%d "                                              | String Constant      | -               | 30          
+1000                                               | Number Constant      | -               | 17          
+100                                                | Number Constant      | -               | 26          
+
+VALID PARSE
