@@ -1120,7 +1120,15 @@ void printConstantTable();
 int main()
 {
 	printf("\n========== PARSING OUTPUT ==========\n\n");
-	yyparse();
+	while (!feof(stdin)) {
+		if (yyparse() == 0) {
+			/* one statement parsed (or recovered) — continue loop */
+		} else {
+			/* fatal abort — maybe call yyrestart(stdin) and continue */
+			yyrestart(stdin);  /* if using Flex */
+		}
+	}
+
 	printf("\n========== PARSING COMPLETE ==========\n\n");
 
 	printf("%30s SYMBOL TABLE \n", " ");
@@ -1176,7 +1184,7 @@ int yywrap()
 {
 	return 1;
 }
-#line 1180 "y.tab.c"
+#line 1188 "y.tab.c"
 
 /* For use in generated program */
 #define yydepth (int)(yystack.s_mark - yystack.s_base)
@@ -1849,354 +1857,354 @@ yyreduce:
 case 4:
 #line 67 "yacc_code.y"
 	{ printf("PARSED: Variable declaration\n"); }
-#line 1853 "y.tab.c"
+#line 1861 "y.tab.c"
 break;
 case 5:
 #line 68 "yacc_code.y"
 	{ printf("PARSED: Function declaration\n"); }
-#line 1858 "y.tab.c"
+#line 1866 "y.tab.c"
 break;
 case 6:
 #line 69 "yacc_code.y"
 	{ printf("PARSED: Structure declaration\n"); }
-#line 1863 "y.tab.c"
+#line 1871 "y.tab.c"
 break;
 case 7:
 #line 70 "yacc_code.y"
 	{ yyerror("Error in declaration, skipping to next semicolon"); yyerrok; }
-#line 1868 "y.tab.c"
+#line 1876 "y.tab.c"
 break;
 case 8:
 #line 71 "yacc_code.y"
 	{ yyerror("Error in declaration, skipping to closing brace"); yyerrok; }
-#line 1873 "y.tab.c"
+#line 1881 "y.tab.c"
 break;
 case 9:
 #line 74 "yacc_code.y"
 	{ insert_type(); }
-#line 1878 "y.tab.c"
+#line 1886 "y.tab.c"
 break;
 case 13:
 #line 81 "yacc_code.y"
 	{ printf("PARSED: Variable declaration of type '%s'\n", current_type); }
-#line 1883 "y.tab.c"
+#line 1891 "y.tab.c"
 break;
 case 15:
 #line 83 "yacc_code.y"
 	{ yyerror("Error in variable declaration"); yyerrok; }
-#line 1888 "y.tab.c"
+#line 1896 "y.tab.c"
 break;
 case 20:
 #line 96 "yacc_code.y"
 	{ insert_type(); printf("PARSED: Identifier '%s' with type '%s'\n", current_identifier, current_type); }
-#line 1893 "y.tab.c"
+#line 1901 "y.tab.c"
 break;
 case 23:
 #line 100 "yacc_code.y"
 	{ strcpy(previous_operator, "="); }
-#line 1898 "y.tab.c"
+#line 1906 "y.tab.c"
 break;
 case 27:
 #line 107 "yacc_code.y"
 	{ insert_dimensions(); printf("PARSED: Array dimension [%s]\n", current_value); }
-#line 1903 "y.tab.c"
+#line 1911 "y.tab.c"
 break;
 case 33:
 #line 116 "yacc_code.y"
 	{ strcpy(previous_operator, "="); }
-#line 1908 "y.tab.c"
+#line 1916 "y.tab.c"
 break;
 case 34:
 #line 116 "yacc_code.y"
 	{ insert_value(); }
-#line 1913 "y.tab.c"
+#line 1921 "y.tab.c"
 break;
 case 35:
 #line 119 "yacc_code.y"
 	{ strcpy(previous_operator, "="); }
-#line 1918 "y.tab.c"
+#line 1926 "y.tab.c"
 break;
 case 61:
 #line 160 "yacc_code.y"
 	{ printf("PARSED: Function '%s' with type '%s'\n", current_function, current_type); nesting_level--; }
-#line 1923 "y.tab.c"
+#line 1931 "y.tab.c"
 break;
 case 62:
 #line 163 "yacc_code.y"
 	{ strcpy(current_function, current_identifier); insert_type(); nesting_level++; }
-#line 1928 "y.tab.c"
+#line 1936 "y.tab.c"
 break;
 case 69:
 #line 180 "yacc_code.y"
 	{ insert_parameters(); insert_type(); printf("PARSED: Function parameter '%s'\n", current_identifier); }
-#line 1933 "y.tab.c"
+#line 1941 "y.tab.c"
 break;
 case 73:
 #line 187 "yacc_code.y"
 	{ printf("PARSED: Expression statement\n"); }
-#line 1938 "y.tab.c"
+#line 1946 "y.tab.c"
 break;
 case 74:
 #line 188 "yacc_code.y"
 	{ printf("PARSED: Block statement\n"); }
-#line 1943 "y.tab.c"
+#line 1951 "y.tab.c"
 break;
 case 75:
 #line 189 "yacc_code.y"
 	{ printf("PARSED: Conditional statement\n"); }
-#line 1948 "y.tab.c"
+#line 1956 "y.tab.c"
 break;
 case 76:
 #line 190 "yacc_code.y"
 	{ printf("PARSED: Iterative statement\n"); }
-#line 1953 "y.tab.c"
+#line 1961 "y.tab.c"
 break;
 case 77:
 #line 191 "yacc_code.y"
 	{ printf("PARSED: Return statement\n"); }
-#line 1958 "y.tab.c"
+#line 1966 "y.tab.c"
 break;
 case 78:
 #line 192 "yacc_code.y"
 	{ printf("PARSED: Break statement\n"); }
-#line 1963 "y.tab.c"
+#line 1971 "y.tab.c"
 break;
 case 80:
 #line 197 "yacc_code.y"
 	{ nesting_level++; }
-#line 1968 "y.tab.c"
+#line 1976 "y.tab.c"
 break;
 case 81:
 #line 197 "yacc_code.y"
 	{ nesting_level--; }
-#line 1973 "y.tab.c"
+#line 1981 "y.tab.c"
 break;
 case 86:
 #line 208 "yacc_code.y"
 	{ nesting_level++; }
-#line 1978 "y.tab.c"
+#line 1986 "y.tab.c"
 break;
 case 87:
 #line 208 "yacc_code.y"
 	{ nesting_level--; }
-#line 1983 "y.tab.c"
+#line 1991 "y.tab.c"
 break;
 case 88:
 #line 208 "yacc_code.y"
 	{ printf("PARSED: IF statement\n"); }
-#line 1988 "y.tab.c"
+#line 1996 "y.tab.c"
 break;
 case 89:
 #line 209 "yacc_code.y"
 	{ nesting_level++; }
-#line 1993 "y.tab.c"
+#line 2001 "y.tab.c"
 break;
 case 90:
 #line 209 "yacc_code.y"
 	{ nesting_level--; }
-#line 1998 "y.tab.c"
+#line 2006 "y.tab.c"
 break;
 case 91:
 #line 209 "yacc_code.y"
 	{ yyerror("IF statement doesnt have right bracket"); }
-#line 2003 "y.tab.c"
+#line 2011 "y.tab.c"
 break;
 case 92:
 #line 213 "yacc_code.y"
 	{ nesting_level++; }
-#line 2008 "y.tab.c"
+#line 2016 "y.tab.c"
 break;
 case 93:
 #line 213 "yacc_code.y"
 	{ nesting_level--; }
-#line 2013 "y.tab.c"
+#line 2021 "y.tab.c"
 break;
 case 95:
 #line 217 "yacc_code.y"
 	{ nesting_level++; }
-#line 2018 "y.tab.c"
+#line 2026 "y.tab.c"
 break;
 case 96:
 #line 217 "yacc_code.y"
 	{ nesting_level--; printf("PARSED: WHILE loop\n"); }
-#line 2023 "y.tab.c"
+#line 2031 "y.tab.c"
 break;
 case 97:
 #line 218 "yacc_code.y"
 	{ nesting_level++; }
-#line 2028 "y.tab.c"
+#line 2036 "y.tab.c"
 break;
 case 98:
 #line 218 "yacc_code.y"
 	{ nesting_level--; printf("PARSED: FOR loop\n"); }
-#line 2033 "y.tab.c"
+#line 2041 "y.tab.c"
 break;
 case 99:
 #line 219 "yacc_code.y"
 	{ nesting_level++; }
-#line 2038 "y.tab.c"
+#line 2046 "y.tab.c"
 break;
 case 100:
 #line 219 "yacc_code.y"
 	{ nesting_level--; }
-#line 2043 "y.tab.c"
+#line 2051 "y.tab.c"
 break;
 case 101:
 #line 219 "yacc_code.y"
 	{ printf("PARSED: DO-WHILE loop\n"); }
-#line 2048 "y.tab.c"
+#line 2056 "y.tab.c"
 break;
 case 102:
 #line 220 "yacc_code.y"
 	{ nesting_level++; }
-#line 2053 "y.tab.c"
+#line 2061 "y.tab.c"
 break;
 case 103:
 #line 220 "yacc_code.y"
 	{ nesting_level--; yyerror("Right bracket missing in the FOR loop"); }
-#line 2058 "y.tab.c"
+#line 2066 "y.tab.c"
 break;
 case 104:
 #line 221 "yacc_code.y"
 	{ nesting_level++; }
-#line 2063 "y.tab.c"
+#line 2071 "y.tab.c"
 break;
 case 105:
 #line 221 "yacc_code.y"
 	{ nesting_level--; yyerror("Right bracket missing in the WHILE loop"); }
-#line 2068 "y.tab.c"
+#line 2076 "y.tab.c"
 break;
 case 115:
 #line 243 "yacc_code.y"
 	{ strcpy(previous_operator, "="); }
-#line 2073 "y.tab.c"
+#line 2081 "y.tab.c"
 break;
 case 116:
 #line 243 "yacc_code.y"
 	{ printf("PARSED: Assignment expression\n"); }
-#line 2078 "y.tab.c"
+#line 2086 "y.tab.c"
 break;
 case 117:
 #line 244 "yacc_code.y"
 	{ strcpy(previous_operator, "+="); }
-#line 2083 "y.tab.c"
+#line 2091 "y.tab.c"
 break;
 case 118:
 #line 244 "yacc_code.y"
 	{ printf("PARSED: += expression\n"); }
-#line 2088 "y.tab.c"
+#line 2096 "y.tab.c"
 break;
 case 119:
 #line 245 "yacc_code.y"
 	{ strcpy(previous_operator, "-="); }
-#line 2093 "y.tab.c"
+#line 2101 "y.tab.c"
 break;
 case 120:
 #line 245 "yacc_code.y"
 	{ printf("PARSED: -= expression\n"); }
-#line 2098 "y.tab.c"
+#line 2106 "y.tab.c"
 break;
 case 121:
 #line 246 "yacc_code.y"
 	{ strcpy(previous_operator, "*="); }
-#line 2103 "y.tab.c"
+#line 2111 "y.tab.c"
 break;
 case 122:
 #line 246 "yacc_code.y"
 	{ printf("PARSED: *= expression\n"); }
-#line 2108 "y.tab.c"
+#line 2116 "y.tab.c"
 break;
 case 123:
 #line 247 "yacc_code.y"
 	{ strcpy(previous_operator, "/="); }
-#line 2113 "y.tab.c"
+#line 2121 "y.tab.c"
 break;
 case 124:
 #line 247 "yacc_code.y"
 	{ printf("PARSED: /= expression\n"); }
-#line 2118 "y.tab.c"
+#line 2126 "y.tab.c"
 break;
 case 125:
 #line 248 "yacc_code.y"
 	{ strcpy(previous_operator, "%="); }
-#line 2123 "y.tab.c"
+#line 2131 "y.tab.c"
 break;
 case 126:
 #line 248 "yacc_code.y"
 	{ printf("PARSED: %%= expression\n"); }
-#line 2128 "y.tab.c"
+#line 2136 "y.tab.c"
 break;
 case 127:
 #line 249 "yacc_code.y"
 	{ printf("PARSED: Increment operation\n"); }
-#line 2133 "y.tab.c"
+#line 2141 "y.tab.c"
 break;
 case 128:
 #line 250 "yacc_code.y"
 	{ printf("PARSED: Decrement operation\n"); }
-#line 2138 "y.tab.c"
+#line 2146 "y.tab.c"
 break;
 case 140:
 #line 278 "yacc_code.y"
 	{ strcpy(previous_operator, ">="); }
-#line 2143 "y.tab.c"
+#line 2151 "y.tab.c"
 break;
 case 141:
 #line 279 "yacc_code.y"
 	{ strcpy(previous_operator, "<="); }
-#line 2148 "y.tab.c"
+#line 2156 "y.tab.c"
 break;
 case 142:
 #line 280 "yacc_code.y"
 	{ strcpy(previous_operator, ">"); }
-#line 2153 "y.tab.c"
+#line 2161 "y.tab.c"
 break;
 case 143:
 #line 281 "yacc_code.y"
 	{ strcpy(previous_operator, "<"); }
-#line 2158 "y.tab.c"
+#line 2166 "y.tab.c"
 break;
 case 144:
 #line 282 "yacc_code.y"
 	{ strcpy(previous_operator, "=="); }
-#line 2163 "y.tab.c"
+#line 2171 "y.tab.c"
 break;
 case 145:
 #line 283 "yacc_code.y"
 	{ strcpy(previous_operator, "!="); }
-#line 2168 "y.tab.c"
+#line 2176 "y.tab.c"
 break;
 case 161:
 #line 315 "yacc_code.y"
 	{ strcpy(previous_operator, "("); }
-#line 2173 "y.tab.c"
+#line 2181 "y.tab.c"
 break;
 case 165:
 #line 320 "yacc_code.y"
 	{ strcpy(previous_operator, "("); printf("PARSED: Function call to '%s'\n", current_identifier); }
-#line 2178 "y.tab.c"
+#line 2186 "y.tab.c"
 break;
 case 172:
 #line 334 "yacc_code.y"
 	{ insert_value(); printf("PARSED: Integer constant %s\n", current_value); }
-#line 2183 "y.tab.c"
+#line 2191 "y.tab.c"
 break;
 case 173:
 #line 335 "yacc_code.y"
 	{ insert_value(); printf("PARSED: String constant %s\n", current_value); }
-#line 2188 "y.tab.c"
+#line 2196 "y.tab.c"
 break;
 case 174:
 #line 336 "yacc_code.y"
 	{ insert_value(); printf("PARSED: Float constant %s\n", current_value); }
-#line 2193 "y.tab.c"
+#line 2201 "y.tab.c"
 break;
 case 175:
 #line 337 "yacc_code.y"
 	{ insert_value(); printf("PARSED: Character constant %s\n", current_value); }
-#line 2198 "y.tab.c"
+#line 2206 "y.tab.c"
 break;
-#line 2200 "y.tab.c"
+#line 2208 "y.tab.c"
     default:
         break;
     }

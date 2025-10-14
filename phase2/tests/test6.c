@@ -1,35 +1,44 @@
-// C Program to Display Armstrong 
-// numbers between 1 to 1000
-
-// NO ERROR
-
-#include <math.h>
 #include <stdio.h>
 
-int main()
-{
-	int i, sum, num, count = 0;
-	int arr[200];
-	printf(
-		"All Armstrong number between 1 and 1000 are:\n");
+struct Point {
+    int x;
+    char tag;
+};
 
-	// This loop will run for 1 to 1000
-	for (i = 1; i <= 1000; i++ {
-		num = i;
-		// Count number of digits.
-		while (num != 0) {
-			num /= 10;
-			count++;
-		}
-		num = i;
-		sum = pow(num % 10, count)
-			+ pow((num % 100 - num % 10) / 10, count)
-			+ pow((num % 1000 - num % 100) / 100, count);
-		// Check for Armstrong Number
-		if (sum == i) {
-			printf("%d ", i);
-		}
-		count = 0;
-	}
-    while(1; // Infinite loop to test parser's handling of such cases
+int add(int a, int b) {
+    return a + b;
+}
+
+int main() {
+    int a = 10, b = 20, res;
+    int arr[5] = {1, 2, 3, 4, 5};
+    struct Point p;
+
+    p.x = 42;
+    p.tag = 'Z';
+
+    // Intentional error: missing closing parenthesis in if (should trigger your IF error rule)
+    if (a < b {
+        printf("a < b");
+    }
+
+    // Parser should recover and continue
+    for (int i = 0; i < 3; i++) {
+        res = add(a, i);
+    }
+
+    // Another valid block to ensure continued parsing
+    while (res > 0) {
+        res -= 2;
+        if (res == 4) {
+            break;
+        }
+    }
+
+    // Assignment ops and array access
+    a += 5;
+    b -= 3;
+    arr[0] = a + b;
+
+    return 0;
 }
