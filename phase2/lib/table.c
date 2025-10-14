@@ -35,6 +35,7 @@ void insert_const_table(char *name, char *type) {
         if (const_T[val].exist == 0) {
             strcpy(const_T[val].constant_name, name);
             strcpy(const_T[val].constant_type, type);
+            const_T[val].line_number = yylineno;  // ADD THIS LINE
             const_T[val].exist = 1;
             return;
         }
@@ -43,6 +44,7 @@ void insert_const_table(char *name, char *type) {
             if (const_T[i].exist == 0) {
                 strcpy(const_T[i].constant_name, name);
                 strcpy(const_T[i].constant_type, type);
+                const_T[i].line_number = yylineno;  // ADD THIS LINE
                 const_T[i].exist = 1;
                 break;
             }
@@ -51,17 +53,19 @@ void insert_const_table(char *name, char *type) {
 }
 
 void printConstantTable() {
-    printf("%-20s | %-20s\n", "CONSTANT", "TYPE");
-    printf("%s\n", "----------------------------------------------");
+    printf("%-20s | %-20s | %-10s\n", "CONSTANT", "TYPE", "LINE NO");
+    printf("%s\n", "--------------------------------------------------------");
 
     for (int i = 0; i < 1000; ++i) {
         if (const_T[i].exist == 0) {
             continue;
         }
-        printf("%-20s | %-20s\n", const_T[i].constant_name, const_T[i].constant_type);
+        printf("%-20s | %-20s | %-10d\n", 
+               const_T[i].constant_name, 
+               const_T[i].constant_type,
+               const_T[i].line_number);  // ADD LINE NUMBER
     }
 }
-
 
 int search_SymbolTable(char *str) {
     unsigned long temp_val = hash((unsigned char *)str);

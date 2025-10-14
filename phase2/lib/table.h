@@ -8,6 +8,7 @@ struct ConstantTable {
     char constant_name[100];
     char constant_type[100];
     int exist;
+    int line_number;
 };
 
 struct SymbolTable {
