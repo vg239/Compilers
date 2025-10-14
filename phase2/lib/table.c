@@ -5,6 +5,7 @@
 struct ConstantTable const_T[1000];
 struct SymbolTable sym_T[1000];
 extern int yylineno;
+extern int nesting_level;  // Current nesting level from parser
 unsigned long hash(unsigned char *str);
 
 int search_const_table(char *str) {
@@ -35,7 +36,8 @@ void insert_const_table(char *name, char *type) {
         if (const_T[val].exist == 0) {
             strcpy(const_T[val].constant_name, name);
             strcpy(const_T[val].constant_type, type);
-            const_T[val].line_number = yylineno;  // ADD THIS LINE
+            strcpy(const_T[val].assigned_to, "");  // Initialize as empty
+            const_T[val].line_number = yylineno;
             const_T[val].exist = 1;
             return;
         }
@@ -44,7 +46,8 @@ void insert_const_table(char *name, char *type) {
             if (const_T[i].exist == 0) {
                 strcpy(const_T[i].constant_name, name);
                 strcpy(const_T[i].constant_type, type);
-                const_T[i].line_number = yylineno;  // ADD THIS LINE
+                strcpy(const_T[i].assigned_to, "");  // Initialize as empty
+                const_T[i].line_number = yylineno;
                 const_T[i].exist = 1;
                 break;
             }
@@ -52,18 +55,38 @@ void insert_const_table(char *name, char *type) {
     }
 }
 
+// Update the variable name for a constant
+void update_const_table_variable(char *constant_value, char *variable_name) {
+    unsigned long temp_val = hash((unsigned char *)constant_value);
+    int val = temp_val % 1000;
+
+    // Search for the constant and update its assigned_to field
+    if (const_T[val].exist != 0 && strcmp(const_T[val].constant_name, constant_value) == 0) {
+        strcpy(const_T[val].assigned_to, variable_name);
+        return;
+    } else {
+        for (int i = val + 1; i != val; i = (i + 1) % 1000) {
+            if (const_T[i].exist != 0 && strcmp(const_T[i].constant_name, constant_value) == 0) {
+                strcpy(const_T[i].assigned_to, variable_name);
+                return;
+            }
+        }
+    }
+}
+
 void printConstantTable() {
-    printf("%-20s | %-20s | %-10s\n", "CONSTANT", "TYPE", "LINE NO");
-    printf("%s\n", "--------------------------------------------------------");
+    printf("%-50s | %-20s | %-15s | %-12s\n", "VALUE", "TYPE", "VARIABLE NAME", "LINE NUMBER");
+    printf("%s\n", "-------------------------------------------------------------------------------------------------------");
 
     for (int i = 0; i < 1000; ++i) {
         if (const_T[i].exist == 0) {
             continue;
         }
-        printf("%-20s | %-20s | %-10d\n", 
+        printf("%-50s | %-20s | %-15s | %-12d\n", 
                const_T[i].constant_name, 
                const_T[i].constant_type,
-               const_T[i].line_number);  // ADD LINE NUMBER
+               const_T[i].assigned_to[0] != '\0' ? const_T[i].assigned_to : "-",
+               const_T[i].line_number);
     }
 }
 
@@ -102,6 +125,7 @@ void insert_symbol_table(char *name, char *class) {
 
             sym_T[val].line_number[0] = yylineno; 
             sym_T[val].last_line_index = 1;
+            sym_T[val].nesting_level = nesting_level;  // Store current nesting level
 
             sym_T[val].exist = 1;
             return;
@@ -112,10 +136,11 @@ void insert_symbol_table(char *name, char *class) {
                 strcpy(sym_T[i].symbol_name, name);
                 strcpy(sym_T[i].class, class);
 
-                for(int i=0 ; i<100 ; i++) sym_T[i].line_number[i] = -1;
+                for(int j=0 ; j<100 ; j++) sym_T[i].line_number[j] = -1;
 
                 sym_T[i].line_number[0] = yylineno; 
                 sym_T[i].last_line_index = 1;
+                sym_T[i].nesting_level = nesting_level;  // Store current nesting level
 
                 sym_T[i].exist = 1;
                 break;
@@ -180,14 +205,14 @@ void insert_symbol_table_line(char *str1, int line) {
 #include <stdio.h>
 
 void printSeparator() {
-    printf("+------------+--------------------+------------+------------+------------+------------+------------+\n");
+    printf("+------------+--------------------+------------+------------+------------+------------+----------------------------------------------------+--------+\n");
 }
 
 
 void printSymbolTable() {
     printSeparator();
-    printf("| %-10s | %-18s | %-10s | %-10s | %-10s | %-10s | %-10s |\n",
-           "SYMBOL", "CLASS", "TYPE", "VALUE", "DIMENSIONS", "PARAMETERS", "LINE NO");
+    printf("| %-10s | %-18s | %-10s | %-10s | %-10s | %-10s | %-50s | %-6s |\n",
+           "SYMBOL", "CLASS", "TYPE", "VALUE", "DIMENSIONS", "PARAMETERS", "LINE NO", "NESTING");
     printSeparator();
 
     for (int i = 0; i < 1000; ++i) {
@@ -195,18 +220,20 @@ void printSymbolTable() {
             continue;  // Skip empty entries
         }
 
-        printf("| %-10s | %-18s | %-10s | %-10s | %-10s | %-10s | ",
-               sym_T[i].symbol_name, sym_T[i].class, sym_T[i].symbol_type, sym_T[i].value,
-               sym_T[i].array_dimensions, sym_T[i].parameters);
-
-        // Print line numbers
+        // Build line numbers string
+        char line_numbers[200] = "";
+        char temp[20];
         for (int j = 0; j < sym_T[i].last_line_index; j++) {
-            printf("%d", sym_T[i].line_number[j]);
+            sprintf(temp, "%d", sym_T[i].line_number[j]);
+            strcat(line_numbers, temp);
             if (j < sym_T[i].last_line_index - 1) {
-                printf(",");
+                strcat(line_numbers, ",");
             }
         }
-        printf(" |\n");
+
+        printf("| %-10s | %-18s | %-10s | %-10s | %-10s | %-10s | %-50s | %-6d |\n",
+               sym_T[i].symbol_name, sym_T[i].class, sym_T[i].symbol_type, sym_T[i].value,
+               sym_T[i].array_dimensions, sym_T[i].parameters, line_numbers, sym_T[i].nesting_level);
     }
     printSeparator();
 }

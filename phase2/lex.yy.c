@@ -665,10 +665,11 @@ char *yytext;
 	char previous_operator[20];
 	int yylineno;
 	int flag;
+	extern int nesting_level;  // Defined in yacc_code.y
 
-#line 670 "lex.yy.c"
+#line 671 "lex.yy.c"
 
-#line 672 "lex.yy.c"
+#line 673 "lex.yy.c"
 
 #define INITIAL 0
 #define MLCOMMENT 1
@@ -886,14 +887,14 @@ YY_DECL
 		}
 
 	{
-#line 26 "lex_code.l"
+#line 27 "lex_code.l"
 
 
-#line 29 "lex_code.l"
+#line 30 "lex_code.l"
 	int nested_count = 0;
 	int check_nested = 0;
 
-#line 897 "lex.yy.c"
+#line 898 "lex.yy.c"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -953,224 +954,224 @@ do_action:	/* This label is used only to access EOF actions. */
 case 1:
 /* rule 1 can match eol */
 YY_RULE_SETUP
-#line 32 "lex_code.l"
+#line 33 "lex_code.l"
 {yylineno++;}
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 33 "lex_code.l"
+#line 34 "lex_code.l"
 { }
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 34 "lex_code.l"
+#line 35 "lex_code.l"
 { } 
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 35 "lex_code.l"
+#line 36 "lex_code.l"
 { }
 	YY_BREAK
 case 5:
 /* rule 5 can match eol */
 YY_RULE_SETUP
-#line 37 "lex_code.l"
+#line 38 "lex_code.l"
 {}
 	YY_BREAK
 case 6:
 YY_RULE_SETUP
-#line 40 "lex_code.l"
+#line 41 "lex_code.l"
 {return *yytext;}
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
-#line 41 "lex_code.l"
+#line 42 "lex_code.l"
 {return *yytext;}
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
-#line 42 "lex_code.l"
+#line 43 "lex_code.l"
 {return *yytext;}
 	YY_BREAK
 case 9:
 YY_RULE_SETUP
-#line 43 "lex_code.l"
+#line 44 "lex_code.l"
 {return *yytext;}
 	YY_BREAK
 case 10:
 YY_RULE_SETUP
-#line 44 "lex_code.l"
+#line 45 "lex_code.l"
 {return *yytext;}
 	YY_BREAK
 case 11:
 YY_RULE_SETUP
-#line 45 "lex_code.l"
+#line 46 "lex_code.l"
 {return *yytext;}
 	YY_BREAK
 case 12:
 YY_RULE_SETUP
-#line 46 "lex_code.l"
+#line 47 "lex_code.l"
 {return *yytext;}
 	YY_BREAK
 case 13:
 YY_RULE_SETUP
-#line 47 "lex_code.l"
+#line 48 "lex_code.l"
 {return *yytext;}
 	YY_BREAK
 case 14:
 YY_RULE_SETUP
-#line 51 "lex_code.l"
+#line 52 "lex_code.l"
 { strcpy(current_type,yytext); insert_symbol_table(yytext, "Keyword"); return CHAR;}
 	YY_BREAK
 case 15:
 YY_RULE_SETUP
-#line 52 "lex_code.l"
+#line 53 "lex_code.l"
 { strcpy(current_type,yytext); insert_symbol_table(yytext, "Keyword"); return DOUBLE;}
 	YY_BREAK
 case 16:
 YY_RULE_SETUP
-#line 53 "lex_code.l"
+#line 54 "lex_code.l"
 { insert_symbol_table_line(yytext, yylineno); insert_symbol_table(yytext, "Keyword"); return ELSE;}
 	YY_BREAK
 case 17:
 YY_RULE_SETUP
-#line 54 "lex_code.l"
+#line 55 "lex_code.l"
 { strcpy(current_type,yytext); insert_symbol_table(yytext, "Keyword");return FLOAT;}
 	YY_BREAK
 case 18:
 YY_RULE_SETUP
-#line 55 "lex_code.l"
+#line 56 "lex_code.l"
 { insert_symbol_table(yytext, "Keyword"); return WHILE;}
 	YY_BREAK
 case 19:
 YY_RULE_SETUP
-#line 56 "lex_code.l"
+#line 57 "lex_code.l"
 { insert_symbol_table(yytext, "Keyword"); return DO;}
 	YY_BREAK
 case 20:
 YY_RULE_SETUP
-#line 57 "lex_code.l"
+#line 58 "lex_code.l"
 { insert_symbol_table(yytext, "Keyword"); return FOR;}
 	YY_BREAK
 case 21:
 YY_RULE_SETUP
-#line 58 "lex_code.l"
+#line 59 "lex_code.l"
 { insert_symbol_table(yytext, "Keyword"); return IF;}
 	YY_BREAK
 case 22:
 YY_RULE_SETUP
-#line 59 "lex_code.l"
+#line 60 "lex_code.l"
 { strcpy(current_type,yytext); insert_symbol_table(yytext, "Keyword");return INT;}
 	YY_BREAK
 case 23:
 YY_RULE_SETUP
-#line 60 "lex_code.l"
+#line 61 "lex_code.l"
 { strcpy(current_type,yytext); insert_symbol_table(yytext, "Keyword");  return LONG;}
 	YY_BREAK
 case 24:
 YY_RULE_SETUP
-#line 61 "lex_code.l"
+#line 62 "lex_code.l"
 { insert_symbol_table(yytext, "Keyword");  return RETURN;}
 	YY_BREAK
 case 25:
 YY_RULE_SETUP
-#line 62 "lex_code.l"
+#line 63 "lex_code.l"
 { strcpy(current_type,yytext); insert_symbol_table(yytext, "Keyword");  return SHORT;}
 	YY_BREAK
 case 26:
 YY_RULE_SETUP
-#line 63 "lex_code.l"
+#line 64 "lex_code.l"
 { strcpy(current_type,yytext); insert_symbol_table(yytext, "Keyword");  return SIGNED;}
 	YY_BREAK
 case 27:
 YY_RULE_SETUP
-#line 64 "lex_code.l"
+#line 65 "lex_code.l"
 { insert_symbol_table(yytext, "Keyword");  return SIZEOF;}
 	YY_BREAK
 case 28:
 YY_RULE_SETUP
-#line 65 "lex_code.l"
+#line 66 "lex_code.l"
 { strcpy(current_type,yytext); insert_symbol_table(yytext, "Keyword");  return STRUCT;}
 	YY_BREAK
 case 29:
 YY_RULE_SETUP
-#line 66 "lex_code.l"
+#line 67 "lex_code.l"
 { insert_symbol_table(yytext, "Keyword");  return UNSIGNED;}
 	YY_BREAK
 case 30:
 YY_RULE_SETUP
-#line 67 "lex_code.l"
+#line 68 "lex_code.l"
 { strcpy(current_type,yytext); insert_symbol_table(yytext, "Keyword");  return VOID;}
 	YY_BREAK
 case 31:
 YY_RULE_SETUP
-#line 68 "lex_code.l"
+#line 69 "lex_code.l"
 { insert_symbol_table(yytext, "Keyword");  return BREAK;}
 	YY_BREAK
 case 32:
 YY_RULE_SETUP
-#line 69 "lex_code.l"
+#line 70 "lex_code.l"
 { insert_symbol_table(yytext, "Keyword");  return CONTINUE;}
 	YY_BREAK
 case 33:
 YY_RULE_SETUP
-#line 70 "lex_code.l"
+#line 71 "lex_code.l"
 { insert_symbol_table(yytext, "Keyword");  return GOTO;}
 	YY_BREAK
 case 34:
 YY_RULE_SETUP
-#line 71 "lex_code.l"
+#line 72 "lex_code.l"
 { insert_symbol_table(yytext, "Keyword");  return SWITCH;}
 	YY_BREAK
 case 35:
 YY_RULE_SETUP
-#line 72 "lex_code.l"
+#line 73 "lex_code.l"
 { insert_symbol_table(yytext, "Keyword");  return CASE;}
 	YY_BREAK
 case 36:
 YY_RULE_SETUP
-#line 73 "lex_code.l"
+#line 74 "lex_code.l"
 { insert_symbol_table(yytext, "Keyword");  return DEFAULT;}
 	YY_BREAK
 case 37:
 YY_RULE_SETUP
-#line 75 "lex_code.l"
+#line 76 "lex_code.l"
 {strcpy(current_value,yytext); insert_const_table(yytext,"String Constant"); return string_constant;}        
 	YY_BREAK
 case 38:
 YY_RULE_SETUP
-#line 76 "lex_code.l"
+#line 77 "lex_code.l"
 { printf("Line No. %d ERROR: UNCLOSED STRING - %s\n", yylineno, yytext); return 0;}
 	YY_BREAK
 case 39:
 YY_RULE_SETUP
-#line 77 "lex_code.l"
+#line 78 "lex_code.l"
 {strcpy(current_value,yytext); insert_const_table(yytext,"Character Constant"); return character_constant;}
 	YY_BREAK
 case 40:
 /* rule 40 can match eol */
 YY_RULE_SETUP
-#line 78 "lex_code.l"
+#line 79 "lex_code.l"
 {printf("Line No. %d ERROR: NOT A CHARACTER - %s\n", yylineno, yytext); return 0; }
 	YY_BREAK
 case 41:
 YY_RULE_SETUP
-#line 79 "lex_code.l"
+#line 80 "lex_code.l"
 {strcpy(current_value,yytext); insert_const_table(yytext, "Floating Constant"); return float_constant;} 
 	YY_BREAK
 case 42:
 YY_RULE_SETUP
-#line 80 "lex_code.l"
+#line 81 "lex_code.l"
 {strcpy(current_value,yytext); insert_const_table(yytext, "Floating Constant"); return float_constant;}                                             
 	YY_BREAK
 case 43:
 YY_RULE_SETUP
-#line 81 "lex_code.l"
+#line 82 "lex_code.l"
 {strcpy(current_value,yytext); insert_const_table(yytext, "Number Constant"); return integer_constant;}    
 	YY_BREAK
 case 44:
 YY_RULE_SETUP
-#line 82 "lex_code.l"
+#line 83 "lex_code.l"
 {strcpy(current_identifier,yytext);insert_symbol_table(yytext,"Identifier");  return identifier;}
 	YY_BREAK
 case 45:
@@ -1178,137 +1179,137 @@ case 45:
 (yy_c_buf_p) = yy_cp -= 1;
 YY_DO_BEFORE_ACTION; /* set up yytext again */
 YY_RULE_SETUP
-#line 83 "lex_code.l"
+#line 84 "lex_code.l"
 {strcpy(current_identifier,yytext);insert_symbol_table(yytext,"Array Identifier");  return identifier;}
 	YY_BREAK
 case 46:
 YY_RULE_SETUP
-#line 84 "lex_code.l"
+#line 85 "lex_code.l"
 ;
 	YY_BREAK
 case 47:
 YY_RULE_SETUP
-#line 86 "lex_code.l"
+#line 87 "lex_code.l"
 {return *yytext;}
 	YY_BREAK
 case 48:
 YY_RULE_SETUP
-#line 87 "lex_code.l"
+#line 88 "lex_code.l"
 {return *yytext;}
 	YY_BREAK
 case 49:
 YY_RULE_SETUP
-#line 88 "lex_code.l"
+#line 89 "lex_code.l"
 {return *yytext;}
 	YY_BREAK
 case 50:
 YY_RULE_SETUP
-#line 89 "lex_code.l"
+#line 90 "lex_code.l"
 {return *yytext;}
 	YY_BREAK
 case 51:
 YY_RULE_SETUP
-#line 90 "lex_code.l"
+#line 91 "lex_code.l"
 {return *yytext;}
 	YY_BREAK
 case 52:
 YY_RULE_SETUP
-#line 91 "lex_code.l"
+#line 92 "lex_code.l"
 {return *yytext;}
 	YY_BREAK
 case 53:
 YY_RULE_SETUP
-#line 92 "lex_code.l"
+#line 93 "lex_code.l"
 {return *yytext; }
 	YY_BREAK
 case 54:
 YY_RULE_SETUP
-#line 93 "lex_code.l"
+#line 94 "lex_code.l"
 {return *yytext; }
 	YY_BREAK
 case 55:
 YY_RULE_SETUP
-#line 94 "lex_code.l"
+#line 95 "lex_code.l"
 {return INCREMENT;}
 	YY_BREAK
 case 56:
 YY_RULE_SETUP
-#line 95 "lex_code.l"
+#line 96 "lex_code.l"
 {return DECREMENT;}
 	YY_BREAK
 case 57:
 YY_RULE_SETUP
-#line 96 "lex_code.l"
+#line 97 "lex_code.l"
 {return NOT;}
 	YY_BREAK
 case 58:
 YY_RULE_SETUP
-#line 97 "lex_code.l"
+#line 98 "lex_code.l"
 {return ADD_EQUAL;}
 	YY_BREAK
 case 59:
 YY_RULE_SETUP
-#line 98 "lex_code.l"
+#line 99 "lex_code.l"
 {return SUBTRACT_EQUAL;}
 	YY_BREAK
 case 60:
 YY_RULE_SETUP
-#line 99 "lex_code.l"
+#line 100 "lex_code.l"
 {return MULTIPLY_EQUAL;}
 	YY_BREAK
 case 61:
 YY_RULE_SETUP
-#line 100 "lex_code.l"
+#line 101 "lex_code.l"
 {return DIVIDE_EQUAL;}
 	YY_BREAK
 case 62:
 YY_RULE_SETUP
-#line 101 "lex_code.l"
+#line 102 "lex_code.l"
 {return MOD_EQUAL;}
 	YY_BREAK
 case 63:
 YY_RULE_SETUP
-#line 102 "lex_code.l"
+#line 103 "lex_code.l"
 {return AND_AND;}
 	YY_BREAK
 case 64:
 YY_RULE_SETUP
-#line 104 "lex_code.l"
+#line 105 "lex_code.l"
 {return OR_OR;}
 	YY_BREAK
 case 65:
 YY_RULE_SETUP
-#line 105 "lex_code.l"
+#line 106 "lex_code.l"
 {return GREAT;}
 	YY_BREAK
 case 66:
 YY_RULE_SETUP
-#line 106 "lex_code.l"
+#line 107 "lex_code.l"
 {return LESS;}
 	YY_BREAK
 case 67:
 YY_RULE_SETUP
-#line 107 "lex_code.l"
+#line 108 "lex_code.l"
 {return GREAT_EQUAL;}
 	YY_BREAK
 case 68:
 YY_RULE_SETUP
-#line 108 "lex_code.l"
+#line 109 "lex_code.l"
 {return LESS_EQUAL;}
 	YY_BREAK
 case 69:
 YY_RULE_SETUP
-#line 109 "lex_code.l"
+#line 110 "lex_code.l"
 {return EQUAL;}
 	YY_BREAK
 case 70:
 YY_RULE_SETUP
-#line 110 "lex_code.l"
+#line 111 "lex_code.l"
 {return NOT_EQUAL;}
 	YY_BREAK
 case 71:
 YY_RULE_SETUP
-#line 111 "lex_code.l"
+#line 112 "lex_code.l"
 { flag = 1;
 		  if(yytext[0] == '#')
 			printf("Line No. %d PREPROCESSOR ERROR - %s\n", yylineno, yytext);
@@ -1318,10 +1319,10 @@ YY_RULE_SETUP
 	YY_BREAK
 case 72:
 YY_RULE_SETUP
-#line 118 "lex_code.l"
+#line 119 "lex_code.l"
 ECHO;
 	YY_BREAK
-#line 1325 "lex.yy.c"
+#line 1326 "lex.yy.c"
 case YY_STATE_EOF(INITIAL):
 case YY_STATE_EOF(MLCOMMENT):
 	yyterminate();
@@ -2327,5 +2328,5 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 118 "lex_code.l"
+#line 119 "lex_code.l"
 

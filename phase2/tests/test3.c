@@ -11,8 +11,14 @@ int main()
         else
             printf("Greeting starts with H but first number is not 1");
     }
-    else
+    else{
         printf("Greeting does not start with H");
+        if(numbers[0] == 1)
+            printf("First number is 1");
+        else
+            printf("First number is not 1");
+    }
+
 
     return 0;
 }

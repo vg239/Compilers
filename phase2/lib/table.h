@@ -7,6 +7,7 @@
 struct ConstantTable {
     char constant_name[100];
     char constant_type[100];
+    char assigned_to[100];  // Variable name this constant is assigned to
     int exist;
     int line_number;
 };
@@ -20,6 +21,7 @@ struct SymbolTable {
     char parameters[100];
     int line_number[100];
     int last_line_index;
+    int nesting_level;  // Scope nesting level
     int exist;
 };
 
@@ -28,6 +30,7 @@ unsigned long hash(unsigned char *str);
 
 int search_const_table(char* str);
 void insert_const_table(char* name, char* type);
+void update_const_table_variable(char* constant_value, char* variable_name);
 void printConstantTable();
 
 int search_SymbolTable(char* str);

@@ -12,6 +12,7 @@
 	void insert_parameters();
 	extern int flag;
 	int insert_flag = 0;
+	int nesting_level = 0;  // Track scope nesting level
 
 	extern char current_identifier[20];
 	extern char current_type[20];
@@ -153,10 +154,10 @@ short_grammar
 	| ;
 
 function_dec
-	: function_datatype function_parameters { printf("PARSED: Function '%s' with type '%s'\n", current_function, current_type); };
+	: function_datatype function_parameters { printf("PARSED: Function '%s' with type '%s'\n", current_function, current_type); nesting_level--; };
 
 function_datatype
-	: datatype identifier '(' { strcpy(current_function, current_identifier); insert_type(); };
+	: datatype identifier '(' { strcpy(current_function, current_identifier); insert_type(); nesting_level++; };
 
 function_parameters
 	: parameters ')' statement;
@@ -190,7 +191,7 @@ statement
 
 
 multiple_statement 
-	: '{' statments '}' ;
+	: '{' { nesting_level++; } statments '}' { nesting_level--; };
 
 statments 
 	: statement statments
@@ -201,17 +202,17 @@ expression_statment
 	| ';' ;
 
 conditional_statements 
-	: IF '(' simple_expression ')' statement extended_conditional_statements { printf("PARSED: IF statement\n"); };
+	: IF '(' simple_expression ')' { nesting_level++; } statement { nesting_level--; } extended_conditional_statements { printf("PARSED: IF statement\n"); };
 
 
 extended_conditional_statements
-	: ELSE statement
+	: ELSE { nesting_level++; } statement { nesting_level--; }
 	| ;
 
 iterative_statements 
-	: WHILE '(' simple_expression ')' statement { printf("PARSED: WHILE loop\n"); }
-	| FOR '(' for_initialization simple_expression ';' expression ')' { printf("PARSED: FOR loop\n"); }
-	| DO statement WHILE '(' simple_expression ')' ';' { printf("PARSED: DO-WHILE loop\n"); };
+	: WHILE '(' simple_expression ')' { nesting_level++; } statement { nesting_level--; printf("PARSED: WHILE loop\n"); }
+	| FOR '(' for_initialization simple_expression ';' expression ')' { nesting_level++; } statement { nesting_level--; printf("PARSED: FOR loop\n"); }
+	| DO { nesting_level++; } statement { nesting_level--; } WHILE '(' simple_expression ')' ';' { printf("PARSED: DO-WHILE loop\n"); };
 
 for_initialization
 	: variable_dec
@@ -238,7 +239,7 @@ expressions
 	| SUBTRACT_EQUAL { strcpy(previous_operator, "-="); } expression { printf("PARSED: -= expression\n"); }
 	| MULTIPLY_EQUAL { strcpy(previous_operator, "*="); } expression { printf("PARSED: *= expression\n"); }
 	| DIVIDE_EQUAL { strcpy(previous_operator, "/="); } expression { printf("PARSED: /= expression\n"); }
-	| MOD_EQUAL { strcpy(previous_operator, "%="); } expression { printf("PARSED: %= expression\n"); }
+	| MOD_EQUAL { strcpy(previous_operator, "%="); } expression { printf("PARSED: %%= expression\n"); }
 	| INCREMENT { printf("PARSED: Increment operation\n"); }
 	| DECREMENT { printf("PARSED: Decrement operation\n"); };
 
@@ -337,6 +338,7 @@ extern char *yytext;
 void insert_symbol_table_type(char *, char *);
 void insert_symbol_table_value(char *, char *);
 void insert_const_table(char *, char *);
+void update_const_table_variable(char *, char *);
 void insert_symbol_table_arraydim(char *, char *);
 void insert_symbol_table_funcparam(char *, char *);
 void printSymbolTable();
@@ -382,6 +384,8 @@ void insert_value()
 	if (strcmp(previous_operator, "=") == 0)
 	{
 		insert_symbol_table_value(current_identifier, current_value);
+		// Also update the constant table to track which variable it's assigned to
+		update_const_table_variable(current_value, current_identifier);
 	}
 }    
 

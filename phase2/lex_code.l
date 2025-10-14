@@ -11,6 +11,7 @@
 	char previous_operator[20];
 	int yylineno;
 	int flag;
+	extern int nesting_level;  // Defined in yacc_code.y
 
 %}
 
